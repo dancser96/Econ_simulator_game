@@ -1,0 +1,28 @@
+# Local reference material: never commit (see CLAUDE.md, "Reference material")
+/Democracy_4/
+
+# Node / Vite
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Headless sim outputs (regenerate with the runner; don't version thousands of runs)
+runs/
+
+# Python (balance harness)
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Secrets and machine-local settings
+.env
+.env.*
+.claude/settings.local.json
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.log
