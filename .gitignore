@@ -17,6 +17,9 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 
+# Checkpoint of a Claude session with no topic of its own
+worknotes/handovers/_scratch.md
+
 # Secrets and machine-local settings
 .env
 .env.*

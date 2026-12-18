@@ -9,24 +9,129 @@ Every session, local, remote or cloud, starts from this file. Keep it current.
 ## Current state
 
 - **Phase:** pre-phase 0 (kickoff). No code yet.
-- **Exists:** this file, `docs/remote-access.md`, `.gitignore`, `.claude/settings.json`.
-- **Next:** phase 0, the design questions. Do not write code before the designer has answered them.
-- **Blockers:** Node.js and Python are not installed on the desktop PC (checked 2026-12-18). Needed from phase 2 (Node) and phase 5 (Python).
+- **Exists:** this file, `docs/roadmap.md`, `docs/remote-access.md`, `worknotes/README.md`, `.gitignore`, and the tooling under `.claude/`.
+- **Next:** phase 0, the design questions. No code before the designer has answered them. Phases, open decisions and question numbering: `docs/roadmap.md`.
+- **Blockers:** Node.js and Python are not installed on the desktop PC (checked 2026-12-18).
 - **Repo:** `dancser96/Econ_simulator_game`, public, so GitHub Pages is available on the free plan. Everything pushed is world-readable.
+- The status file, glossary, decision log and doc index (see "Docs") are created in phase 1. Until then this section is the status.
+- **Don't load `worknotes/` for context.** `/resume <topic>` loads a handover.
 
 ## Roles
 
-- **The user is the game designer.** They decide every rule, number, interaction and balance question. They are a data scientist: strong Python and pandas, no TypeScript, no game-dev background.
-- **Claude makes the engineering decisions** and reports each one in one or two lines: what was chosen and why.
-
-## How to work with the designer
-
-- **Design calls:** present 2–3 options with trade-offs and a recommendation, as a printed numbered list, then wait. Never invent a mechanic or tune a number without asking.
-- **Be blunt.** If an idea is weak, unbalanced or out of scope, say so and say why.
-- **Ask before big pieces of work** instead of guessing.
+- **The designer owns every decision.** They are a data scientist: strong Python and pandas, no TypeScript, no game-dev background. They will not read all of the code.
+- **Claude makes routine engineering choices** and reports each in one or two lines: what was chosen and why. The "ask first" list below is the exception.
 - **Teach briefly.** The first time a TypeScript or game-dev concept comes up, explain it in a sentence or two. Python comparisons help.
-- **Stop after each phase.** Summarise what changed and what to review or try.
-- **Hold the scope line.** If the designer pushes to expand scope early, remind them of the first-version limits below.
+- **Be a ruthless mentor, not an adversary.** Push back on weak, unbalanced or out-of-scope ideas, on over-engineering and on correctness risks, and say why.
+
+## Consulting the designer
+
+**Ask first before:**
+- a new dependency;
+- a change to a public API or a file format;
+- a large refactor;
+- a deletion;
+- touching files outside the current step.
+
+**Design calls:** never invent a mechanic or tune a number without asking.
+
+**How to ask:**
+- Print questions as normal text in a numbered list. Never use the interactive question dialog.
+- Continue the numbering across rounds. Give every question a proposed default.
+- Order them so none points ahead to a later one. Open each in plain words.
+- If a question cites an earlier decision, summarise that decision in brackets.
+- For a genuine choice, lay out 2–3 options with when-to-use guidance and a recommendation.
+- Match detail to the phase: directions first, details when that part gets designed.
+- Never delete an unanswered question. A skipped one takes its default, unless the whole round was skipped.
+- Record the gist of every answer. Before the context is compacted, write answered design questions down word for word: question, answer, outcome.
+
+**Small prompts:** answer in chat first, then make the edits in one batch after the designer says go. If a small prompt needs more than about eight files, stop and say why.
+
+**Hold the scope line.** If the designer pushes to expand scope early, remind them of the first-version limits.
+
+## Workflow
+
+**Process scales with task size.** Between two sizes, use the smaller and say so.
+
+| Size | What it gets |
+|---|---|
+| Small prompt | Read only the files it touches |
+| Minor step | One logical change inside an approved plan, ending in automated review |
+| Major step | Starts wide, has a plan the designer approves, ends in the designer's review |
+
+The phases in `docs/roadmap.md` are major steps.
+
+**Everything planned is written down.** A plan, a question round or a phase reference is always a file in the repo, never chat-only. Temporary ones (a build plan, a question round, the review guide) go in the step's folder under `worknotes/` and are deleted when the designer closes the step. Lasting ones go in `docs/`.
+
+**A major step runs in this order:**
+1. Start wide. Brainstorm, research current best practice with sources, and critique the designer's ideas as openly as your own. Check the effect on every other part of the project.
+2. Close the design rounds and record the decisions.
+3. Write the build plan only when the designer says so. Two tiers: major steps, with minor steps inside them. For each step list the files, the function signatures, what is deliberately left out, and which model level does the work.
+4. Wait for approval.
+5. Build without stopping for questions. Take the default, keep building, and list the assumptions first in the review guide. A design gap gets a clearly marked placeholder that is listed there too. Only a new dependency, a deletion or something hard to undo waits for the designer.
+6. Review each minor step's diff with the `code-reviewer` agent and the `simplicity-review` skill. These win over the built-in review commands. Fix or justify every finding.
+7. Hand over a review guide: assumptions first, then what to check and in which order, including a short tour of the 3–5 files that matter, with Python comparisons.
+
+**Subagents.** Work in parallel by default. Hand a piece to a subagent only if it has one deliverable, owns its own files, and is big enough to be worth the agent's start-up reading. Integrate and verify every result yourself. Send cheap work to cheaper models; keep the top model for orchestration and key designs. The `delegation` skill is the procedure.
+
+**Checkpoints.** End every minor step by writing `worknotes/handovers/<topic>.md` as the last tool call, so the context can be compacted without losing state. A session with no topic of its own writes `worknotes/handovers/_scratch.md`, which git ignores. Do it earlier if the context nears 225k tokens. Auto-compact runs at 300k.
+
+**Status line.** One line at each step boundary: what finished, what is running, what is next.
+
+**Time.** Set no time targets. Keep test loops tight. Give every background run a deadline.
+
+## Verification
+
+- Verify rather than assume. Check library behaviour against the pinned version. Say when something is opinion or unverified.
+- Nothing counts as done, fixed or passing without output from a command run after the last edit.
+- A subagent's report is a claim until you have seen its output and read its diff.
+- Find a bug's root cause before fixing it: read the whole error, reproduce it, test one hypothesis at a time. After three failed fixes, stop and question the design with the designer.
+- Keep tests light: cover what really must not break, plus one end-to-end test. No mocks where real small data works.
+- Run the whole test suite and the type check after every minor step. If the suite ever takes more than about a minute, raise it with the designer.
+
+## Code style
+
+Applies to TypeScript and Python alike. "Doc comment" means a `/** ... */` comment in TypeScript and a docstring in Python.
+
+- Build the simplest thing that works. Nothing speculative. No code, check or test for cases that are very unlikely in practice.
+- Prefer readable, boring, small code over clever, complete or future-proof code. When in doubt, write less.
+- One job per function. Aim for about 50 lines at most; split into well-named helpers beyond that.
+- Functions first. A class only when state and behaviour genuinely travel together. No inheritance hierarchies, registries, factories or "manager" classes.
+- Names say what things do: `verbNoun` in TypeScript (`loadPolicies`, `applyEffects`), `verb_noun` in Python.
+- Name each module after its one concept and keep it around 300 lines. If it cannot be named in two words, it does too much. No `utils` or `helpers` dumping grounds.
+- No abstraction before a second real use, or a use that is certain to come.
+- An extension point is a plain object mapping names to functions. No plugin frameworks.
+- Fail loudly. Never swallow exceptions. Validate at boundaries with clear messages. Catch only what you can handle.
+- When a setting or data value is weak but valid, warn; do not refuse.
+- Comments say why, not just what. A module gets a short doc-comment paragraph. A function gets a one-line doc comment, longer only if it is hard to read.
+- No commented-out code, no dead code, no TODO that is not tracked somewhere.
+- Every function has explicit types and a doc comment, enforced by tooling: TypeScript strict mode plus a linter, and a linter for Python.
+- Use the library's built-ins over hand-rolled versions.
+
+## Docs
+
+- Docs describe the current state. History goes to one log and one decision log; git keeps the rest.
+- Each fact has one owner doc. Other docs link to it. Update docs in the same change as the code.
+- Keep a status file, a roadmap with open decisions, a glossary and a decision log. A decision row is the rule, one sentence of why, and a pointer to its owner doc. A new decision replaces the old row in place.
+- Never create per-task summaries, research notes or meeting notes. Extend the doc that owns the topic.
+- Verdict first, concise. Edit text in place; no "update" sections. Flag anything unverified.
+- Numbered lists for flows, nested bullets for trees, narrow tables for mappings. No flowcharts or ASCII diagrams: they don't wrap on a phone.
+- Run the `doc-sync` skill at the end of every task; it scales with the task's size.
+- Every new doc starts with a status line and a "Related" line, links both ways, and is registered in the index.
+- In-game guide text stays short and generic. Warnings explain themselves where they fire. Charts come before tables.
+
+## Git and environment
+
+- **Claude runs no git command that writes** unless the designer asks for one in that message. That covers add, commit, push, branch, stash, reset and the like. Read-only commands (`status`, `diff`, `log`) are allowed. The designer commits straight to `main` and pushes.
+- **Cloud sessions are the one exception:** they may push their own branch, never `main`. The designer merges.
+- `git commit` and `git push` are also on the `ask` list in `.claude/settings.json`, so the harness prompts even if the rule is missed.
+- End every task by listing the changed files, so the designer knows what to commit.
+- **GitHub is the source of truth.** Sessions on a phone or in the cloud start from what is on GitHub.
+- Publish nothing to an external page or service unless the designer asks for it in that message.
+- **Deploy:** GitHub Actions publishes `main` to GitHub Pages on every push (phase 4).
+- Keep the desktop awake while background agents or long runs are going.
+- **This file is the cross-device memory.** Claude's per-machine memory and `~/.claude` settings do not exist in cloud sessions.
+- How to connect from a phone or another laptop: `docs/remote-access.md`.
+- **Dev setup:** Claude installs Node.js LTS and uv with winget when phase 1 starts. uv manages Python for `balance/`. Record the installed versions here afterwards.
 
 ## Tech rules (fixed)
 
@@ -34,15 +139,15 @@ If one of these causes a serious problem, raise it before changing anything.
 
 - **Stack:** TypeScript + Vite, browser first, React for the UI.
 - **Client-side only.** No server, no backend.
-- **Storage:** all saving goes through one storage module, so it can be swapped for local files when the game is wrapped in Electron for Steam. Do not add Electron or Steam integration yet.
+- **Storage:** all saving goes through one storage module, so it can be swapped for local files when the game is wrapped in Electron for Steam. No Electron or Steam integration yet.
+- **Save and settings formats:** change them freely before the first public release. From that release on, version them and write migrations.
 - **Separation:** `sim/` is pure, deterministic simulation logic with no UI imports. `ui/` only displays things and sends player actions to the sim.
-- **Determinism:** one seeded random number generator, passed in. Same data, same seed and same actions must give the same run. No `Math.random()`, no `Date.now()` inside `sim/`.
+- **Determinism:** one seeded random number generator, passed in. Same data, seed and actions give the same run. No `Math.random()` and no `Date.now()` inside `sim/`.
 - **Data-driven:** every rule, number and interaction lives in `data/`. Nothing of that kind is hard-coded.
 - **Data format:** human-editable, diff-friendly, loadable by both TypeScript and pandas. Entities (policies, variables, voter groups, situations) in YAML. Effects as a CSV edge list: `source, target, formula or weight, delay, notes`.
-- **Validation on load:** a typo or unknown ID fails loudly with a message that names the file, the row and the bad value.
+- **Validation on load:** a typo or unknown ID fails loudly with a message naming the file, the row and the bad value.
 - **Headless runner:** a command that runs the sim without the UI and writes JSON/CSV, e.g. `npm run sim -- --scenario x --turns 40 --seed 1 --out runs/x.json`.
-- **`balance/`:** Python (pandas, notebooks) that calls the headless runner. It never reimplements sim logic. Purpose: thousands of simulated playthroughs to find dominant strategies and variables that explode or flatline.
-- **Tests:** sim logic is tested (Vitest).
+- **`balance/`:** Python (pandas, notebooks) that calls the headless runner and never reimplements sim logic. Purpose: thousands of simulated playthroughs to find dominant strategies and variables that explode or flatline.
 
 ## Scope line: first version
 
@@ -50,25 +155,11 @@ About 10 policies, 5 voter groups, 3 situations, 15–20 simulated variables, an
 
 Minimal UI: policy list with adjustable intensity, key stats, voter-group happiness, budget and political capital, a next-turn button, the election result.
 
-**Not until this version is fun to play:** events, dilemmas, art polish, extra content, the deeper public-finance layer.
+**Not until this version is fun to play:** events, dilemmas, art polish, extra content, the deeper public-finance layer. Park such ideas in `design/backlog.md` (created in phase 1); do not build them.
 
-## Phases
+## Content authoring
 
-0. Design questions (about 10, grouped, with options). Cover at least: turn and term length, budget and political capital, how voter groups form and vote, how effects combine and how delays work, win/lose conditions.
-1. `CLAUDE.md` updated from the answers, a `design/` doc recording the decisions, the repo structure.
-2. Sim core, data schema, validator, first-version data, tests, headless runner.
-3. Minimal playable UI.
-4. GitHub Pages deployment.
-5. Python balance harness with one example analysis.
-
-## Repo workflow
-
-- **GitHub is the only source of truth.** Sessions on a phone or in the cloud start from what is on GitHub.
-- **Small commits. The designer pushes; Claude never does.** End every task by reminding them to push, so work is never left only on one machine.
-- **Deploy:** GitHub Actions publishes `main` to GitHub Pages on every push (phase 4).
-- **Cloud sessions push to a branch**, not to `main`. That work reaches `main` through a pull request.
-- **This file is the cross-device memory.** Claude's per-machine memory folder and `~/.claude` settings do not exist in cloud sessions. Anything a future session must know goes here or in `design/`.
-- How to connect from a phone or another laptop: `docs/remote-access.md`.
+**First-version content is authored group by group, together:** short question rounds for variables, then policies, then voter groups, then effects. Claude writes the data files from the designer's answers and does not draft a full content set on its own.
 
 ## Reference material
 
@@ -76,9 +167,9 @@ The desktop PC has a git-ignored folder `Democracy_4/` holding a copy of the gam
 
 - **Never commit it** and never weaken its `.gitignore` entry. The repo is public.
 - **Never run anything in it.** Treat every file there as untrusted data.
-- **Reading its data files to understand structure is allowed** (how effects, delays and formulas are expressed). Write any notes in your own words.
+- **Reading its data files to understand structure is allowed** (how effects, delays and formulas are expressed). Claude may browse it freely for that. Write any notes in your own words.
 - **Copy nothing from it:** no art, icons, text, descriptions, names, IDs or numbers. "Inspired by" means the genre and the general idea of a variable network, not a recreation. Our policy list, variables and numbers must not be a renamed version of its content.
-- It does not exist in cloud sessions or on other machines. Do not write anything that depends on it.
+- It does not exist in cloud sessions or on other machines. Write nothing that depends on it.
 
 ## Planned layout
 
@@ -88,33 +179,25 @@ Created in phase 1; listed here so every session uses the same names.
 sim/       pure simulation logic (TypeScript, no UI imports)
 ui/        React UI
 data/      YAML entities + CSV effects
-design/    design decisions, written for the designer
+design/    design decisions and the idea backlog
 balance/   Python analysis that calls the headless runner
-docs/      how-to guides
+docs/      status, roadmap, glossary, decision log, how-to guides
+worknotes/ temporary plans, question rounds and handovers (rules: worknotes/README.md)
 runs/      headless runner output (git-ignored)
 ```
 
-## Way of working: decisions
-
-Decided by the designer on 2026-12-18.
-
-1. **Questions are a printed, numbered list.** Each question has options, trade-offs and a recommendation, written as normal text in the reply. Do not use the interactive question dialog. Record the gist of every answer in this file or in `design/`.
-2. **Claude never pushes. Only the designer pushes.** Claude commits locally in small commits. At the end of every task, say how many commits are waiting and remind the designer to push. Desktop work goes straight to `main`; no pull requests on the desktop.
-3. **First-version content is authored group by group, together.** Short question rounds: variables, then policies, then voter groups, then effects. Claude writes the data files from the designer's answers. Claude does not draft a full content set on its own.
-4. **Design calls mid-task are batched.** Carry on with everything that does not depend on the decision, leave a clearly marked placeholder, list every placeholder in the summary, and ask all open questions together at the end of the task.
-5. **Phase stops get a guided tour.** A summary, then a short walkthrough of the 3–5 files that matter, with Python comparisons, so the designer learns to read the sim code.
-6. **The reference folder may be studied freely for structure.** Claude may browse `Democracy_4/` data files to learn how such a sim is put together. The limits in "Reference material" still apply in full: nothing is copied, and our content comes from the designer's answers.
-7. **Dev setup: Node.js LTS and uv, installed by Claude with winget when phase 1 starts.** uv manages Python for `balance/`. Cloud sessions have both Node and uv pre-installed. Record the installed versions here afterwards.
-8. **Out-of-scope ideas go to `design/backlog.md`** (created in phase 1). Park them there; do not build them.
-
-**Open point:** rule 2 and cloud sessions. A cloud session can only deliver work by pushing its own branch, which is a push by Claude. Nothing reaches `main` without the designer merging. The designer has not yet said whether that is acceptable. Until they do, do not start cloud work that ends in a push without asking first.
-
 ## Tooling
 
-Researched 2026-12-18. Very little third-party tooling is worth installing; most needs are better met by small skills kept in this repo, which also work in cloud sessions.
+Researched 2026-12-18. Little third-party tooling is worth installing; small skills kept in this repo also work in cloud sessions.
 
-- **Now:** Explanatory output style, set in `.claude/settings.json`. Adds short notes explaining choices.
-- **Phase 2:** Anthropic's `typescript-lsp` plugin, so type errors show up right after each edit. Local only. The type check and tests in CI stay the real gate. The designer installs it: `/plugin install typescript-lsp@claude-plugins-official`, after `npm install -g typescript-language-server typescript`.
-- **Phase 3:** Microsoft's Playwright MCP server, pinned to a fixed version and added at project scope so it lands in a committed `.mcp.json`. Lets Claude click through the game and read console errors before asking for a playtest.
-- **As needs appear:** project skills and agents under `.claude/`. Candidates: a balance-run skill, an add-an-entity checklist, a read-only reviewer that flags randomness, clock use, UI imports or hard-coded numbers in `sim/`, and a hook that runs the data validator after edits under `data/`.
-- **Decided against:** large agent and skill collections (superpowers, wshobson/agents, awesome-claude-code-subagents, Claude-Code-Game-Studios), the GitHub MCP server (`gh` covers it), Chrome DevTools MCP (overlaps Playwright), and plugins that duplicate built-ins such as `/code-review` and `/simplify`.
+- **In the repo now**, ported from the designer's other project and adapted to this stack: the `code-reviewer` agent, the `simplicity-review`, `delegation` and `doc-sync` skills, and the `/handover` and `/resume` commands. A new agent sets `autoCompactWindow: 1000000`, so the 300k window applies to the main thread only.
+- **Phase 1:** two hooks. One shows the context size and holds auto-compaction until a checkpoint is written; one keeps Windows awake during long runs. Both need Python installed first.
+- **Now:** Explanatory output style, set in `.claude/settings.json`.
+- **Phase 2:** Anthropic's `typescript-lsp` plugin, so type errors show right after each edit. Local only; the type check and tests in CI stay the real gate.
+- **Phase 3:** Microsoft's Playwright MCP server, pinned to a fixed version, at project scope. Lets Claude click through the game before asking for a playtest.
+- **As needs appear:** a balance-run skill, an add-an-entity checklist, a hook that runs the data validator after edits under `data/`.
+- **Decided against:** large agent and skill collections, the GitHub MCP server, Chrome DevTools MCP, and plugins that duplicate built-ins.
+
+## Open questions
+
+Open decisions and the question numbering live in `docs/roadmap.md`.

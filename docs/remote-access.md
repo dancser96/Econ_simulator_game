@@ -84,7 +84,7 @@ Optional, for the terminal tool:
 
 Before switching device: **commit and push**. After switching: **pull**. If a session ever ends without pushing, the next device is working from stale code.
 
-On the desktop and the laptop, Claude commits but does not push. Pushing is your step: click **Sync Changes** in the VS Code Source Control panel, or run `git push` in a terminal. Claude reminds you at the end of each task.
+On the desktop and the laptop, Claude runs no git command that changes anything. Committing and pushing are your steps: in the VS Code Source Control panel, type a message, click **Commit**, then **Sync Changes**. In a terminal: `git add -A`, `git commit -m "message"`, `git push`. Claude lists the changed files at the end of each task.
 
 A cloud session is different by nature: the only way its work can leave the VM is by pushing its own branch. It never touches `main`; you merge.
 

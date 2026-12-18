@@ -1,0 +1,31 @@
+# worknotes
+
+**Status:** temporary working files. Committed, so every device sees them. Never loaded at session start.
+**Related:** `../CLAUDE.md` → Docs, `../docs/roadmap.md`.
+
+| File | Purpose | Written | Deleted |
+|---|---|---|---|
+| `handovers/<topic>.md` | Checkpoint and chat handover, one file per topic | At the end of each minor step, or by `/handover <topic>`; overwrites that topic's file | When the topic is finished |
+| `handovers/_scratch.md` | Checkpoint of a session with no topic of its own | As above | Git-ignored |
+| `<step>/` | The step being built: its questions with defaults, the answers word for word, the build plan, the review guide | At the start of the step | Whole folder, when the designer closes the step |
+
+**Rules**
+- These files are not a second source of truth. Decisions, status and open decisions go to their owner docs under `docs/`.
+- A file holds the current round only. Nothing grows into a history; git keeps the rest.
+- Before a step's folder is deleted, check that every lasting fact in it is in its owner doc.
+
+## Handover template
+
+~~~markdown
+# Handover: <topic>
+_Written: YYYY-MM-DD HH:MM · last commit: <sha>_
+
+## Goal
+## State (done / in progress / not started; uncommitted files)
+## Decisions in that chat (not yet in an owner doc)
+## Open questions (with the designer's latest leaning)
+## Running agents (name, what each is doing, what to do with its result; "none" otherwise)
+## Next steps (1–3 concrete actions, with files and functions)
+## Gotchas (dead ends, constraints easy to forget)
+## Read first (docs and files, in order)
+~~~
