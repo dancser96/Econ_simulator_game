@@ -77,7 +77,7 @@ Optional, for the terminal tool:
 3. Push when you are done (`git push`, or **Sync Changes** in VS Code). Check with `git status`: it should say *up to date with origin/main* and *nothing to commit*.
 
 **Things to know:**
-- Conversation history is stored per machine and does not sync. A new laptop starts a fresh conversation. This is fine: `CLAUDE.md` and `design/` hold everything a new session needs, and that is the reason they must stay current.
+- Conversation history is stored per machine and does not sync. A new laptop starts a fresh conversation. This is fine: `CLAUDE.md` and `docs/` hold everything a new session needs, and that is the reason they must stay current.
 - The desktop clone uses an SSH remote. The steps above use HTTPS through `gh`, which avoids creating an SSH key on the laptop.
 
 ## The rule that makes all of this work
@@ -90,7 +90,7 @@ A cloud session is different by nature: the only way its work can leave the VM i
 
 ## Playtesting from the phone
 
-This does not need Claude at all. Once GitHub Pages is set up (phase 4), every push to `main` publishes the game to a public URL, which will be recorded in `CLAUDE.md`.
+This does not need Claude at all. Once GitHub Pages is set up (stage 4), every push to `main` publishes the game to a public URL, which will be recorded in `CLAUDE.md`.
 
 ---
 *Sources: Claude Code documentation at `code.claude.com/docs` (pages: remote-control, claude-code-on-the-web, cloud-environments, setup, sessions, memory), read on 2026-12-18. Product details change; if a menu name here no longer matches, check those pages.*

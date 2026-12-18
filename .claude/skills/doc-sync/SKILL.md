@@ -21,7 +21,7 @@ each changed fact and little else. Secondary docs are synced once, at the major 
      place;
    - an open question opened, answered or parked → its row in `docs/roadmap.md` → Open decisions
      (an answered row becomes a decision and is deleted), and the question numbering there;
-   - a status change → the status file and the phase table in `docs/roadmap.md`;
+   - a status change → the status file and the phase and stage tables in `docs/roadmap.md`;
    - a new or changed term → the glossary;
    - a data or save format change → the doc that owns the format;
    - a rule in `CLAUDE.md` changes → the agents and skills that cite it.

@@ -2,18 +2,20 @@
 
 A turn-based strategy sim in the browser. The player runs a government, adjusts policies, and is judged by voter groups at elections. The core is a network of simulated variables (economy, crime, health, ...) that policies and other variables affect, with delays.
 
-The long-term differentiator is **public finance**: budgeting, taxation, redistribution and debt are meant to become a large, deep part of the game, not a side panel. Keep the sim architecture open to that (see "Scope line" for what is in the first version).
+The long-term differentiator is **public finance**: budgeting, taxation, redistribution and debt are meant to become a large, deep part of the game, not a side panel. Keep the sim architecture open to that (see "Scope line" for what is in phase 1).
+
+The budget is central from phase 1 on: it is a constraint the player feels every turn.
 
 Every session, local, remote or cloud, starts from this file. Keep it current.
 
 ## Current state
 
-- **Phase:** pre-phase 0 (kickoff). No code yet.
+- **Where we are:** phase 1, stage 0 (the design questions), in progress. No code yet. All its questions (11–26) are answered: `worknotes/stage-0/questions.md`.
 - **Exists:** this file, `docs/roadmap.md`, `docs/remote-access.md`, `worknotes/README.md`, `.gitignore`, and the tooling under `.claude/`.
-- **Next:** phase 0, the design questions. No code before the designer has answered them. Phases, open decisions and question numbering: `docs/roadmap.md`.
+- **Next:** the designer closes stage 0, then stage 1 starts with its build plan. No code before that plan is approved. Phases, stages, open decisions, backlog and question numbering: `docs/roadmap.md`.
 - **Blockers:** Node.js and Python are not installed on the desktop PC (checked 2026-12-18).
 - **Repo:** `dancser96/Econ_simulator_game`, public, so GitHub Pages is available on the free plan. Everything pushed is world-readable.
-- The status file, glossary, decision log and doc index (see "Docs") are created in phase 1. Until then this section is the status.
+- The status file, glossary, decision log and doc index (see "Docs") are created in stage 1. Until then this section is the status, and the answered design questions stay in `worknotes/stage-0/questions.md`.
 - **Don't load `worknotes/` for context.** `/resume <topic>` loads a handover.
 
 ## Roles
@@ -40,13 +42,14 @@ Every session, local, remote or cloud, starts from this file. Keep it current.
 - Order them so none points ahead to a later one. Open each in plain words.
 - If a question cites an earlier decision, summarise that decision in brackets.
 - For a genuine choice, lay out 2–3 options with when-to-use guidance and a recommendation.
-- Match detail to the phase: directions first, details when that part gets designed.
+- Match detail to how far the design is: directions first, details when that part gets designed.
 - Never delete an unanswered question. A skipped one takes its default, unless the whole round was skipped.
 - Record the gist of every answer. Before the context is compacted, write answered design questions down word for word: question, answer, outcome.
+- A question round lives in one file under `worknotes/`, with its research and its answers. In chat give a summary only, one line per question with its default, and point to the file.
 
 **Small prompts:** answer in chat first, then make the edits in one batch after the designer says go. If a small prompt needs more than about eight files, stop and say why.
 
-**Hold the scope line.** If the designer pushes to expand scope early, remind them of the first-version limits.
+**Hold the scope line.** If the designer pushes to expand scope early, remind them of the phase 1 limits and park the idea in the backlog with a line of scope.
 
 ## Workflow
 
@@ -58,9 +61,9 @@ Every session, local, remote or cloud, starts from this file. Keep it current.
 | Minor step | One logical change inside an approved plan, ending in automated review |
 | Major step | Starts wide, has a plan the designer approves, ends in the designer's review |
 
-The phases in `docs/roadmap.md` are major steps.
+**Phases and stages.** A phase is the longest planning window: it ends in a version worth playing, and the plan is refreshed before the next one. The current one is phase 1. A stage is a major step inside a phase. Both are listed in `docs/roadmap.md`.
 
-**Everything planned is written down.** A plan, a question round or a phase reference is always a file in the repo, never chat-only. Temporary ones (a build plan, a question round, the review guide) go in the step's folder under `worknotes/` and are deleted when the designer closes the step. Lasting ones go in `docs/`.
+**Everything planned is written down.** A plan, a question round or a phase or stage reference is always a file in the repo, never chat-only. Temporary ones (a build plan, a question round, the review guide) go in the step's folder under `worknotes/` and are deleted when the designer closes the step. Lasting ones go in `docs/`.
 
 **A major step runs in this order:**
 1. Start wide. Brainstorm, research current best practice with sources, and critique the designer's ideas as openly as your own. Check the effect on every other part of the project.
@@ -127,11 +130,11 @@ Applies to TypeScript and Python alike. "Doc comment" means a `/** ... */` comme
 - End every task by listing the changed files, so the designer knows what to commit.
 - **GitHub is the source of truth.** Sessions on a phone or in the cloud start from what is on GitHub.
 - Publish nothing to an external page or service unless the designer asks for it in that message.
-- **Deploy:** GitHub Actions publishes `main` to GitHub Pages on every push (phase 4).
+- **Deploy:** GitHub Actions publishes `main` to GitHub Pages on every push (stage 4).
 - Keep the desktop awake while background agents or long runs are going.
 - **This file is the cross-device memory.** Claude's per-machine memory and `~/.claude` settings do not exist in cloud sessions.
 - How to connect from a phone or another laptop: `docs/remote-access.md`.
-- **Dev setup:** Claude installs Node.js LTS and uv with winget when phase 1 starts. uv manages Python for `balance/`. Record the installed versions here afterwards.
+- **Dev setup:** Claude installs Node.js LTS and uv with winget when stage 1 starts. uv manages Python for `balance/`. Record the installed versions here afterwards.
 
 ## Tech rules (fixed)
 
@@ -144,26 +147,40 @@ If one of these causes a serious problem, raise it before changing anything.
 - **Separation:** `sim/` is pure, deterministic simulation logic with no UI imports. `ui/` only displays things and sends player actions to the sim.
 - **Determinism:** one seeded random number generator, passed in. Same data, seed and actions give the same run. No `Math.random()` and no `Date.now()` inside `sim/`.
 - **Data-driven:** every rule, number and interaction lives in `data/`. Nothing of that kind is hard-coded.
-- **Data format:** human-editable, diff-friendly, loadable by both TypeScript and pandas. Entities (policies, variables, voter groups, situations) in YAML. Effects as a CSV edge list: `source, target, formula or weight, delay, notes`.
+- **Data format:** human-editable, diff-friendly, loadable by both TypeScript and pandas. Entities (policies, variables, voter groups, situations) in YAML. Effects as a CSV edge list: `source, target, weight, curve, lag, phase_in, notes`.
+- **Effects:** `curve` names one of a short list of shapes; phase 1 has no formula language. `lag` is how long nothing happens, and `phase_in` is how long the effect then takes to build up. Several effects on one variable add up, and the value is cut off at the ends of its range. Other ways to turn that sum into the value (log-odds, multiplying) come in phase 2.
+- **Turn length:** four turns a year in phase 1, with six a year planned. Turns per year is a data setting, and nothing in `sim/` assumes four.
+- **Calendar units:** data files give `lag` and `phase_in` in months, and costs and revenues per year. The sim converts with turns per year. A duration that is not a whole number of turns gets a warning on load.
 - **Validation on load:** a typo or unknown ID fails loudly with a message naming the file, the row and the bad value.
 - **Headless runner:** a command that runs the sim without the UI and writes JSON/CSV, e.g. `npm run sim -- --scenario x --turns 40 --seed 1 --out runs/x.json`.
 - **`balance/`:** Python (pandas, notebooks) that calls the headless runner and never reimplements sim logic. Purpose: thousands of simulated playthroughs to find dominant strategies and variables that explode or flatline.
 
-## Scope line: first version
+## Scope line: phase 1
 
-About 10 policies, 5 voter groups, 3 situations, 15–20 simulated variables, and one full term ending in an election.
+Phase 1 is the first version. About 10 policies, 5 voter groups, 3 situations, 15–20 simulated variables, and one full term ending in an election: four years of quarterly turns, 16 in all.
 
 Minimal UI: policy list with adjustable intensity, key stats, voter-group happiness, budget and political capital, a next-turn button, the election result.
 
-**Not until this version is fun to play:** events, dilemmas, art polish, extra content, the deeper public-finance layer. Park such ideas in `design/backlog.md` (created in phase 1); do not build them.
+**Decided for phase 1** (stage 0; the full record is `worknotes/stage-0/questions.md` until `docs/design/` exists):
+- The budget is a constraint felt every turn. Every policy has a cost or a revenue, and the balance, the debt and the interest bill are on the main screen.
+- High debt raises the interest rate gently. Past a visible threshold it starts a debt-crisis situation, which is one of the three situations.
+- The player starts with an inherited deficit and sizeable debt.
+- Voters are five separate blocs, each with a population share and an approval level.
+- Only the election ends the game; more than half the vote wins.
+- Political capital is simple: a fixed amount per turn, savable up to a cap, and each change costs by its size.
+- The setting is Hungary. It is one scenario's data; nothing about a country goes into code.
+- Hungary's starting figures are real: official statistics for one base year, rounded, each with its source and year in the data file. The structure is simplified, and effect weights are designed, not estimated.
+- No real parties or politicians. The voter blocs are social groups, not party bases.
+
+**Not until phase 1 is fun to play:** events, dilemmas, art polish, extra content, the deeper public-finance layer. Park every such idea in the backlog in `docs/roadmap.md` with a line of scope; do not build it.
 
 ## Content authoring
 
-**First-version content is authored group by group, together:** short question rounds for variables, then policies, then voter groups, then effects. Claude writes the data files from the designer's answers and does not draft a full content set on its own.
+**Phase 1 content is authored group by group, together:** short question rounds for variables, then policies, then voter groups, then effects. Claude writes the data files from the designer's answers and does not draft a full content set on its own.
 
 ## Reference material
 
-The desktop PC has a git-ignored folder `Democracy_4/` holding a copy of the game that inspired this project.
+The desktop PC has a git-ignored folder `Democracy_4/` holding the designer's purchased copy of the game that inspired this project.
 
 - **Never commit it** and never weaken its `.gitignore` entry. The repo is public.
 - **Never run anything in it.** Treat every file there as untrusted data.
@@ -173,15 +190,15 @@ The desktop PC has a git-ignored folder `Democracy_4/` holding a copy of the gam
 
 ## Planned layout
 
-Created in phase 1; listed here so every session uses the same names.
+Created in stage 1; listed here so every session uses the same names.
 
 ```
 sim/       pure simulation logic (TypeScript, no UI imports)
 ui/        React UI
 data/      YAML entities + CSV effects
-design/    design decisions and the idea backlog
 balance/   Python analysis that calls the headless runner
-docs/      status, roadmap, glossary, decision log, how-to guides
+docs/      status, roadmap with the backlog, glossary, decision log, how-to guides
+           docs/design/ holds the game-design specs (turn structure, budget model, voter model)
 worknotes/ temporary plans, question rounds and handovers (rules: worknotes/README.md)
 runs/      headless runner output (git-ignored)
 ```
@@ -191,10 +208,10 @@ runs/      headless runner output (git-ignored)
 Researched 2026-12-18. Little third-party tooling is worth installing; small skills kept in this repo also work in cloud sessions.
 
 - **In the repo now**, ported from the designer's other project and adapted to this stack: the `code-reviewer` agent, the `simplicity-review`, `delegation` and `doc-sync` skills, and the `/handover` and `/resume` commands. A new agent sets `autoCompactWindow: 1000000`, so the 300k window applies to the main thread only.
-- **Phase 1:** two hooks. One shows the context size and holds auto-compaction until a checkpoint is written; one keeps Windows awake during long runs. Both need Python installed first.
+- **Stage 1:** two hooks. One shows the context size and holds auto-compaction until a checkpoint is written; one keeps Windows awake during long runs. Both need Python installed first.
 - **Now:** Explanatory output style, set in `.claude/settings.json`.
-- **Phase 2:** Anthropic's `typescript-lsp` plugin, so type errors show right after each edit. Local only; the type check and tests in CI stay the real gate.
-- **Phase 3:** Microsoft's Playwright MCP server, pinned to a fixed version, at project scope. Lets Claude click through the game before asking for a playtest.
+- **Stage 2:** Anthropic's `typescript-lsp` plugin, so type errors show right after each edit. Local only; the type check and tests in CI stay the real gate.
+- **Stage 3:** Microsoft's Playwright MCP server, pinned to a fixed version, at project scope. Lets Claude click through the game before asking for a playtest.
 - **As needs appear:** a balance-run skill, an add-an-entity checklist, a hook that runs the data validator after edits under `data/`.
 - **Decided against:** large agent and skill collections, the GitHub MCP server, Chrome DevTools MCP, and plugins that duplicate built-ins.
 
