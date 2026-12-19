@@ -1,0 +1,10 @@
+dist
+node_modules
+Democracy_4
+runs
+package-lock.json
+*.md
+.claude
+worknotes
+docs
+data

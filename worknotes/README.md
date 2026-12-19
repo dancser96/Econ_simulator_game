@@ -12,7 +12,7 @@
 **Rules**
 - These files are not a second source of truth. Decisions, status and open decisions go to their owner docs under `docs/`.
 - A file holds the current round only. Nothing grows into a history; git keeps the rest.
-- Before a step's folder is deleted, check that every lasting fact in it is in its owner doc.
+- Before a step's folder is deleted, go through its question-and-answer file item by item and confirm that every lasting fact (each answer, finding, caution and source) is in its owner doc. The review guide lists where each part went.
 
 ## Handover template
 

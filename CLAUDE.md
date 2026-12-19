@@ -10,12 +10,9 @@ Every session, local, remote or cloud, starts from this file. Keep it current.
 
 ## Current state
 
-- **Where we are:** phase 1, stage 0 (the design questions), in progress. No code yet. All its questions (11–26) are answered: `worknotes/stage-0/questions.md`.
-- **Exists:** this file, `docs/roadmap.md`, `docs/remote-access.md`, `worknotes/README.md`, `.gitignore`, and the tooling under `.claude/`.
-- **Next:** the designer closes stage 0, then stage 1 starts with its build plan. No code before that plan is approved. Phases, stages, open decisions, backlog and question numbering: `docs/roadmap.md`.
-- **Blockers:** Node.js and Python are not installed on the desktop PC (checked 2026-12-18).
+- **Where we are:** phase 1, stage 1 (foundations) is built and waits for the designer's review. What is being worked on, what is next and the log of major changes: `docs/status.md`.
+- **Docs:** start at `docs/README.md`, the index. Phases, stages, open decisions, backlog and question numbering are in `docs/roadmap.md`. What the game does is in `docs/design/`. The reasons are in `docs/decisions.md`.
 - **Repo:** `dancser96/Econ_simulator_game`, public, so GitHub Pages is available on the free plan. Everything pushed is world-readable.
-- The status file, glossary, decision log and doc index (see "Docs") are created in stage 1. Until then this section is the status, and the answered design questions stay in `worknotes/stage-0/questions.md`.
 - **Don't load `worknotes/` for context.** `/resume <topic>` loads a handover.
 
 ## Roles
@@ -65,6 +62,8 @@ Every session, local, remote or cloud, starts from this file. Keep it current.
 
 **Everything planned is written down.** A plan, a question round or a phase or stage reference is always a file in the repo, never chat-only. Temporary ones (a build plan, a question round, the review guide) go in the step's folder under `worknotes/` and are deleted when the designer closes the step. Lasting ones go in `docs/`.
 
+**Sweep before deleting.** Before a question-and-answer file is deleted, go through it item by item and confirm that every lasting fact (each answer, finding, caution and source) is in a lasting doc. List where each part went in the review guide.
+
 **A major step runs in this order:**
 1. Start wide. Brainstorm, research current best practice with sources, and critique the designer's ideas as openly as your own. Check the effect on every other part of the project.
 2. Close the design rounds and record the decisions.
@@ -80,6 +79,8 @@ Every session, local, remote or cloud, starts from this file. Keep it current.
 
 **Status line.** One line at each step boundary: what finished, what is running, what is next.
 
+**Usage report.** At the end of a major step, and of any other big build, run `/efficiency` and give the designer a short breakdown of token usage by model.
+
 **Time.** Set no time targets. Keep test loops tight. Give every background run a deadline.
 
 ## Verification
@@ -89,7 +90,7 @@ Every session, local, remote or cloud, starts from this file. Keep it current.
 - A subagent's report is a claim until you have seen its output and read its diff.
 - Find a bug's root cause before fixing it: read the whole error, reproduce it, test one hypothesis at a time. After three failed fixes, stop and question the design with the designer.
 - Keep tests light: cover what really must not break, plus one end-to-end test. No mocks where real small data works.
-- Run the whole test suite and the type check after every minor step. If the suite ever takes more than about a minute, raise it with the designer.
+- Run `npm run check` (type check, lint, format check, tests) after every minor step, and `npm run lint:py` when Python changed. If the suite ever takes more than about a minute, raise it with the designer.
 
 ## Code style
 
@@ -134,7 +135,9 @@ Applies to TypeScript and Python alike. "Doc comment" means a `/** ... */` comme
 - Keep the desktop awake while background agents or long runs are going.
 - **This file is the cross-device memory.** Claude's per-machine memory and `~/.claude` settings do not exist in cloud sessions.
 - How to connect from a phone or another laptop: `docs/remote-access.md`.
-- **Dev setup:** Claude installs Node.js LTS and uv with winget when stage 1 starts. uv manages Python for `balance/`. Record the installed versions here afterwards.
+- **Dev setup on the desktop** (installed 2026-12-19): Node.js 26.15.1 with npm 11.21.3, uv 0.14.0, and Python 3.14.11 managed by uv. Package versions are pinned exactly in `package.json`; TypeScript stays on 6.0.x until `typescript-eslint` accepts 7.
+- **Running Python:** on the desktop the names `python` and `python3` are Microsoft Store placeholders. Use `uv run <file>`, or `sh .claude/run_python.sh <file under .claude/>`, which also works in cloud sessions.
+- **After cloning:** `npm ci`. Then `npm run dev` serves the game, `npm run check` runs every check, and `npm run build` builds it.
 
 ## Tech rules (fixed)
 
@@ -161,16 +164,7 @@ Phase 1 is the first version. About 10 policies, 5 voter groups, 3 situations, 1
 
 Minimal UI: policy list with adjustable intensity, key stats, voter-group happiness, budget and political capital, a next-turn button, the election result.
 
-**Decided for phase 1** (stage 0; the full record is `worknotes/stage-0/questions.md` until `docs/design/` exists):
-- The budget is a constraint felt every turn. Every policy has a cost or a revenue, and the balance, the debt and the interest bill are on the main screen.
-- High debt raises the interest rate gently. Past a visible threshold it starts a debt-crisis situation, which is one of the three situations.
-- The player starts with an inherited deficit and sizeable debt.
-- Voters are five separate blocs, each with a population share and an approval level.
-- Only the election ends the game; more than half the vote wins.
-- Political capital is simple: a fixed amount per turn, savable up to a cap, and each change costs by its size.
-- The setting is Hungary. It is one scenario's data; nothing about a country goes into code.
-- Hungary's starting figures are real: official statistics for one base year, rounded, each with its source and year in the data file. The structure is simplified, and effect weights are designed, not estimated.
-- No real parties or politicians. The voter blocs are social groups, not party bases.
+**What is decided for phase 1** is in `docs/design/`: the turn and term, effects, the budget, voters and the Hungary scenario. Each spec also lists what is still open and in which round it gets decided.
 
 **Not until phase 1 is fun to play:** events, dilemmas, art polish, extra content, the deeper public-finance layer. Park every such idea in the backlog in `docs/roadmap.md` with a line of scope; do not build it.
 
@@ -188,18 +182,18 @@ The desktop PC has a git-ignored folder `Democracy_4/` holding the designer's pu
 - **Copy nothing from it:** no art, icons, text, descriptions, names, IDs or numbers. "Inspired by" means the genre and the general idea of a variable network, not a recreation. Our policy list, variables and numbers must not be a renamed version of its content.
 - It does not exist in cloud sessions or on other machines. Write nothing that depends on it.
 
-## Planned layout
+## Layout
 
-Created in stage 1; listed here so every session uses the same names.
+The first three exist. The others are created with their first file; the names are fixed so every session uses the same ones.
 
 ```
+ui/        React UI (a placeholder page so far)
+docs/      index, status, roadmap with the backlog, glossary, decision log, how-to guides
+           docs/design/ holds the game-design specs
+worknotes/ temporary plans, question rounds and handovers (rules: worknotes/README.md)
 sim/       pure simulation logic (TypeScript, no UI imports)
-ui/        React UI
 data/      YAML entities + CSV effects
 balance/   Python analysis that calls the headless runner
-docs/      status, roadmap with the backlog, glossary, decision log, how-to guides
-           docs/design/ holds the game-design specs (turn structure, budget model, voter model)
-worknotes/ temporary plans, question rounds and handovers (rules: worknotes/README.md)
 runs/      headless runner output (git-ignored)
 ```
 
@@ -208,7 +202,11 @@ runs/      headless runner output (git-ignored)
 Researched 2026-12-18. Little third-party tooling is worth installing; small skills kept in this repo also work in cloud sessions.
 
 - **In the repo now**, ported from the designer's other project and adapted to this stack: the `code-reviewer` agent, the `simplicity-review`, `delegation` and `doc-sync` skills, and the `/handover` and `/resume` commands. A new agent sets `autoCompactWindow: 1000000`, so the 300k window applies to the main thread only.
-- **Stage 1:** two hooks. One shows the context size and holds auto-compaction until a checkpoint is written; one keeps Windows awake during long runs. Both need Python installed first.
+- **Hooks**, registered in `.claude/settings.json` and started through `.claude/run_python.sh`:
+  - `.claude/hooks/compact_gate.py` adds a line with the context size once it passes 225k tokens. From 300k it holds auto-compaction back until a handover is written, lets it through at 400k without one, and adds the handover back after the compaction.
+  - `.claude/hooks/keep_awake.py` keeps Windows awake for about an hour after the latest tool call. A closed laptop lid still sleeps the machine.
+- **`/efficiency`** runs `.claude/scripts/session_usage.py`: where the tokens went, by model, thread and subagent, at list prices copied from the designer's other project.
+- **Lint rules** in `eslint.config.js` make two tech rules errors: inside `sim/`, an import from `ui/` or React, and any use of `Math.random`, `Date.now` or `new Date()`.
 - **Now:** Explanatory output style, set in `.claude/settings.json`.
 - **Stage 2:** Anthropic's `typescript-lsp` plugin, so type errors show right after each edit. Local only; the type check and tests in CI stay the real gate.
 - **Stage 3:** Microsoft's Playwright MCP server, pinned to a fixed version, at project scope. Lets Claude click through the game before asking for a playtest.

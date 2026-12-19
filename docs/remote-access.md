@@ -1,5 +1,8 @@
 # Working on the game away from the desktop
 
+**Status:** current. The deploy to GitHub Pages it mentions arrives in stage 4.
+**Related:** [docs index](README.md), `../CLAUDE.md` → Git and environment.
+
 GitHub is the source of truth. Whatever is not pushed does not exist for any other device.
 There are three ways to keep working, and they behave differently.
 
