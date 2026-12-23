@@ -10,7 +10,9 @@ bill.
 
 1. **Tokens and dollars by model:** a short table (new input, cache read, output, list-price
    dollars), then the total and its shares: main thread against subagents; cache writes against
-   cache reads against output; the Fable share of the total.
+   cache reads against output; the Fable share against the 25–30% ceiling (`CLAUDE.md` →
+   Workflow, Subagents). When it is above the ceiling, name the largest Fable cost and what
+   would have moved it to a cheaper model.
 2. **Whole-context cache rewrites:** how many, their share of the spend, and what the largest
    group points to. Subagent rewrites after a 5–60 minute gap mean the machine slept or a command
    ran past five minutes. Main-thread rewrites after more than an hour mean a long context was

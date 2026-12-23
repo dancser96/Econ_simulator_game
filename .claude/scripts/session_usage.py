@@ -38,6 +38,8 @@ LARGE_PROMPT_TOKENS = 100_000
 LARGE_PROMPT_FACTOR = {"haiku-5-5": 5.0}
 WRITE_5M, WRITE_1H = 1.25, 2.0
 CONTEXT_BUCKETS_K = [(0, 100), (100, 200), (200, 300), (300, 500), (500, 10**6)]
+# The ceiling for the top model's share of the dollars (CLAUDE.md, Workflow).
+FABLE_TARGET = "target: at most 25-30%"
 
 
 @dataclass
@@ -304,7 +306,7 @@ def show_categories(requests: list[Request], total: float) -> None:
         rows.append([label] + [sum(r.cost[c] for r in rs) for c in ("write", "read", "output")])
     print_table("Dollars by category", ["threads", "cache write", "cache read", "output"], rows)
     fable = sum_usd([r for r in requests if r.model.startswith("fable")])
-    print(f"Fable share of the total: {100 * fable / total:.0f}%")
+    print(f"Fable share of the total: {100 * fable / total:.0f}% ({FABLE_TARGET})")
 
 
 def show_context_sizes(requests: list[Request]) -> None:

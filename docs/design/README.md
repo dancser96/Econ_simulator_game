@@ -1,6 +1,6 @@
 # Game design
 
-**Status:** phase 1 design directions are decided (stage 0, closed 2026-12-19). No content is authored yet: no variable, policy, voter bloc or number.
+**Status:** phase 1 design directions are decided (stage 0, closed 2026-12-19). The variable list, starting figures, ranges and the list of twelve policies are chosen ([scenario.md](scenario.md)), with the levels of every lever, and so are the paths of growth abroad ([effects.md](effects.md)), the eight voter groups ([voters.md](voters.md)), the three situations ([scenario.md](scenario.md)) and the political-capital formula ([turn.md](turn.md)). No content is authored in data yet: no variable file, policy, voter group, situation or effect.
 **Related:** [docs index](../README.md), [decision log](../decisions.md), [roadmap](../roadmap.md) (open decisions and backlog), [glossary](../glossary.md).
 
 This folder owns what the game does. Each spec has three parts: what is decided, what is still open and where it gets decided, and the evidence with its sources.
@@ -9,15 +9,15 @@ This folder owns what the game does. Each spec has three parts: what is decided,
 
 | Spec | Owns |
 |---|---|
-| [turn.md](turn.md) | Turn and term length, calendar units, political capital |
-| [effects.md](effects.md) | How policies and variables push other variables: the effects file, curves, lag and phase-in, how effects add up |
-| [budget.md](budget.md) | The budget as a per-turn constraint, debt and interest, the debt crisis, the starting position |
-| [voters.md](voters.md) | The five voter blocs, approval, the election and the ending |
-| [scenario.md](scenario.md) | Hungary as one scenario's data, the sourcing rule, no real politics |
+| [turn.md](turn.md) | Turn and term length, calendar units, political capital and the cost of a change, policy steps |
+| [effects.md](effects.md) | How policies and variables push other variables: the effects file, curves, lag, phase-in and instant share, how effects add up, the paths of growth abroad |
+| [budget.md](budget.md) | The budget as a per-turn constraint, tax revenue and the collected share, the spending trend, debt and interest, the debt crisis, the starting position |
+| [voters.md](voters.md) | The eight voter groups in two layers, approval, the election and the ending |
+| [scenario.md](scenario.md) | Hungary as one scenario's data, the sourcing rule, the variable list and ranges, the policy list, the situation list, no real politics |
 
 ## Phase 1 in one paragraph
 
-The player runs Hungary's government for one four-year term of 16 quarterly turns. Each turn they adjust about ten policies, limited by political capital. Every policy costs or earns money, and the budget balance, the debt and the interest bill are always on screen. Policies and variables push other variables through a network of effects with delays. Five voter blocs react, and the term ends in an election that the player wins with more than half the vote. The limits on content are the scope line in [`../../CLAUDE.md`](../../CLAUDE.md).
+The player runs Hungary's government for one four-year term of 16 quarterly turns. Each turn they adjust twelve policies, limited by political capital. Nearly every policy costs or earns money, and the budget balance, the debt and the interest bill are always on screen. Policies and variables push other variables through a network of effects with delays. Eight voter groups in two layers (livelihood and income) react, and the term ends in an election that the player wins with more than half the vote. The limits on content are the scope line in [`../../CLAUDE.md`](../../CLAUDE.md).
 
 ## Design principles
 

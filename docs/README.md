@@ -18,11 +18,11 @@
 
 | Spec | Owns |
 |---|---|
-| [design/turn.md](design/turn.md) | Turn and term length, calendar units, political capital |
+| [design/turn.md](design/turn.md) | Turn and term length, calendar units, political capital and the cost of a change |
 | [design/effects.md](design/effects.md) | The effects file, curves, lag and phase-in, how effects add up |
 | [design/budget.md](design/budget.md) | The budget constraint, debt and interest, the debt crisis, the starting position |
-| [design/voters.md](design/voters.md) | Voter blocs, approval, the election and the ending |
-| [design/scenario.md](design/scenario.md) | Hungary as data, the sourcing rule, no real politics |
+| [design/voters.md](design/voters.md) | Voter groups, approval, the election and the ending |
+| [design/scenario.md](design/scenario.md) | Hungary as data, the sourcing rule, the variable, policy and situation lists, no real politics |
 
 ## Who owns what
 

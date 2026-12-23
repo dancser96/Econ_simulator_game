@@ -10,7 +10,7 @@ Every session, local, remote or cloud, starts from this file. Keep it current.
 
 ## Current state
 
-- **Where we are:** phase 1, stage 1 (foundations) is built and waits for the designer's review. What is being worked on, what is next and the log of major changes: `docs/status.md`.
+- **Where we are:** phase 1, stage 2 (sim core): it runs in two chats. The content chat has question rounds 1 to 7 answered (the policies, the political-capital formula, the voter groups and the three situations are picked) and is writing round 8, from question 90; `/resume stage-2` continues it. The engine chat builds the sim core on the designer's go; `/resume stage-2-engine` starts it, and its questions are numbered E1, E2 and so on. Stage 1 (foundations) is closed. What is being worked on, what is next and the log of major changes: `docs/status.md`.
 - **Docs:** start at `docs/README.md`, the index. Phases, stages, open decisions, backlog and question numbering are in `docs/roadmap.md`. What the game does is in `docs/design/`. The reasons are in `docs/decisions.md`.
 - **Repo:** `dancser96/Econ_simulator_game`, public, so GitHub Pages is available on the free plan. Everything pushed is world-readable.
 - **Don't load `worknotes/` for context.** `/resume <topic>` loads a handover.
@@ -42,7 +42,7 @@ Every session, local, remote or cloud, starts from this file. Keep it current.
 - Match detail to how far the design is: directions first, details when that part gets designed.
 - Never delete an unanswered question. A skipped one takes its default, unless the whole round was skipped.
 - Record the gist of every answer. Before the context is compacted, write answered design questions down word for word: question, answer, outcome.
-- A question round lives in one file under `worknotes/`, with its research and its answers. In chat give a summary only, one line per question with its default, and point to the file.
+- Open questions live in `questions.md` in the step's folder under `worknotes/`, the newest round on top, with the research below them. An answered round moves to `answers.md` in the same folder, word for word with its outcomes. In chat give a summary only, one line per question with its default, and point to the file.
 
 **Small prompts:** answer in chat first, then make the edits in one batch after the designer says go. If a small prompt needs more than about eight files, stop and say why.
 
@@ -62,7 +62,7 @@ Every session, local, remote or cloud, starts from this file. Keep it current.
 
 **Everything planned is written down.** A plan, a question round or a phase or stage reference is always a file in the repo, never chat-only. Temporary ones (a build plan, a question round, the review guide) go in the step's folder under `worknotes/` and are deleted when the designer closes the step. Lasting ones go in `docs/`.
 
-**Sweep before deleting.** Before a question-and-answer file is deleted, go through it item by item and confirm that every lasting fact (each answer, finding, caution and source) is in a lasting doc. List where each part went in the review guide.
+**Sweep before deleting.** Before a step's question and answers files are deleted, go through them item by item and confirm that every lasting fact (each answer, finding, caution and source) is in a lasting doc. List where each part went in the review guide.
 
 **A major step runs in this order:**
 1. Start wide. Brainstorm, research current best practice with sources, and critique the designer's ideas as openly as your own. Check the effect on every other part of the project.
@@ -73,13 +73,13 @@ Every session, local, remote or cloud, starts from this file. Keep it current.
 6. Review each minor step's diff with the `code-reviewer` agent and the `simplicity-review` skill. These win over the built-in review commands. Fix or justify every finding.
 7. Hand over a review guide: assumptions first, then what to check and in which order, including a short tour of the 3–5 files that matter, with Python comparisons.
 
-**Subagents.** Work in parallel by default. Hand a piece to a subagent only if it has one deliverable, owns its own files, and is big enough to be worth the agent's start-up reading. Integrate and verify every result yourself. Send cheap work to cheaper models; keep the top model for orchestration and key designs. The `delegation` skill is the procedure.
+**Subagents.** Work in parallel by default. Hand a piece to a subagent only if it has one deliverable, owns its own files, and is big enough to be worth the agent's start-up reading. Integrate and verify every result yourself. Send cheap work to cheaper models; keep the top model for orchestration and key designs. On a Fable session, Fable's share of a major step's usage is 25–30% at most, in list-price dollars as `/efficiency` reports it: Fable keeps design, the plan, integration and the conversation with the designer, and Opus, Sonnet and Haiku take the research, the building, the doc drafts and the reviews. The `delegation` skill is the procedure.
 
 **Checkpoints.** End every minor step by writing `worknotes/handovers/<topic>.md` as the last tool call, so the context can be compacted without losing state. A session with no topic of its own writes `worknotes/handovers/_scratch.md`, which git ignores. Do it earlier if the context nears 225k tokens. Auto-compact runs at 300k.
 
 **Status line.** One line at each step boundary: what finished, what is running, what is next.
 
-**Usage report.** At the end of a major step, and of any other big build, run `/efficiency` and give the designer a short breakdown of token usage by model.
+**Usage report.** At the end of a major step, and of any other big build, run `/efficiency` and give the designer a short breakdown of token usage by model, with the Fable share against its ceiling.
 
 **Time.** Set no time targets. Keep test loops tight. Give every background run a deadline.
 
@@ -150,8 +150,8 @@ If one of these causes a serious problem, raise it before changing anything.
 - **Separation:** `sim/` is pure, deterministic simulation logic with no UI imports. `ui/` only displays things and sends player actions to the sim.
 - **Determinism:** one seeded random number generator, passed in. Same data, seed and actions give the same run. No `Math.random()` and no `Date.now()` inside `sim/`.
 - **Data-driven:** every rule, number and interaction lives in `data/`. Nothing of that kind is hard-coded.
-- **Data format:** human-editable, diff-friendly, loadable by both TypeScript and pandas. Entities (policies, variables, voter groups, situations) in YAML. Effects as a CSV edge list: `source, target, weight, curve, lag, phase_in, notes`.
-- **Effects:** `curve` names one of a short list of shapes; phase 1 has no formula language. `lag` is how long nothing happens, and `phase_in` is how long the effect then takes to build up. Several effects on one variable add up, and the value is cut off at the ends of its range. Other ways to turn that sum into the value (log-odds, multiplying) come in phase 2.
+- **Data format:** human-editable, diff-friendly, loadable by both TypeScript and pandas. Entities (policies, variables, voter groups, situations) in YAML. Effects as a CSV edge list: `source, target, weight, curve, lag, phase_in, instant_share, notes`.
+- **Effects:** `curve` names one of a short list of shapes; phase 1 has no formula language. `lag` is how long nothing happens, and `phase_in` is how long the effect then takes to build up. `instant_share` is the part of the effect that arrives at once, ahead of both. Several effects on one variable add up, and the value is cut off at the ends of its range. Other ways to turn that sum into the value (log-odds, multiplying) come in phase 2.
 - **Turn length:** four turns a year in phase 1, with six a year planned. Turns per year is a data setting, and nothing in `sim/` assumes four.
 - **Calendar units:** data files give `lag` and `phase_in` in months, and costs and revenues per year. The sim converts with turns per year. A duration that is not a whole number of turns gets a warning on load.
 - **Validation on load:** a typo or unknown ID fails loudly with a message naming the file, the row and the bad value.
@@ -160,7 +160,7 @@ If one of these causes a serious problem, raise it before changing anything.
 
 ## Scope line: phase 1
 
-Phase 1 is the first version. About 10 policies, 5 voter groups, 3 situations, 15–20 simulated variables, and one full term ending in an election: four years of quarterly turns, 16 in all.
+Phase 1 is the first version. 12 policies (three taxes, eight spending levers, the minimum wage), 8 voter groups in two layers (five by livelihood, three by income third), 3 situations (debt crisis, doctor shortage, export slump), 19 simulated variables (16 plus the collected share of each tax) plus the eight approval variables, the six budget variables and one outside driver (growth abroad), and one full term ending in an election: four years of quarterly turns, 16 in all.
 
 Minimal UI: policy list with adjustable intensity, key stats, voter-group happiness, budget and political capital, a next-turn button, the election result.
 
@@ -205,8 +205,9 @@ Researched 2026-12-18. Little third-party tooling is worth installing; small ski
 - **Hooks**, registered in `.claude/settings.json` and started through `.claude/run_python.sh`:
   - `.claude/hooks/compact_gate.py` adds a line with the context size once it passes 225k tokens. From 300k it holds auto-compaction back until a handover is written, lets it through at 400k without one, and adds the handover back after the compaction.
   - `.claude/hooks/keep_awake.py` keeps Windows awake for about an hour after the latest tool call. A closed laptop lid still sleeps the machine.
-- **`/efficiency`** runs `.claude/scripts/session_usage.py`: where the tokens went, by model, thread and subagent, at list prices copied from the designer's other project.
-- **Lint rules** in `eslint.config.js` make two tech rules errors: inside `sim/`, an import from `ui/` or React, and any use of `Math.random`, `Date.now` or `new Date()`.
+  - Neither hook has automated tests: both fail safe (a broken gate lets compaction through, a broken keep-awake changes nothing). Unverified: that Windows really stays awake (reading the request back needs administrator rights), that this editor obeys a held-back auto-compaction, and both hooks in a cloud session.
+- **`/efficiency`** runs `.claude/scripts/session_usage.py`: where the tokens went, by model, thread and subagent, at list prices copied from the designer's other project and not re-checked. The script is that project's file and is longer than the 300-line guide.
+- **Lint rules** in `eslint.config.js` make two tech rules errors: inside `sim/`, an import from `ui/` or React, and any use of `Math.random`, `Date.now`, `Date()`, `new Date()` or an import written as a function call. They catch mistakes, not deliberate evasion: `globalThis.Math.random()` passes.
 - **Now:** Explanatory output style, set in `.claude/settings.json`.
 - **Stage 2:** Anthropic's `typescript-lsp` plugin, so type errors show right after each edit. Local only; the type check and tests in CI stay the real gate.
 - **Stage 3:** Microsoft's Playwright MCP server, pinned to a fixed version, at project scope. Lets Claude click through the game before asking for a playtest.

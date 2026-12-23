@@ -48,14 +48,23 @@ looks. Pass `model` on the `Agent` call.
 | Sim core logic, the data validator, the seeded generator | `general-purpose` | opus |
 | Tests for a specified function | `general-purpose` | sonnet |
 | Doc propagation: a renamed term, cross-references, index rows | `general-purpose` | sonnet |
+| A doc draft from decided facts: a spec section, a research write-up, a review guide | `general-purpose` | opus |
 | `code-reviewer` | that agent | its own (opus) |
-| Design, the plan, choices between options, integration, docs the designer reads | main thread | session |
+| Design, the plan, choices between options, integration, the questions put to the designer | main thread | session |
 
 The top model keeps orchestration and key designs only. Escalate a piece when it turns out to need
 judgement, or when a cheaper attempt failed once. Never retry the same brief on the same model.
 
+**The Fable ceiling** (`CLAUDE.md` → Workflow, Subagents). On a Fable session, Fable's share of a
+major step is 25–30% at most, in list-price dollars as `/efficiency` reports it. What keeps it
+there:
+- no subagent runs on Fable unless the routing plan says why;
+- a doc the designer reads is drafted by Opus and read in full by the main thread;
+- the main thread stays small: a new chat from the handover at each stage boundary, tool calls
+  batched, long files read by an agent that returns the conclusion.
+
 **Routing plan.** Before a major task, show the designer one table with the plan and before
-spawning: piece, agent type, model, why.
+spawning: piece, agent type, model, why. Without it almost every token goes to the top model.
 
 ## 4. Brief
 
@@ -105,6 +114,6 @@ thread changed. Then what to review first and the open risks.
 - A design question sent out as research.
 - Vague briefs ("improve the tests", "clean this up").
 - Two agents on one file.
-- Letting every agent inherit the top model.
+- Letting every agent inherit the top model, or writing every doc on the main thread.
 - Resuming a failed worker with the same brief; fix the brief first.
 - Spawning for a single small edit.
