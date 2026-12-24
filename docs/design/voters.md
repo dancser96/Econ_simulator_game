@@ -30,16 +30,16 @@
 | Group | Low | Middle | High | Total |
 |---|---|---|---|---|
 | Pensioners | 19.6 | 6.4 | 1.3 | 27.3 |
-| Employees of private firms | 20.1 | 12.9 | 3.3 | 36.3 |
-| Public-service employees | 8.0 | 5.1 | 1.3 | 14.4 |
-| Business owners and the self-employed | 2.7 | 2.7 | 2.2 | 7.6 |
-| People out of work | 9.6 | 2.9 | 1.9 | 14.4 |
+| Employees of private firms | 19.5 | 13.2 | 3.6 | 36.3 |
+| Public-service employees | 8.6 | 4.8 | 1.0 | 14.4 |
+| Business owners and the self-employed | 2.2 | 2.5 | 2.9 | 7.6 |
+| People out of work | 10.1 | 3.1 | 1.2 | 14.4 |
 | Total | 60.0 | 30.0 | 10.0 | 100 |
 
 - The five group totals are within about two points.
 - **Every cell's split by income is an estimate.** No source publishes this table. It is Claude's fit to official income and labour figures (see Evidence).
-- Each livelihood group's split in low / middle / high, %: pensioners 72 / 23 / 5; private and public employees 55 / 36 / 9; business owners 36 / 36 / 29; out of work 67 / 20 / 13.
-- Public-service employees are spread over the income groups like private employees, up to rounding. That is the designer's rule: they are not richer on average.
+- Each livelihood group's split in low / middle / high, %: pensioners 72 / 23 / 5; private employees 54 / 36 / 10; public employees 60 / 33 / 7; business owners 29 / 33 / 38; out of work 70 / 22 / 8.
+- Private employees are a little richer than public-service employees. That is the designer's rule (2026-12-24); the size of the gap is Claude's.
 - Totals can differ from the sum of the cells by 0.1, through rounding.
 
 **What approval reacts to**
@@ -147,12 +147,12 @@
 | Inflation +1 point, while it lasts | −1.4 |
 | Net pay +5% | +1.5 |
 
-- Confirmed in the engine, for single moves at turn 1: 14th month +2.34, benefits +2.44, income tax 20% −5.46, VAT 30% −4.76, corporate tax 14% −0.67.
+- Confirmed in the engine, for single moves at turn 1: 14th month +2.34, benefits +2.44, income tax 20% −5.45, VAT 30% −4.76, corporate tax 14% −0.66.
 - Against the thirds the game had until 2026-12-24, moves that reach the low income group count about 1.6 to 1.9 times as much (VAT for good −2.4 against −1.3, benefits +2.3 against +1.5) and moves that reach the high income group about half or less (corporate tax −0.7 against −1.3).
 
 **Where approval starts**
 - A group starts at 50, plus what its own approval rows give when each policy moves from its neutral level to today's level. Only policies count, not variables.
-- Every group is then shifted by the same amount, −0.11, so that the vote starts at a tie, 50.0%. It is the neutral point until the balance runs show how hard the term is.
+- Every group is then shifted by the same amount, −0.11, so that the vote starts at a tie, 50.0%. It is a neutral point: over the term, doing nothing then ends at 47 to 52% depending on the path ([roadmap](../roadmap.md) → "Observations for stage 5 and the playtests"). Whether that is the right difficulty is still open.
 - With the income groups at 60 / 30 / 10 the rows alone already give almost a tie, so the shift is small.
 - The same rows carry on from there during the game, so the start and the play use one set of weights. The engine works the start out from the rows when a game loads.
 - Of a policy changed shortly before the game starts, only the part of the change that has arrived by then counts in the start; the effect rows deliver the rest ([architecture](../architecture.md) → Where approval starts).
@@ -202,9 +202,9 @@ Nothing for phase 1.
 
 ## Cautions
 
-- **A VAT cut paid for with corporate tax may dominate.** Only the low income group has a VAT row, but that group is 60% of adults, so three points of VAT cost about 2.4 points of vote for good and 4.8 in the first year, and a VAT cut gains as much. "Cut VAT and pay for it with corporate tax" is therefore a candidate for a dominant strategy, for the balance runs to test: in the engine, VAT 27% → 23% gained 6.57 points of vote at turn 1, while one point more corporate tax (9% → 10%) cost about 0.13.
-- **The approval rows were written for thirds and have not been changed.** The low income group, now most voters, has no row from net earnings or from the income tax (those reach it only through its livelihood groups), and the one group that rewards a smaller deficit is now a tenth of adults: one point of GDP on the balance is worth about 0.2 points of vote, against about 0.7 with thirds. Whether the rows should follow the new sizes is for the balance runs and the designer; nothing is decided.
-- **The last turn is nearly free.** A gift made in it counts in full and costs one quarter of its yearly price, and its deficit reaches no row before the election, because budget figures are read one turn late. Political capital is the only brake. The balance runs show whether a last-turn spree wins too easily.
+- **A VAT cut is strong, but paying for it with corporate tax is not dominant.** Only the low income group has a VAT row, but that group is 60% of adults, so three points of VAT cost about 2.4 points of vote for good and 4.8 in the first year, and a VAT cut gains as much. In the engine, VAT 27% → 23% gained 6.57 points of vote at turn 1, while one point more corporate tax (9% → 10%) cost about 0.13. Even so, the first balance runs found that the pair gains only about 2 points over a term on three paths and loses on the downturn path, while VAT is the one policy that stands far out ([roadmap](../roadmap.md) → "Observations for stage 5 and the playtests").
+- **The approval rows were written for thirds and have not been changed.** The low income group, now most voters, has no row from net earnings or from the income tax (those reach it only through its livelihood groups), and the one group that rewards a smaller deficit is now a tenth of adults: one point of GDP on the balance is worth about 0.2 points of vote, against about 0.7 with thirds. Whether the rows should follow the new sizes is the designer's call and still open; the balance runs did not test it.
+- **The last turn is nearly free.** A gift made in it counts in full and costs one quarter of its yearly price, and its deficit reaches no row before the election, because budget figures are read one turn late. Political capital is the only brake. The first balance runs found that lateness itself pays for a VAT cut in the last four turns, but not for a 14th month of pension, and that the best plans found start the debt crisis in turn 16, too late to cost a vote ([roadmap](../roadmap.md) → "Observations for stage 5 and the playtests"). A spree in the last turn alone was not measured.
 
 ## Evidence
 
@@ -212,7 +212,7 @@ Nothing for phase 1.
 - **Group sizes.** They come from KSH and Eurostat labour, pension and benefit figures, over about 7.68 million adults in private households. Administration, education, health and social care employ about 1.13 million people. Students aged 18 and over, parents on leave and other adults without work are Claude's estimates from those figures. (read; the sums are own)
 - **Income split.** For each group a curve was fitted to its median income and its share of people on low incomes, from Eurostat's 2025 income survey (EU-SILC) by activity. The cells were then scaled until rows and columns added up. This gave, for each livelihood group, the share of its people below the 33rd and the 67th percentile of all adults. (own)
 - **From those cut-offs to 60 / 30 / 10.** A second step on top of the fit, not a new look at the survey: for each group a straight line on the normal-distribution scale was drawn through its two points and read at the 60th and the 90th percentile. The cells were then scaled until rows and columns added up; before the scaling the columns already summed to 59.9, 29.9 and 10.2. (own: Claude's estimate)
-- **A weak spot.** 13% of people out of work land in the top 10%, more than of employees (9%). It follows from the fit, which put more of that group in the top third of incomes than in the middle one (students and parents on leave in well-off households); it has not been checked against a source. (own)
+- **Two corrections by the designer** (2026-12-24). The estimate put 13% of people out of work in the top 10%, more than of employees; 0.7 points of adults moved from there to business owners in the high income group. And private employees were made a little richer than public ones, who had the same split until then. Each time the same amounts moved back through the low and middle groups, so that every total stayed. (the directions are the designer's, the amounts Claude's; neither result is checked against a source)
 - **Conflict on pensioners.** KSH's 2020 table, by income per head, puts 19% of pensioners in the low third of adults. The 2025 fit put 44% there (after scaling), and puts 72% in the low income group, the lower 60% (19.6 of 27.3). Pensions have fallen behind pay since 2020, and the two measures differ. (read; the fit is own)
 - **Public against private.** No figures on household income by employer were found. One figure points against the designer's rule: median gross pay for full-time staff was 660 thousand forint a month in budgetary institutions, without public-works participants, and 548.76 thousand in firms. That is one person's pay in a narrower count, not household income. (read)
 - **Public employees, the narrow count.** Staff of state and municipal institutions alone are about 650,000 people, 8% of adults. The game uses the wide count. (own, from KSH's figures)
@@ -239,7 +239,7 @@ Nothing for phase 1.
 **Money, taxes and deficits**
 - Cash is the strongest lever: 6 to 15 points among those who receive it, in Uruguay, Brazil and Mexico [16] (read, as quoted there) and 15.5 in Romania [17] (read).
 - A tax-based package of 1% of GDP costs the leader's party 2.6 points of vote; spending-based packages cost nothing significant. [8] (read) In survey experiments voters object most to spending cuts. [18] (snippet)
-- For scale: per 1% of GDP the rows give about 3.5 points for income tax and about 2 for corporate tax. For VAT they give about 1.2 for good and 3 in the first year. (own)
+- For scale: per 1% of GDP the rows give about 2.9 points for income tax and about 1 for corporate tax. For VAT they give about 2.3 for good and 4.5 in the first year. (own; scaled from the figures worked out with thirds, 3.5, 2, 1.2 and 3, by how much each move's effect on the vote changed)
 - Income tax rises cost votes in 30 OECD countries, and the evidence on VAT is marginal. [19] (snippet) An IMF study finds the opposite order: per 1% of GDP, re-election chances fall by 12 points for indirect taxes, 6 for direct ones and 20 for corporate tax. [20] (read as a text summary of the paper, not its tables)
 - In Hungary, changes in a person's own income tax had no detectable effect. [14] (read)
 - A better balance is rewarded in one study, +3 to 4.5 points of re-election chance per 1% of GDP [21] (read), and punished in another [20] (read).

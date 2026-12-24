@@ -41,14 +41,16 @@ jobs:
           include-hidden-files: true
 
       # Full version on purpose: setup-uv publishes no moving `v10` tag, so `@v10` would not resolve.
-      # No cache: the repo has no uv.lock or pyproject.toml to key it on, and the only download is
-      # one small linter.
+      # The cache is keyed on uv.lock and pyproject.toml.
       - uses: astral-sh/setup-uv@v10.4.2
         with:
-          enable-cache: false
+          enable-cache: true
 
       # uvx fetches the ruff version pinned in package.json; no Python setup step is needed.
       - run: npm run lint:py
+
+      # uv installs the Python and the packages that pyproject.toml and uv.lock name.
+      - run: npm run test:py
 
   # A job here so that it waits for the checks. Until Settings → Pages → Source is "GitHub Actions",
   # expect it to FAIL (a red run on each push to `main`): configure-pages does not switch Pages on.

@@ -28,6 +28,22 @@ export function resolveChange(policy: Policy, to: number | string): number {
   return position;
 }
 
+/** Finds a policy's place in the list by its ID. */
+export function findPolicy(data: GameData, id: string): number {
+  const index = data.policies.findIndex((policy) => policy.id === id);
+  if (index === -1) throw new Error(`Unknown policy "${id}"`);
+  return index;
+}
+
+/** Refuses a turn that changes a policy twice. */
+export function refuseRepeats(changes: PolicyChange[]): void {
+  const changed = new Set<string>();
+  for (const { policy } of changes) {
+    if (changed.has(policy)) throw new Error(`Policy "${policy}" is changed twice in one turn`);
+    changed.add(policy);
+  }
+}
+
 /** Applies one turn's changes, refusing the whole set if any is invalid or it costs too much. */
 export function chargeChanges(
   data: GameData,
@@ -35,16 +51,11 @@ export function chargeChanges(
   changes: PolicyChange[],
   capital: number,
 ): { places: number[]; spent: number } {
+  refuseRepeats(changes);
   const newPlaces = [...places];
-  const changed = new Set<string>();
   let spent = 0;
   for (const change of changes) {
-    const index = data.policies.findIndex((policy) => policy.id === change.policy);
-    if (index === -1) throw new Error(`Unknown policy "${change.policy}"`);
-    if (changed.has(change.policy)) {
-      throw new Error(`Policy "${change.policy}" is changed twice in one turn`);
-    }
-    changed.add(change.policy);
+    const index = findPolicy(data, change.policy);
     const policy = data.policies[index]!;
     newPlaces[index] = resolveChange(policy, change.to);
     spent += changeCost(policy, places[index]!, newPlaces[index]!);

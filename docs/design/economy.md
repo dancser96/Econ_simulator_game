@@ -154,9 +154,11 @@ There is no row S29.
 
 **What the core rows do together**
 
-This is Claude's script with the engine's formulas, not the engine, and it is an expectation, not a test. It has not been repeated in the engine. Rows 1 to 28 are in it; the spending rows, evasion, the situations and approval are not.
+**The engine does what these rows were expected to do.** Its figures are within 0.1 of the script's in every line but the downturn path, where the export slump comes on top. Neither set is a test.
 
 Change from 2025 to the end of the fourth year. A policy move is made in the first turn and held, with both drivers flat, so its line shows the move alone.
+
+*Expected: Claude's script.* It used the engine's formulas, not the engine. Rows 1 to 28 are in it; the spending rows, evasion, the situations and approval are not.
 
 | Path or move | GDP | Net earnings | Consumption | Profits | Unemployment |
 |---|---|---|---|---|---|
@@ -174,6 +176,27 @@ Change from 2025 to the end of the fourth year. A policy move is made in the fir
 | Corporate tax → 30% | −4.2% | −2.6% | −3.0% | −6.2% | +1.0 pt |
 | Minimum wage 43% → 50% | 0.0% | +1.0% | +0.1% | −0.9% | +0.4 pt |
 | Minimum wage → 60% | −0.1% | +1.9% | −0.2% | −2.3% | +1.4 pt |
+
+*Measured: the engine, 2026-12-24.* Every row of the data is in it. Moves were played on a copy of Hungary with both drivers flat and political capital to spare, each against no move on the same copy; the paths on Hungary itself, doing nothing. Hungary's income groups were then the lower 60%, the next 30% and the top 10% of adults.
+
+| Path or move | GDP | Net earnings | Consumption | Profits | Unemployment |
+|---|---|---|---|---|---|
+| Steady path | +6.1% | +4.6% | +4.5% | +5.9% | 0.0 pt |
+| Upswing path | +8.4% | +5.6% | +5.7% | +9.1% | −0.5 pt |
+| Slowdown path | +3.9% | +3.4% | +3.0% | +2.7% | +0.5 pt |
+| Downturn path | +2.8% | +1.3% | +1.2% | +0.9% | +0.8 pt |
+| VAT 27% → 30% | −0.4% | −0.3% | −1.3% | −0.6% | +0.1 pt |
+| VAT → 35% | −1.1% | −0.9% | −3.4% | −1.7% | +0.3 pt |
+| VAT → 20% | +1.0% | +0.8% | +3.0% | +1.5% | −0.2 pt |
+| Income tax 15% → 20% | −1.4% | −7.1% | −4.3% | −2.2% | +0.4 pt |
+| Income tax → 40% | −7.2% | −35.3% | −21.1% | −10.7% | +1.8 pt |
+| Income tax → 10% | +1.4% | +7.1% | +4.3% | +2.2% | −0.4 pt |
+| Corporate tax 9% → 15% | −1.2% | −0.8% | −0.9% | −1.8% | +0.3 pt |
+| Corporate tax → 30% | −4.2% | −2.7% | −3.1% | −6.3% | +1.0 pt |
+| Minimum wage 43% → 50% | 0.0% | +1.0% | +0.1% | −0.9% | +0.4 pt |
+| Minimum wage → 60% | −0.1% | +1.9% | −0.2% | −2.3% | +1.4 pt |
+
+- **The downturn path ends lower than expected** because the export slump is on from turn 6 to turn 11. With its two economic rows taken out, the engine gives +3.1%, +2.3%, +1.9%, +1.3% and +0.8 pt, the script's line.
 
 - **The loops make any push on GDP 1.43 times as large.** More GDP brings more pay and spending, which brings more GDP. Every loop passes a row with a six-month lag, so none closes within one turn.
 - **GDP lost per forint a tax raises,** before evasion, at the end of the term: VAT 0.4, income tax 0.8, corporate tax 1.4. No row sets these; they come out of the rows together.
@@ -216,9 +239,7 @@ Change from 2025 to the end of the fourth year. A policy move is made in the fir
 
 ## Open
 
-| Question | Decided in |
-|---|---|
-| Whether the engine gives the same results as the script | Not yet checked; the data files now hold the rows, so an engine run can |
+Nothing is open. Whether the engine gives the same results as the script was checked on 2026-12-24: it does ("What the core rows do together").
 
 ## Cautions
 

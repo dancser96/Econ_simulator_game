@@ -36,9 +36,11 @@ Public finance is meant to become the game's distinguishing depth. In phase 1 th
 
 *The debt crisis*
 - It switches on when the debt is above 85% of GDP and off when the debt is back below 80%. The gap keeps it from flickering. The debt starts at 74.4% of GDP (64,923 over 87,308; Claude's arithmetic).
-- While it is on, the interest rate on the debt steps up by 2 points over 12 months, on top of the interest rule. Each point of the step costs 1% of the debt a year: about 790 billion forint when the debt stands at 85% of a fourth-year GDP of about 92,700. (own)
+- While it is on, the interest rate on the debt steps up by 1 point over 12 months, on top of the interest rule. A point costs 1% of the debt a year: about 790 billion forint when the debt stands at 85% of a fourth-year GDP of about 92,700. (own)
+  - **Why 1 point and not 2 (E55):** the game charges a new rate on the whole debt at once, while real debt is in long-dated bonds and takes the new rate slowly. The designer's words: it "shouldn't be more than 1 percent increase in interest rate". That this means exactly 1 point, and that the 12 months stay, is Claude's reading and not yet confirmed.
+  - **Measured against a step of 2 points** (quick balance runs, 2026-12-24, seed 1): on a copy, no search ended with another plan or vote, and where the crisis lasts several turns the rate ends 0.3 to 1.0 points lower. The run on the changed game agreed: all 240 searches ended the same, and no random or hand-written game moved by more than 0.14 points of the vote.
 - Every voter group's approval falls too, by the size in [voters.md](voters.md).
-- It does not push on GDP. A lower GDP would raise the debt share and keep the crisis on, which is a trap. The push can be added later if the balance runs show the crisis is too mild.
+- It does not push on GDP. A lower GDP would raise the debt share and keep the crisis on, which is a trap. The push can be added later if the crisis proves too mild. The first balance runs found that a crisis costs votes when it starts before turn 16 but does not stop the best plans found ([roadmap](../roadmap.md) → "Observations for stage 5 and the playtests"); whether that is too mild is the designer's call.
 - It costs votes but never ends the game early ([voters.md](voters.md)).
 - **Caution:** a player who changes nothing no longer reaches the debt crisis on any path; the figures are in the table under "Inflation wears the debt away" below. Extra spending seldom brings it on either: with 1,200 billion forint a year more for health, added over the first three or four turns, it comes on the downturn path only, in turn 14. (engine, 2026-12-23; no other lever tried)
 - **Caution:** once on, the crisis very likely lasts to the election, because the debt share would have to fall by five points. (own; judged before inflation wore the debt away and not re-measured since, so it may now end sooner)
@@ -68,7 +70,7 @@ Public finance is meant to become the game's distinguishing depth. In phase 1 th
 - On the steady path the debt share now stands at 75.2, 76.0, 76.7 and 77.4% after turns 4, 8, 12 and 16. It rises by about 0.9 points in the first year, as in reality in 2025, and by 0.7 to 0.8 a year after that. (engine)
 - The inflation row changes none of these figures, because inflation stays at 4.4% on all four paths. In phase 1 only VAT and the minimum wage move it, and each push fades again.
 - On the upswing path, and by a hair on the steady path (50.04%), doing nothing now wins the election.
-- The thresholds of the debt crisis stay; whether the budget presses enough is watched in the designer's next games and in the balance runs of stage 5 (E40).
+- The thresholds of the debt crisis stay for now (E40). The budget does not press enough yet: the first balance runs found that giving money away wins by a landslide, with 84 to 92% of the vote for the best plans found ([roadmap](../roadmap.md) → "Observations for stage 5 and the playtests"). The repair comes after phase 1 ([content roadmap](../content-roadmap.md)).
 
 *What the inflation row does.* VAT raised from 27% to 29% in turn 1 on the steady path, nothing else changed; inflation is 5.5% for four turns, then 4.4% again (engine, 2026-12-23):
 
@@ -163,7 +165,7 @@ The effect rows, each from a tax's rate to its own collected share:
 
 ## Open
 
-No question is open. To watch in play and in stage 5: whether the budget still presses enough (E40, above).
+No question is open. The balance runs found that the budget does not stop a giveaway (E40, above); how it feels is still to be watched in the designer's own games.
 
 Parked in the backlog: a yearly budget round, tax brackets, a credit-rating ladder, money printing and inflation, a legislature that must pass the budget, fiscal goals picked at the start, spending lines that each follow a variable of their own, variables that move a tax's collected share, fiscal rules.
 

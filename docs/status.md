@@ -1,33 +1,38 @@
 # Status
 
-**Status:** phase 1. Stage 3 (playable UI) is built, reviewed and handed over: a full term plays in the browser. Stage 2 (sim core) is closed; stage 3 waits for the designer's review, and the design round of stage 5 (balance harness) is closed. Updated 2026-12-24.
+**Status:** phase 1. Stage 2 (sim core) is closed. Stage 3: playable UI and stage 5: harness are built and wait for the designer's review. Updated 2026-12-24.
 **Related:** [docs index](README.md), [roadmap](roadmap.md) (the state of every stage, open decisions, backlog), [`../CLAUDE.md`](../CLAUDE.md).
 
 ## Now
 
-- **Working on:** closing stage 3 (playable UI). The wide start of stage 5 (balance harness) is done.
-  - Stage 3 is built from the approved plan (`../worknotes/stage-3/plan.md`; the screen's rules are in [screen](design/screen.md)). It was checked by independent reviews and a play-through in a real browser, and is handed over with `../worknotes/stage-3/review-guide.md`; it waits for the designer's review. The designer committed and pushed stages 2 and 3 on 2026-12-24 (7054db4). The later changes of that day, the short names of the voter groups, the workflow's new step and these docs, are not committed.
+- **Working on:** closing phase 1's building: the designer's reviews of stage 3: playable UI and stage 5: harness.
+  - Stage 3 is built from the approved plan (`../worknotes/stage-3/plan.md`; the screen's rules are in [screen](design/screen.md)). It was checked by independent reviews and a play-through in a real browser, and is handed over with `../worknotes/stage-3/review-guide.md`; it waits for the designer's review. The designer committed and pushed stages 2 and 3 on 2026-12-24 (7054db4), and that morning's later changes as a785d99.
   - Added on 2026-12-23: inflation wears the debt away and raises the interest rate on it ([budget](design/budget.md)); a trial of designs, `control` and `board`, which are both kept for now ([architecture](architecture.md) → The design trial); short names for the figures, a calmer chart scale and readable cause bars ([screen](design/screen.md)). Added on 2026-12-24: short names for the voter groups (E41).
+  - Stage 5: harness is built from the approved plan (`../worknotes/stage-5/plan.md`, approved 2026-12-24) and every step was reviewed: the runner's batch and facts commands, the Python harness in `balance/`, the run command, the report notebook and the docs ([balance runs](balance-runs.md)). It is not committed.
+  - Its first runs on Hungary (quick with two seeds, and full): the best plans found get 84 to 92% of the vote on every path by giving money away and borrowing until the election, and the budget does not stop it; VAT is the one policy that stands far out ([roadmap](roadmap.md), Observations for stage 5 and the playtests).
+  - Question E55 is answered and applied (2026-12-24): the debt crisis keeps lowering approval, and it now adds a smaller step to the interest rate ([budget](design/budget.md) → The debt crisis). The findings above were measured with the earlier step.
+  - Before any harness run the designer changed the income groups from thirds to 60 / 30 / 10 of adults (D-177, [voters](design/voters.md)).
   - The designer finds the main goal of phase 1 (playable, fun) already achieved. What follows is researched, for several countries and not only Hungary, in the [content roadmap](content-roadmap.md). Its direction is decided (D-171, D-172): phase 1 is closed first, then come the repair of the budget's pressure, deeper taxes and events. Nothing of it is built, and what each wave holds is still open.
-  - Stage 5: the design round is closed (E45 to E51, D-173 to D-176; [roadmap](roadmap.md) → Decided for stage 5). Nothing is built. The build plan is written and waits for the designer's approval (`../worknotes/stage-5/plan.md`, with questions E52 to E54). Both designs were code-reviewed and the findings fixed; the cause of the failed check on GitHub is found and fixed on the desktop, unverified there until the next push.
-  - E42 to E44 are answered with their defaults (2026-12-24): the classic screen stays as the plain base; the workflow has a new step that keeps the picture of a failed browser test, unverified until the next push; both designs are being code-reviewed, `control`'s fixes are being applied and the review of `board` is still running.
+  - Both designs, `control` and `board`, were code-reviewed and the findings fixed. The classic screen stays as the plain base (E42). The workflow keeps the picture of a failed browser test (E43), unverified until a browser test fails there.
 - **Answered so far:** rounds 1 to 12, with their outcomes in the [design specs](design/README.md) and the [decision log](decisions.md) (D-033 to D-094, D-112 to D-129 and D-145 to D-151; the sizes are in the specs only).
 - **Waiting for the designer:**
-  - the review of stage 3 (`../worknotes/stage-3/review-guide.md`);
-  - the approval of stage 5's build plan and its questions E52 to E54 (`../worknotes/stage-5/plan.md`);
-  - a commit and push of the changes of 2026-12-24, which also tests the new step of the workflow;
+  - the review of stage 3: playable UI (`../worknotes/stage-3/review-guide.md`);
+  - the review of stage 5: harness (`../worknotes/stage-5/review-guide.md`); the levels in its eight named strategies are Claude's draft;
+  - a commit and push of what changed after a785d99, the whole harness included (`uv.lock` together with `pyproject.toml`);
   - corrections to the short names of the figures and the voter groups, which are Claude's wording (`../data/hungary/variables.yaml`, `../data/hungary/voters.yaml`);
-  - Settings → Pages → Source set to "GitHub Actions", without which the publishing job fails. Whether it is done is unverified.
-- **Next:** the build of stage 5, once its plan is approved. The review of stage 3 closes that stage.
-- **Blockers:** the check on GitHub fails, and that blocks publishing. One browser test, `ui/designs/board/board.browser.test.tsx`, times out there on a click. The cause is not found, and it does not reproduce on the desktop ([architecture](architecture.md) → Tooling).
+  - Settings → Pages → Source set to "GitHub Actions", without which the publishing job fails. It is not done: the job failed for that reason on 2026-12-24 (a785d99).
+- **Next:** the two reviews close phase 1's building. Then the repair of the budget's pressure through costs that grow by themselves, then deeper taxes, then events (D-171, D-172; [content roadmap](content-roadmap.md)). The repair starts wide, as a major step; nothing of it is designed.
+- **Blockers:** publishing. The check passes on GitHub since a785d99, but the publishing job fails at its Pages step until the designer switches GitHub Pages on (Settings → Pages → Source: "GitHub Actions"; [architecture](architecture.md) → Tooling).
 
 ## What exists
 
-- The screen (`npm run dev`): a full 16-turn term from "New game" to the election, saved after every turn ([screen](design/screen.md)). It runs in three designs, `classic`, `control` and `board`. The public link is not live: the publishing job was skipped, because the check before it failed.
+- The screen (`npm run dev`): a full 16-turn term from "New game" to the election, saved after every turn ([screen](design/screen.md)). It runs in three designs, `classic`, `control` and `board`. The public link is not live: the checks pass on GitHub, but the publishing job fails at its Pages step until GitHub Pages is switched on.
 - The engine, described in [architecture](architecture.md): `sim/` loads and checks a scenario's data files and plays a game turn by turn; `runner/` runs a game without the UI (`npm run sim`) and writes CSV or JSON.
 - Two scenarios. Toyland is made up for the tests (`data/toyland/`). Hungary (`data/hungary/`) has its variables, policies, voter shares, thresholds and 124 effect rows, from rounds 1 to 12 and question E38; approval moves, the situations act and the interest rule runs.
-- A notebook, `balance/explore_run.ipynb`, that plays a game through the runner and loads it into pandas. The balance harness itself is stage 5.
-- `npm run check`: type check, lint, format check and tests (40 test files, 323 tests, all passing on the desktop on 2026-12-24; some in the installed Chrome). A workflow runs it on GitHub on every push and then publishes `main`; its first run, on 2026-12-24, failed on one test.
+- The balance harness in `balance/`, on the runner's batch and facts commands (`npm run batch`, `npm run facts`): a quick and a full run (`uv run --locked balance/balance_run.py quick` or `full`), and the report notebook `balance/balance_report.ipynb` ([balance runs](balance-runs.md); how it works: [architecture](architecture.md#the-balance-harness)).
+- A notebook, `balance/explore_run.ipynb`, that plays one game through the runner and loads it into pandas.
+- Every command you can run is listed in [commands](commands.md).
+- `npm run check`: type check, lint, format check and tests (43 test files, 341 tests, all passing on the desktop on 2026-12-24; some in the installed Chrome). `npm run test:py` runs the harness's 22 tests and `npm run lint:py` lints the Python. A workflow runs the checks on GitHub on every push and then publishes `main`; the check passes there since the second push of 2026-12-24, and the publishing job still fails ([architecture](architecture.md) → Tooling).
 - The design of phase 1, in [design/](design/README.md), with the content authored round by round.
 
 ## Log of major changes
@@ -61,3 +66,6 @@
 | 2026-12-24 | Stages 2 and 3 committed and pushed (7054db4). The check workflow ran on GitHub for the first time and failed on one browser test of 323, so publishing was skipped |
 | 2026-12-24 | Questions 150 to 154 and E41 answered (D-168 replaced, D-170 to D-172): both designs kept, the order of the content waves, short names for the voter groups (built) |
 | 2026-12-24 | Questions E42 to E51 answered with their defaults: the workflow keeps the picture of a failed browser test (built), a code review of both designs started, and stage 5's design round closed (D-173 to D-176) |
+| 2026-12-24 | Second push (a785d99): the check passes on GitHub for the first time, the Python lint included; the publishing job ran and failed, because GitHub Pages is not switched on |
+| 2026-12-24 | The income groups changed from thirds to 60 / 30 / 10 of adults (D-177), with the fifteen shares and the starting shift worked out again; the stage 5 plan's questions E52 to E54 answered (D-178) |
+| 2026-12-24 | Stage 5: harness built and first runs played: the best plans found win by a landslide on every path by giving money away and borrowing, and the budget does not stop it. Question E55 answered and applied (D-088): the debt crisis adds a smaller step to the interest rate |

@@ -1,7 +1,11 @@
 # Stage 5, the balance harness: questions and research
 
-**Status:** the wide start of stage 5. Round 1 (E45 to E51) is answered; no question is open; the research stands below. The next free engine number is E52.
+**Status:** the wide start of stage 5. Round 1 (E45 to E51) is answered, and so are the build plan's questions E52 to E54 (`answers.md`). Round 2 (E55, raised by the designer during the build) is answered too; no question is open. The research stands below. The next free engine number is E56.
 **Related:** [answers](answers.md), [roadmap](../../docs/roadmap.md) (what is carried into stage 5), [architecture](../../docs/architecture.md) (the runner), [turn and term](../../docs/design/turn.md) (political capital), [content roadmap](../../docs/content-roadmap.md) (what each wave expects from the balance run), [research 4](../content-roadmap/research-4-voters-design.md) (G4 and G6).
+
+## Round 2
+
+Answered on 2026-12-24 (E55, the debt crisis); see `answers.md`.
 
 ## Round 1
 

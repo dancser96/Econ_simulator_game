@@ -11,6 +11,7 @@ import type { PolicyChange } from '../sim/model.ts';
 import { toRunCsv, toRunJson } from './output.ts';
 import { playRun } from '../sim/playRun.ts';
 import { readScenarioFolder } from './readFolder.ts';
+import { reportErrors } from './reportErrors.ts';
 
 /** What the command line asks for; `turns` and `actions` are optional. */
 interface Options {
@@ -104,10 +105,4 @@ function runCommand(args: string[]): void {
   );
 }
 
-// The only place errors are caught: the user gets the message, not a stack trace.
-try {
-  runCommand(process.argv.slice(2));
-} catch (error) {
-  console.error(error instanceof Error ? error.message : error);
-  process.exitCode = 1;
-}
+reportErrors(() => runCommand(process.argv.slice(2)));

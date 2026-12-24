@@ -15,6 +15,8 @@
 | 6 | [architecture.md](architecture.md) | How the code is built: the modules, the data files, the order of a turn, the screen's code and saving, the formulas, the runner, the tests, publishing |
 | 7 | [content-roadmap.md](content-roadmap.md) | What could follow phase 1: researched candidates for policies, variables, links and events, in waves. The order of the first waves is decided; what each holds is not, and nothing of it is built |
 | 8 | [remote-access.md](remote-access.md) | Working from a phone or another laptop |
+| 9 | [commands.md](commands.md) | Every command that can be run, as a list |
+| 10 | [balance-runs.md](balance-runs.md) | Running the balance harness, reading its report, comparing before and after a change |
 
 ## Design specs
 

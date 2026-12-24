@@ -24,15 +24,15 @@ combinations:
   - { groups: [pensioners, low_income], share: 19.6 }
   - { groups: [pensioners, middle_income], share: 6.4 }
   - { groups: [pensioners, high_income], share: 1.3 }
-  - { groups: [private_employees, low_income], share: 20.1 }
-  - { groups: [private_employees, middle_income], share: 12.9 }
-  - { groups: [private_employees, high_income], share: 3.3 }
-  - { groups: [public_employees, low_income], share: 8.0 }
-  - { groups: [public_employees, middle_income], share: 5.1 }
-  - { groups: [public_employees, high_income], share: 1.3 }
-  - { groups: [business_owners, low_income], share: 2.7 }
-  - { groups: [business_owners, middle_income], share: 2.7 }
-  - { groups: [business_owners, high_income], share: 2.2 }
-  - { groups: [out_of_work, low_income], share: 9.6 }
-  - { groups: [out_of_work, middle_income], share: 2.9 }
-  - { groups: [out_of_work, high_income], share: 1.9 }
+  - { groups: [private_employees, low_income], share: 19.5 }
+  - { groups: [private_employees, middle_income], share: 13.2 }
+  - { groups: [private_employees, high_income], share: 3.6 }
+  - { groups: [public_employees, low_income], share: 8.6 }
+  - { groups: [public_employees, middle_income], share: 4.8 }
+  - { groups: [public_employees, high_income], share: 1.0 }
+  - { groups: [business_owners, low_income], share: 2.2 }
+  - { groups: [business_owners, middle_income], share: 2.5 }
+  - { groups: [business_owners, high_income], share: 2.9 }
+  - { groups: [out_of_work, low_income], share: 10.1 }
+  - { groups: [out_of_work, middle_income], share: 3.1 }
+  - { groups: [out_of_work, high_income], share: 1.2 }

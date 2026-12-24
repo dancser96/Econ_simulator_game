@@ -138,7 +138,7 @@ Two things keep the list honest (D-139):
 ## Publishing
 
 - The GitHub Pages link is built in this stage, right after the first version that plays 16 turns (D-142).
-- The publishing job is written but has not run yet: the check before it failed on the first push, 2026-12-24, so it was skipped ([architecture](../architecture.md) → Tooling). It also needs the designer to choose "GitHub Actions" once under the repo's Settings → Pages.
+- The publishing job has not succeeded yet: on its first run, 2026-12-24, it failed because GitHub Pages is not switched on ([architecture](../architecture.md) → Tooling). The designer chooses "GitHub Actions" once under the repo's Settings → Pages.
 - Anyone with the address can open the page, so the credit to the statistical office is on it from the first day (D-142).
 
 ## What the screen must explain

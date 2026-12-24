@@ -2,11 +2,12 @@
 import { describe, expect, it, test } from 'vitest';
 import { readScenarioFolder } from '../runner/readFolder.ts';
 import { data } from '../runner/testScenario.ts';
-import { changeCost } from './capital.ts';
+import { changeCost, chargeChanges } from './capital.ts';
 import { advanceTurn, startGame } from './game.ts';
 import { loadScenario } from './loadScenario.ts';
 import type { GameData, TurnRecord } from './model.ts';
-import { directMoney, findReach, listChanges, listPushes, planCost } from './plan.ts';
+import { directMoney, findReach, fitChanges, listChanges, listPushes, planCost } from './plan.ts';
+import type { AskedChange } from './plan.ts';
 
 // Enough capital that a whole plan fits into turn 1, and a cap that hides nothing.
 const rich: GameData = { ...data, capital: { start: 100, perTurn: 4, cap: 1000 } };
@@ -75,6 +76,71 @@ describe('findReach', () => {
     const festival = data.policies[index]!;
     expect(findReach(festival, 1, 0)).toEqual({ lowest: 1, highest: 1 });
     expect(findReach(festival, 1, 1000)).toEqual({ lowest: 0, highest: 2 });
+  });
+});
+
+describe('fitChanges', () => {
+  /** Toyland with every price at 1 for a unit up or down: 1 unit costs 1, 2 cost 3, 3 cost 6. */
+  const priced: GameData = {
+    ...data,
+    policies: data.policies.map((policy) => ({ ...policy, priceRaise: 1, priceLower: 1 })),
+  };
+
+  // The cheese tax starts at 20 with a unit of 2; the bridges at 60 with a unit of 8 coins.
+  it('skips what the first change left no capital for, and still makes a cheaper third', () => {
+    const asked: AskedChange[] = [
+      { policy: 'cheese_tax', to: 24 },
+      { policy: 'bridge_repairs', to: 100 },
+      { policy: 'festival_days', to: 'whole_week' },
+    ];
+    expect(fitChanges(priced, from, asked, 4)).toEqual({
+      made: [
+        { policy: 'cheese_tax', to: 24, cost: 3 },
+        { policy: 'festival_days', to: 'whole_week', cost: 1 },
+      ],
+      skipped: [{ policy: 'bridge_repairs', to: 100, cost: 15 }],
+    });
+  });
+
+  it('goes partly towards a level as far as findReach does, and never past the level', () => {
+    const index = findPolicy(priced, 'cheese_tax');
+    const tax = priced.policies[index]!;
+    const { lowest, highest } = findReach(tax, from[index]!, 4);
+    /** The level reached when asking for one with 4 points of capital. */
+    const reach = (to: number): number | string | undefined =>
+      fitChanges(priced, from, [{ policy: 'cheese_tax', to, partly: true }], 4).made[0]?.to;
+    expect(reach(30)).toBe(tax.positions[highest]!.level);
+    expect(reach(10)).toBe(tax.positions[lowest]!.level);
+    expect(reach(21)).toBe(21);
+  });
+
+  it('fits a partly change to what is left, and drops a change to the level already held', () => {
+    const asked: AskedChange[] = [
+      { policy: 'cheese_tax', to: 24 },
+      { policy: 'bridge_repairs', to: 100, partly: true },
+      { policy: 'nap_time', to: 20 },
+    ];
+    expect(fitChanges(priced, from, asked, 4)).toEqual({
+      made: [
+        { policy: 'cheese_tax', to: 24, cost: 3 },
+        { policy: 'bridge_repairs', to: 65, cost: 1 },
+      ],
+      skipped: [],
+    });
+  });
+
+  it('keeps only what the turn accepts, at the same cost', () => {
+    const asked: AskedChange[] = [
+      { policy: 'nap_time', to: 60 },
+      { policy: 'bridge_repairs', to: 20, partly: true },
+      { policy: 'cheese_tax', to: 19 },
+      { policy: 'festival_days', to: 'none' },
+    ];
+    for (let capital = 0; capital <= 60; capital++) {
+      const { made } = fitChanges(data, from, asked, capital);
+      const cost = made.reduce((sum, change) => sum + change.cost, 0);
+      expect(chargeChanges(data, from, made, capital).spent).toBe(cost);
+    }
   });
 });
 

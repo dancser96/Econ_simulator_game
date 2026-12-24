@@ -18,11 +18,11 @@ The reasons, and the options not taken, are under [What the designer decided](#w
 One term in Hungary plays from start to election, with 12 policies, 20 simulated variables, 8 voter groups and 3 situations. There are no events and no dilemmas. What it lacks most:
 
 - **Pressure from the budget.** Since inflation wears the debt away, a player who changes nothing never reaches the debt crisis, on any path. Even 1,200 billion forint a year more for health brings it only on the downturn path, in turn 14 ([budget](design/budget.md)).
-- **A reason to act.** Doing nothing gets 45 to 52% of the vote, and wins on the upswing path ([roadmap](roadmap.md), Observations).
-- **A cost for last-minute gifts.** In one test game, a 14th month of pension in the last turn added about 12 points of approval among pensioners (same place; measured before the inflation change and not repeated).
+- **A reason to act.** Doing nothing gets 47 to 52% of the vote, and wins on the steady and upswing paths ([roadmap](roadmap.md), Observations).
+- **A cost for last-minute gifts.** A 14th month of pension adds 2.4 points of the vote in turn 16 and 2.7 in turn 12, so this gift does not gain from being late. What does pay late is a VAT cut in the last four turns, because inflation is still down at the election, and starting the debt crisis in turn 16, when it can no longer cost votes ([roadmap](roadmap.md), Observations for stage 5 and the playtests).
 - **Surprise.** Only growth abroad differs between two games.
 
-Phase 1 is not formally closed: the screen waits for the designer's review, and the balance harness (stage 5) is not built.
+Phase 1 is not formally closed: the screen (stage 3: playable UI) and the balance harness (stage 5: harness) are built and wait for the designer's review.
 
 ## How the order was chosen
 
@@ -46,7 +46,7 @@ Sources are numbered as in research file 4. Most are experienced designers' advi
 | Surprise belongs in the event, not in the result of a choice | Johnson [45], Burgun [47] | Announce trouble ahead, and show each answer's direct effects |
 | A decision is dull if one answer is always taken | Meier [50] | For each answer, name a state of the game where it is best |
 | People handle delays badly | Sterman [55] | Show what is still on its way |
-| Forbid one option and see what the player loses | Jaffe [57] | Freeze each policy in turn, in the balance runs |
+| Forbid one option and see what the player loses | Jaffe [57] ([sources](architecture.md#sources)) | Freeze each policy in turn, in the balance runs |
 | One third unchanged, one third improved, one third new | Meier [65] | Each wave also repairs, merges or removes something |
 | Ship disputed rules as switches | Johnson [66] | Compare runs with a new mechanic on and off |
 

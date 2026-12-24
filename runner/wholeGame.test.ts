@@ -4,8 +4,9 @@ import { advanceTurn } from '../sim/game.ts';
 import { loadScenario } from '../sim/loadScenario.ts';
 import type { GameData, GameState, TurnRecord } from '../sim/model.ts';
 import { playRun } from '../sim/playRun.ts';
+import { findSeed } from './findSeed.ts';
 import { readScenarioFolder } from './readFolder.ts';
-import { changes, data, findSeed } from './testScenario.ts';
+import { changes, data } from './testScenario.ts';
 
 /** How far two sums of the same figures may differ through floating-point rounding. */
 const TOLERANCE = 1e-9;

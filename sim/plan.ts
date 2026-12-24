@@ -7,7 +7,7 @@
  * checked every index.
  */
 import { computeBudget } from './budget.ts';
-import { changeCost } from './capital.ts';
+import { changeCost, findPolicy, refuseRepeats, resolveChange } from './capital.ts';
 import { applyCurve } from './effects.ts';
 import type { GameData, Policy, PolicyChange, TurnRecord } from './model.ts';
 
@@ -19,6 +19,16 @@ export interface Push {
   lagTurns: number;
   phaseInTurns: number;
   instantShare: number;
+}
+
+/** A change a plan asks for; with `partly` it goes as far as the capital allows. */
+export interface AskedChange extends PolicyChange {
+  partly?: boolean;
+}
+
+/** A change with its price in political capital. */
+export interface PricedChange extends PolicyChange {
+  cost: number;
 }
 
 /** The political capital a whole plan costs. */
@@ -35,10 +45,15 @@ export function listChanges(data: GameData, from: number[], places: number[]): P
   const changes: PolicyChange[] = [];
   for (const [index, policy] of data.policies.entries()) {
     if (places[index] === from[index]) continue;
-    const { choiceId, level } = policy.positions[places[index]!]!;
-    changes.push({ policy: policy.id, to: choiceId ?? level });
+    changes.push(describeChange(policy, places[index]!));
   }
   return changes;
+}
+
+/** The change that sets a policy to a place: a level, or the ID of a named choice. */
+function describeChange(policy: Policy, place: number): PolicyChange {
+  const { choiceId, level } = policy.positions[place]!;
+  return { policy: policy.id, to: choiceId ?? level };
 }
 
 /** The lowest and highest place a policy can reach with this much capital. */
@@ -54,6 +69,39 @@ export function findReach(
   const top = policy.positions.length - 1;
   while (highest < top && changeCost(policy, from, highest + 1) <= capital) highest++;
   return { lowest, highest };
+}
+
+/** Splits one turn's wishes into those the capital pays for, in the order given, and the rest. */
+export function fitChanges(
+  data: GameData,
+  places: number[],
+  asked: AskedChange[],
+  capital: number,
+): { made: PricedChange[]; skipped: PricedChange[] } {
+  refuseRepeats(asked);
+  const made: PricedChange[] = [];
+  const skipped: PricedChange[] = [];
+  let left = capital;
+  for (const { policy: id, to, partly } of asked) {
+    const index = findPolicy(data, id);
+    const policy = data.policies[index]!;
+    const from = places[index]!;
+    let place = resolveChange(policy, to);
+    if (partly) {
+      const { lowest, highest } = findReach(policy, from, left);
+      place = Math.min(Math.max(place, lowest), highest);
+    }
+    if (place === from) continue;
+    const cost = changeCost(policy, from, place);
+    const priced = { ...describeChange(policy, place), cost };
+    if (cost > left) {
+      skipped.push(priced);
+      continue;
+    }
+    made.push(priced);
+    left -= cost;
+  }
+  return { made, skipped };
 }
 
 /** How much a plan changes the yearly balance, with every other figure as it stands today. */

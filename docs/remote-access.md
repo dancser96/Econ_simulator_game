@@ -1,6 +1,6 @@
 # Working on the game away from the desktop
 
-**Status:** current. The deploy to GitHub Pages it mentions is built but has not run yet (`status.md`).
+**Status:** current. The deploy to GitHub Pages it mentions is built but has not succeeded yet: GitHub Pages is not switched on (`status.md`).
 **Related:** [docs index](README.md), `../CLAUDE.md` → Git and environment.
 
 GitHub is the source of truth. Whatever is not pushed does not exist for any other device.

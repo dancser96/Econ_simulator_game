@@ -2,8 +2,8 @@
 import { expect, test } from 'vitest';
 import { loadScenario } from '../sim/loadScenario.ts';
 import { playRun } from '../sim/playRun.ts';
+import { findSeed } from './findSeed.ts';
 import { readScenarioFolder } from './readFolder.ts';
-import { findSeed } from './testScenario.ts';
 
 const { data, warnings } = loadScenario(readScenarioFolder('data/hungary'));
 const pathIds = data.paths.map(({ id }) => id);

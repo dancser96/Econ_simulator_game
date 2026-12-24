@@ -1,7 +1,7 @@
 # Glossary
 
 **Status:** current for phase 1 design. One meaning per term; a new or changed term is updated here in the same change.
-**Related:** [docs index](README.md), [design specs](design/README.md), [decision log](decisions.md), [architecture](architecture.md).
+**Related:** [docs index](README.md), [design specs](design/README.md), [decision log](decisions.md), [architecture](architecture.md), [commands](commands.md), [balance runs](balance-runs.md).
 
 ## Planning
 
@@ -108,7 +108,22 @@
 | Position, place (of a policy) | A position is one of the levels a policy can be set to; its place is the number of the position it stands at, counted in the list of positions |
 | Recorded run | One Toyland game whose every figure is stored in `runner/recorded/`; a test fails when the engine no longer reproduces it |
 | Balance (game) | Whether the game is fair and interesting: no dominant strategy, no variable that explodes or flatlines |
-| Balance harness | The Python code in `balance/` that runs many simulated playthroughs through the headless runner |
+| Balance harness | The Python code in `balance/` that runs many simulated playthroughs through the headless runner. See [balance runs](balance-runs.md) |
+| Balance run | One pass of the balance harness over a scenario, in the size quick or full; it writes a folder of tables that the report reads |
+| Batch | Many games played in one start of the runner, one result row each: `npm run batch` |
+| Plan | The policy changes of a whole term, one list per turn |
+| Random plan | A plan drawn by chance by a fixed recipe |
+| Named strategy | A hand-written plan that reads like a way of playing, such as "cut taxes". An input to the analysis, not a game rule |
+| Climb | One search for a better plan: change the current plan in many ways, play them all, keep the best, repeat |
+| Best plan found | The plan with the highest vote on a path among all the search played. A better one may exist |
+| Restricted play (freezing a policy) | Searching again with one policy that may never be touched, to see what the policy is worth |
+| Loss | How many points of vote lower the best plan found is when a policy is frozen |
+| Spread | How far the climbs of one case differ from each other (their standard deviation). A loss no larger cannot be told from zero |
+| Search's own miss | How far the climbs with every policy allowed fell short of the best plan any climb found |
+| Stuck figure, flat figure | A variable at or past an end of its range; a variable that hardly moves from its start in any game played |
+| Loop number | One figure worked out from the effect rows: below 1, a push around a loop dies out; at 1 or more it may run away |
+| Fingerprint | A short code worked out from the contents of the scenario's files and the code of `sim/` and `runner/`, without their tests and without the harness's Python. If it differs from a run's, the game has changed since |
+| Facts file | The JSON file in which the runner states a scenario's policies, variables and effect strengths, so that Python never reads the data files |
 | Check | `npm run check`: type check, lint, format check and tests in one command |
 | Hook | A script Claude Code runs by itself at a fixed moment, such as before each tool call |
 | Handover | A checkpoint file in `worknotes/handovers/` from which a new chat can resume |

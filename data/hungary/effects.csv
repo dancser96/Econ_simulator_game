@@ -65,7 +65,7 @@ corporate_tax,corporate_tax_collected,-0.063,accelerating,,,24,,Collected share 
 debt_share,interest_rate,6.4,linear,,,24,,Interest rule: one more point of GDP adds 0.08 points
 balance_share,interest_rate,-2.4,linear,,,24,,Interest rule: a balance better by one point of GDP takes 0.20 points off
 inflation,interest_rate,8.1,linear,,,24,,Interest rule: one more point of inflation adds 0.3 points (E38)
-debt_crisis,interest_rate,2,linear,,,12,,Debt crisis: the rate steps up by 2 points on top of the interest rule
+debt_crisis,interest_rate,1,linear,,,12,,Debt crisis: the rate steps up by 1 point on top of the interest rule (E55)
 doctor_shortage,good_health,-1,linear,,,12,,Doctor shortage: 1.0 point off on top of S2
 export_slump,unemployment,1,linear,,,6,,Export slump: 1.0 point on top of row 17
 export_slump,profits,-500,linear,,,6,,Export slump: 500 bn on top of row 15

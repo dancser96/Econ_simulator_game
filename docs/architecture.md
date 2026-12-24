@@ -1,20 +1,21 @@
 # Architecture
 
-**Status:** the simulation engine runs from the command line and in the browser, where a full term can be played and is saved. It is tested against Toyland, a made-up scenario. Hungary's data is in `data/hungary/`, written from all twelve content rounds and the later inflation row of the interest rule (D-169): 124 effect rows, approval reacts and the situations act. The files hold no placeholder; the spending levers keep their 2024 figures by decision (D-158).
+**Status:** the simulation engine runs from the command line and in the browser, where a full term can be played and is saved. It is tested against Toyland, a made-up scenario. Hungary's data is in `data/hungary/`, written from all twelve content rounds and the later inflation row of the interest rule (D-169): 124 effect rows, approval reacts and the situations act. The files hold no placeholder; the spending levers keep their 2024 figures by decision (D-158). The balance harness, in Python, plays thousands of games through the runner and reports on them.
 **Related:** [docs index](README.md), [design specs](design/README.md) (what the game does), [glossary](glossary.md), [decision log](decisions.md), [`../CLAUDE.md`](../CLAUDE.md) (tech rules, code style).
 
-The engine is a set of pure functions. It reads six data files, checks them, and plays a game one turn at a time; every turn adds one record to a list. The same data, seed and player actions give the same output file, byte for byte. This doc owns how the code works, the engine and the screen; what the rules are and why belongs to the design specs.
+The engine is a set of pure functions. It reads six data files, checks them, and plays a game one turn at a time; every turn adds one record to a list. The same data, seed and player actions give the same output file, byte for byte. This doc owns how the code works, the engine, the screen and the balance harness; what the rules are and why belongs to the design specs.
 
-To write data files, read [The data files](#the-data-files) and [Loading](#loading-errors-and-warnings). To run a game, read [The runner](#the-runner). For the UI, read [The screen's code](#the-screens-code). To change something, start at [Recipes](#recipes).
+To write data files, read [The data files](#the-data-files) and [Loading](#loading-errors-and-warnings). To run a game, or many, read [The runner](#the-runner). For the balance runs, read [The balance harness](#the-balance-harness). For the UI, read [The screen's code](#the-screens-code). To change something, start at [Recipes](#recipes).
 
 ## The shape
 
 | Folder | Holds | May import |
 |---|---|---|
 | `sim/` | The rules, as pure functions | Itself, `yaml`, `zod`, `csv-parse` |
-| `runner/` | The command: reads files, plays, writes files | `sim/`, Node's file functions |
+| `runner/` | The three commands: read files, play, write files | `sim/`, `zod`, Node's file functions |
 | `data/` | One folder per scenario | Nothing: it is data |
 | `ui/` | The screen, in React | `sim/`, `react`, `zod`; `data/` as bundled text |
+| `balance/` | The balance harness, in Python | `pandas`, `numpy`; in the notebooks `matplotlib`. It reaches the game only by starting the runner |
 
 `sim/` reads no files, because the same loader has to run in a browser (D-095). Tests sit next to the code as `*.test.ts`. The path of data through the engine:
 
@@ -58,16 +59,21 @@ TypeScript in one paragraph: an **interface** is the declared shape of an object
 | `derived.ts` | Figures worked out from others | `computeDerived` |
 | `situations.ts` | On and off | `switchSituations` |
 | `election.ts` | Approval and votes | `voteShareOf`, `estimateVote`, `findStartingApproval`, `hasWon`, `votersReact` |
-| `capital.ts` | What a change costs | `changeCost`, `resolveChange`, `chargeChanges`, `earnCapital` |
+| `capital.ts` | What a change costs | `changeCost`, `resolveChange`, `findPolicy`, `refuseRepeats`, `chargeChanges`, `earnCapital` |
 | `playRun.ts` | One game from a list of actions | `playRun` |
-| **For the screen** | | |
-| `plan.ts` | A plan before it is played: its cost, its reach, its direct money, what it pushes on | `planCost`, `listChanges`, `findReach`, `directMoney`, `listPushes` |
+| **For the screen and the batch** | | |
+| `plan.ts` | A plan before it is played: its cost, its reach, what the capital pays for, its direct money, what it pushes on | `planCost`, `listChanges`, `findReach`, `fitChanges`, `directMoney`, `listPushes` |
 | `causes.ts` | What moved a variable between two turns | `explainChange` |
 | **In `runner/`** | | |
-| `run.ts` | The command itself | None |
+| `run.ts` | The command that plays one game | None |
+| `batch.ts` | The command that plays many plans | None |
+| `playPlan.ts` | A plan: read from a line, played to the election | `readPlans`, `playPlan` |
+| `findSeed.ts` | The first seed that draws a given path | `findSeed` |
+| `facts.ts` | The command that writes a scenario's facts | `toFactsJson` |
+| `reportErrors.ts` | How all three commands end on an error | `reportErrors` |
 | `readFolder.ts` | A folder to text | `readScenarioFolder` |
-| `output.ts` | A finished run to text | `toRunCsv`, `toRunJson` |
-| `testScenario.ts` | For tests only: Toyland and the recorded changes | `data`, `changes`, `ACTIONS_FILE`, `findSeed` |
+| `output.ts` | A finished run, or one row of a batch, to text | `toRunCsv`, `toRunJson`, `toResultRow`, `RESULT_COLUMNS`, `listTurnColumns`, `listTurnRows` |
+| `testScenario.ts` | For tests only: Toyland and the recorded changes | `data`, `changes`, `ACTIONS_FILE` |
 
 ## The two forms of a scenario
 
@@ -566,6 +572,10 @@ Source for the last row: the language standard leaves the last digit of `exp`, `
 
 ## The runner
 
+Three commands, each started from the repo's root: `npm run sim` plays one game, `npm run batch` plays many, and `npm run facts` describes a scenario.
+
+### One game
+
 ```bash
 npm run sim -- --scenario toyland --seed 1 --out runs/x.csv
 ```
@@ -580,7 +590,7 @@ npm run sim -- --scenario toyland --seed 1 --out runs/x.csv
 
 **The actions file** has one list of changes per turn, the first for turn 1. `to` is a level or the ID of a named choice: `[[{ "policy": "bridge_repairs", "to": 55 }], [], [{ "policy": "festival_days", "to": "none" }]]`.
 
-**Errors** print a message without a stack trace, end with exit code 1 and write no file. A refused change names its turn, and a figure that is not finite names its turn and column.
+**Errors**, in all three commands, print a message without a stack trace, end with exit code 1 and write no file. A refused change names its turn, and a figure that is not finite names its turn and column.
 
 **The CSV** has one row per turn, turn 0 included, so a 16-turn term has 17 rows. Its columns are `turn`, `capital`, `vote_share`, then one per policy (level or choice ID), variable and situation (1 or 0), by ID. Read it with `pd.read_csv("runs/x.csv", index_col="turn")`. It carries no seed and no path name.
 
@@ -594,7 +604,201 @@ moved = pd.DataFrame([t["contributions"] for t in run["turns"]], columns=rows)
 
 The notebook `balance/explore_run.ipynb` does this for you: it plays a game through the runner, builds one table per kind of figure and charts what moved a variable.
 
+### Many games: the batch
+
+```bash
+npm run batch -- --scenario toyland --plans runs/plans.jsonl --out runs/results.csv --turns-out runs/turns.csv
+```
+
+It plays every plan in one process, because starting the program is nearly all of a single game's time (D-173). `--turns-out` is optional, the rest is required.
+
+**The plans file** has one JSON object per line (the format is called JSON lines; `pd.read_json(..., lines=True)` reads it):
+
+```json
+{"id":"a","path":"calm","actions":[[{"policy":"cheese_tax","to":30},{"policy":"bridge_repairs","to":55,"partly":true}],[]]}
+```
+
+- `id` may hold letters, digits, `_`, `-` and `.`. Repeated IDs are not refused; results are told apart by `id` plus `path`.
+- `path` names the path to play. The batch finds the first seed from 1 to 1000 that draws it, so any row can be replayed with `npm run sim`.
+- `actions` is the list of an actions file, one list of changes per turn. Missing turns at the end mean no changes.
+- `partly` is optional: the change goes as far towards its level as the capital allows (D-178).
+
+**What the capital does not pay for is left out.** `fitChanges` in `sim/plan.ts` goes through a turn's changes in the order listed:
+
+1. A `partly` change is shortened to what the remaining capital reaches (`findReach`).
+2. A change that moves nothing is dropped, and nothing reports it: the policy is already at that level, or a `partly` change cannot move a single step yet.
+3. A change that costs more than what is left is **skipped** and reported with its price. A later, cheaper one can still be made.
+4. Any other change is made, and its price comes off what is left.
+
+**The results file** has one row per game. An empty cell means none, so read it with `keep_default_na=False`.
+
+| Column | Meaning |
+|---|---|
+| `id`, `path`, `seed` | The plan, its path, and the seed that replays the game |
+| `vote_share`, `won` | The election result, 0–1, and 1 or 0 |
+| `changes` | The changes made, as `turn:policy:level:cost` separated by `\|`; the level is the one reached |
+| `skipped` | The changes skipped, in the same form |
+
+**The per-turn table** (`--turns-out`) is the CSV of one game with `id` and `path` in front, for all games below each other.
+
+**Only an unaffordable change is skipped; any other fault stops the whole batch.** An unknown policy, path or level, a policy changed twice in a turn, more turns than the term has, or a figure that is not finite gives `Plan "a": …`. A line that is not a valid plan gives `Line 3 of the plans: …`, and so does an empty file. Both files are written only after the last game.
+
+### The facts of a scenario
+
+```bash
+npm run facts -- --scenario toyland --out runs/facts.json
+```
+
+This is what the harness must know before it can plan, so that Python neither reads the data files nor repeats a rule (D-178):
+
+- `scenario`, `turns`, and `paths` with their chances;
+- `policies`: ID, the allowed `levels` from lowest to highest, and the `start`;
+- `variables`: ID, `kind`, `min` and `max` (null where there is none);
+- `effects`: `source`, `target` and `strength` of every row from one variable to another.
+
+**`strength`** is the largest share of the target's range that the row adds per share of the source's range: `weight ÷ target's range × the curve's steepest slope`, without the sign. Delays are ignored, because they only spread a push over time. **Its blind spot:** rows from policies and situations are not listed, and neither is what the budget's own code links, so a loop such as debt → interest rate → interest bill → debt does not show.
+
+## The balance harness
+
+`balance/` plays thousands of games and looks for strategies that beat all others, policies that do not matter, and variables that explode or never move. It is Python on top of the batch and the facts commands and repeats no game logic. How to start a run, read its report and compare two runs is in [balance runs](balance-runs.md). This section owns D-173 to D-176 and D-178.
+
+A plan is judged by its **share of the vote on each growth path**, with winning or not beside it (D-174): where most plans win, winning alone tells too little.
+
+### The modules of `balance/`
+
+| Module | Concept |
+|---|---|
+| `runner_calls.py` | The only module that starts the runner: `load_facts`, `play_plans`, `play_many` (over several processes), `play_turns`; also `read_changes`, which turns a `changes` cell back into a plan, and `hash_inputs` |
+| `plans.py` | Building plans: every single move, every fast move, random plans, a plan without one policy or one turn |
+| `named_strategies.py` | Eight hand-written strategies |
+| `climbing.py` | One search: `climb` |
+| `restricted_play.py` | The search with each policy frozen in turn, and `measure_losses` |
+| `checks.py` | Stuck figures, largest moves, loop strength |
+| `run_sizes.py` | How much the quick and the full run play |
+| `balance_run.py` | The command that plays a whole run and writes its tables |
+| `balance_report.ipynb` | The report: reads one run's folder and draws it |
+| `explore_run.ipynb` | Not part of a run: one game in detail |
+
+**The named strategies are inputs to the analysis, not game rules.** They read like players ("cut taxes", "gifts late") and are followed before and after a data change. Their policies and levels are Hungary's, so a scenario that lacks one of those policies gets doing nothing only.
+
+**The levels in four of them are Claude's draft:** `raise_corporate_tax` (corporate tax 15%), `raise_income_tax` (20%), `shift_from_vat` (corporate tax 15%, VAT 22%, income tax 20%) and `repair_then_gifts` (corporate tax 15%, income tax 20%, then the gifts). The designer asked for strategies that raise the low taxes and cut VAT (E54), and dropped a ninth one, `repair_with_vat`. The reasons at the time: 15% was judged to bring in almost all that corporate tax can, and 20% is halfway from today's income tax of 15% to its neutral 25%. The runs have since measured more corporate tax revenue at 20% than at 15% ([roadmap](roadmap.md) → "Observations for stage 5 and the playtests"), so the first reason is weak.
+
+### One run
+
+`balance_run.py` plays these parts and writes each as a table to `runs/balance/<scenario>-<size>/`, over the last run of the same scenario and size:
+
+1. It asks for the facts, takes the fingerprint and deletes the old `run.json`.
+2. `named.csv`: doing nothing and the named strategies.
+3. `classes.csv`: two small classes of plans, played in full (D-175). `single` is every level of every policy in every turn, without the moves that were skipped. `fast` is one or two policies moved to a level as fast as the capital allows, pairs in both orders, because the first one named gets the capital first.
+4. `random.csv`: random plans. Each turn has 0, 1 or 2 `partly` changes.
+5. `climbs.csv`: the search, one row per climb, with the policy that was frozen or `nothing`.
+6. `turns.csv`: every turn of the hand-written plans, each path's best plan and 200 random plans.
+7. `run.json`: scenario, size, seed, date, fingerprint and minutes.
+
+Every part is played on every path. **A folder without `run.json` holds an unfinished run,** and the report refuses it.
+
+**The fingerprint** is a hash, a short code worked out from file contents: change one byte and it differs. It covers the scenario's files and every `.ts` file of `sim/` and `runner/` that is not a test; the runner counts because it picks the seeds and fits the plans. The report warns when it no longer matches. It covers neither the Python code nor the installed packages. Unverified: that two machines get the same fingerprint from the same commit.
+
+### The search
+
+About 10^72 different plans are possible over 16 turns, so they cannot all be played. (An estimate by sampling, Knuth's method; good to a few powers of ten.)
+
+**A climb** is hill climbing: start from a plan, and at each step
+
+1. make 200 changed versions of it, each with one to three random edits: add a change, drop one, shift one to a neighbouring level, or shift one to a neighbouring turn;
+2. play them all in one start of the runner;
+3. move to the best one if it is **at least as good** as the current plan. "At least", and not "better", lets a climb cross flat ground.
+
+**Why 200 at a time:** one at a time would start the runner about 20,000 times per climb. Climbs of 20,000 games with 1, 20, 50, 100 and 200 tries per step ended equally well (steady path, 12 climbs each: the best at 79.7 to 80.1% of the vote, the worst at 76.2 to 77.3%; measured before the income groups changed).
+
+The climb goes on from the plan that was **really played**, read back from the `changes` cell, so changes that the capital did not pay for do not pile up.
+
+**Restricted play** asks what a policy is worth: how much worse is the best plan if the policy may never be touched? Per path:
+
+1. Free climbs from random plans, with every policy allowed.
+2. For each policy, climbs that never touch it. A quarter start from the best free plan with that policy taken out, the rest from random plans.
+3. The **loss** is the best vote of all climbs on that path minus the best with the policy frozen. A frozen plan is also open to the free search, so it counts for the best of all, and no loss is negative.
+4. The **spread** is the standard deviation of the frozen climbs from random plans. The others share one starting plan and end close together, which would make the search look more exact than it is.
+5. A loss that is not above the spread is marked: it cannot be told from zero.
+
+**Chance.** One seed serves the whole run, and every job gets its own seed derived from it before any job starts (numpy's `SeedSequence.spawn`). The same seed gives the same tables, whatever the number of processes.
+
+### The two sizes
+
+| | quick | full |
+|---|---|---|
+| Random plans | 500 | 2,000 |
+| Free climbs per path | 12 | 24 |
+| Climbs per frozen policy and path | 4 (3 from random plans) | 8 (6 from random plans) |
+| Steps per climb | 20 | 100 |
+| Changed plans per step | 200 | 200 |
+| Games in Hungary's search | about 1 million | about 9.6 million |
+| Time for Hungary on the desktop (2026-12-24, nothing else running) | 4.3 minutes | 32.5 minutes |
+
+A run uses as many processes as the machine has logical processors, 28 on the desktop. They are processes and not threads, because editing plans in one Python process would hold up the rest.
+
+### The checks
+
+- **Stuck** (`share_stuck`): the share of turns, turn 0 included, that a figure spends at or past an end of its range. An ordinary variable is cut off there. A derived one is not, so it can run past its range; effect rows then read nothing more from it.
+- **Flat** (`largest_moves`): a figure's largest move from its start in any game, as a share of its range. The report lists figures below 1%; that is a line for the chart, not a judgement.
+- **Loops** (`loop_strength`): the largest absolute eigenvalue of the matrix of `strength`. Below 1, a push around the loops among the effect rows dies out; at 1 or more it **may** run away.
+
+Only variables with a `min` and a `max` are checked for the first two.
+
+### Python packages
+
+`pyproject.toml` names the four packages (pandas, numpy, matplotlib, ipykernel) and the Python version, and `uv.lock` pins everything under them, like `package-lock.json` (D-176). Commit the two together. `uv run --locked <file>` installs what is missing and refuses a lock file that is out of date. `npm run test:py` runs the harness's tests; `npm run check` does not include them.
+
+Turned down:
+
+| Package | Why |
+|---|---|
+| pytest | Nicer tests, not needed: the tests use Python's own `unittest` |
+| pyarrow | Smaller and faster files, but CSV is fast enough |
+| scipy | Its optimisers expect smooth numbers, not lists of policy steps |
+| tqdm | Progress bars, not needed |
+| PyYAML | The facts command makes it unnecessary; reading the YAML in Python would write the rules twice |
+
+### Limits of the harness
+
+- **The best plan found is a lower bound on the best possible.** A better plan may exist, so finding no dominant plan never proves that there is none.
+- **Losses lean upward.** Each compares the best of many climbs with the best of a few. Read the search's own miss beside them: the best of all climbs minus the best free climb, which the report prints.
+- **The quick size's spread comes from 3 climbs,** so it is a weak guide to what is noise.
+- **`skipped` is always empty for `partly` changes,** so it does not show whether a target was reached. A drawn plan is not the played plan either; the `changes` cell is.
+- **`loop_strength` is not a loop's real gain.** It ignores signs, takes each curve at its steepest, and has the blind spot of [`strength`](#the-facts-of-a-scenario). Loops through the budget or a situation have to be judged from the games.
+- **The per-turn table is built in memory,** which is why it holds only some of the random plans.
+- **The search's cost** is paths × (free jobs + policies) × climbs per job × steps × tries, with 3 free jobs. It grows with every policy and path, and each game takes longer with more turns. Once events draw random numbers, it also grows with the number of seeds per plan.
+- **More processes help only up to about 14.** A search job on Hungary played 964 games a second in one process, 3,802 in 7, 4,581 in 14 and 4,631 in 28 (2026-12-24, nothing else running). Node takes 97% or more of a step; Python and the files take about a tenth of a second of a four-second job, and starting Node and loading the data about 0.2 of the 0.75 seconds that 800 games take. The desktop has 20 cores under its 28 logical processors, and past 14 processes Node waits instead of computing. Unverified: that memory handling causes the waiting. Giving Node more room for new objects (`NODE_OPTIONS=--max-semi-space-size=64`) made 28 bare batches 30% faster; it was not tried on a real search and is not set anywhere. The free jobs, 3 per path and 12 over the four paths, run first and leave 16 processes idle.
+- **Cloud sessions are untested.** Unverified: that uv fetches Python 3.14 and the locked packages there, and how fast a run is.
+- **No balance run is made on GitHub,** only the harness's tests. GitHub's machines are small, and their speed for this was not measured.
+
+Ways to keep runs affordable as the game grows, none of them built:
+
+- keep the runner alive between steps;
+- stop a climb that no longer improves;
+- screen policies with the cheap classes before searching;
+- keep a set of best plans and replay it after each change;
+- more tiers of run size.
+
+### Sources
+
+What the harness's design was checked against, and how far each source was read:
+
+1. A. Jaffe, *Understanding Game Balance with Quantitative Methods*, 2013: [thesis](https://digital.lib.washington.edu/researchworks/handle/1773/22797) (read in parts) and the [2012 paper](https://ojs.aaai.org/index.php/AIIDE/article/view/12513) (summary only). The source of restricted play.
+2. García-Sánchez and others, [*Automated Playtesting in Collectible Card Games using Evolutionary Algorithms*](https://iris.polito.it/handle/11583/2706329), 2018 (summary only).
+3. de Mesentier Silva and others, [*Evolving the Hearthstone Meta*](https://arxiv.org/abs/1907.01623), 2019 (read in parts).
+4. Mouret and Clune, [*Illuminating search spaces by mapping elites*](https://ar5iv.labs.arxiv.org/html/1504.04909), 2015 (read through a tool's summary).
+5. Schadd and others, [*Single-Player Monte-Carlo Tree Search*](https://dke.maastrichtuniversity.nl/m.winands/documents/CGSameGame.pdf), 2008 (read in parts).
+6. [*Predicting Game Engagement and Difficulty Using AI Players*](https://arxiv.org/abs/2107.12061), 2021 (abstract only).
+7. de Mesentier Silva and others, [*Exploring Gameplay With AI Agents*](https://arxiv.org/abs/1811.06962), 2018 (abstract only).
+8. [Interview with the makers of Slay the Spire](https://gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder), Game Developer (read through a tool's summary).
+
+- **Caution against automatic tuning,** from source 3: its first tuner reached near-perfect balance by changing almost everything, which no designer could use. The authors then added "as few changes as possible" as a second goal.
+- One search found no developer's account of machine-played balance tests for a political or 4X strategy game.
+
 ## Tests
+
+43 TypeScript test files with 341 tests (`npm run check`), and 22 Python tests in four files (`npm run test:py`), as of 2026-12-24.
 
 | Test files | What they pin |
 |---|---|
@@ -602,12 +806,19 @@ The notebook `balance/explore_run.ipynb` does this for you: it plays a game thro
 | `sim/readScenario.test.ts`, `sim/loadScenario.test.ts` | Toyland loads cleanly; each kind of mistake gives its message with the right line |
 | `sim/buildGameData.test.ts` | IDs, durations, positions and starting figures land in the right places |
 | `sim/game.test.ts` | Two turns against 17 results worked out by hand, independently of the code; changes charged and recorded |
+| `sim/plan.test.ts` | Besides the screen's parts: what `fitChanges` keeps is always accepted by `chargeChanges` at the same cost |
+| `runner/batch.test.ts` | A batch game equals the one-game command's from the same seed; an unaffordable change is reported with its price; an unknown policy stops the batch and names the plan |
+| `runner/facts.test.ts` | Toyland's facts are those of its files; `strength` against hand arithmetic |
 | `runner/output.test.ts` | The two formats agree; a figure that is not finite is refused |
 | `runner/wholeGame.test.ts` | On every path to the election, also at six turns a year: values in range, start plus contributions, the debt sum. Also the same first year on every path, and a game saved halfway that plays on to the same end |
 | `runner/hungary.test.ts` | Hungary loads, turn 0 shows the published totals and tax revenues, a do-nothing game on every path reaches the election |
 | `runner/recordedRun.test.ts` | One whole game against `runner/recorded/toyland-run.csv`, and the real command writing the same file |
 | `ui/*.test.ts` | The screen's pure parts: the reducer, the texts of numbers and of pushes, the chart's window, the quarter's news, the bundled scenarios |
 | `ui/*.browser.test.tsx` | In a real browser: a Toyland term played to the election, a detail panel, the save and "Continue", the change mark, the cause bars, a short game in each trial design |
+| `balance/test_harness.py` | The runner called from Python: both tables agree, a `changes` cell replays to the same game, a pool gives the same table as one start |
+| `balance/test_plans.py` | The classes are complete on Toyland, a frozen policy is never touched, the named strategies play on Hungary |
+| `balance/test_search.py` | A very short search on Toyland: never worse than doing nothing, no loss below zero, the same seed gives the same table; the loss and spread rules on a hand-written table |
+| `balance/test_checks.py` | The three checks on small made-up tables, and on one the runner wrote |
 
 **Figures that must not be bent.** `sim/game.test.ts` holds figures worked out by hand; if one fails, find the cause and do not change the figure. Toyland's `loan_rate` maximum (6) and `bridges` minimum (37) are set so that a test game reaches the end of a range; without that, a broken cut-off passes the end-to-end tests.
 
@@ -627,12 +838,11 @@ The notebook `balance/explore_run.ipynb` does this for you: it plays a game thro
 
 **Lint keeps `sim/` pure, not the type check** (D-097). The type files of `csv-parse` bring Node's types with them, so `process` and `console.log` pass the type check inside `sim/`. Lint also demands a return type and a doc comment on every function, and applies the React hooks rules to `ui/`.
 
-**The check on GitHub** (`.github/workflows/check.yml`) runs `npm run check` and `npm run lint:py` on every push and pull request. `setup-uv` is pinned to a full version because it publishes no moving `v10` tag, and its cache is off because the repo has no Python lock file to key it on. GitHub uses Linux. When a step fails, a step after `npm run check` uploads `.vitest/attachments`, where Vitest saves the picture of a failed browser test, as the artifact `failed-browser-tests` of the run. Unverified until the next push: that the pictures arrive.
+**The check on GitHub** (`.github/workflows/check.yml`) runs `npm run check`, `npm run lint:py` and `npm run test:py` on every push and pull request. `setup-uv` is pinned to a full version because it publishes no moving `v10` tag; its cache is keyed on `uv.lock` and `pyproject.toml`. Unverified: the `test:py` step, which has not run on GitHub yet. GitHub uses Linux. When a step fails, a step after `npm run check` uploads `.vitest/attachments`, where Vitest saves the picture of a failed browser test, as the artifact `failed-browser-tests` of the run. Unverified: that the pictures arrive, because no browser test has failed there since the step was added.
 
-- **Its first run, on 2026-12-24 (commit 7054db4), failed.** 39 of 40 test files and 322 of 323 tests passed. That includes every other browser test, so Chrome works on GitHub's machines.
-- **The one failure** is `ui/designs/board/board.browser.test.tsx`. The click on the card's name "Cheese tax" timed out: "element is not stable", then the sticky top strip "intercepts pointer events".
-- **The cause is not found.** It does not reproduce on the desktop, also not with the name scrolled under the strip.
-- The Python lint comes after `npm run check` in the job, so it has not been reached on GitHub.
+- **It passes since its second run, on 2026-12-24 (commit a785d99),** the Python lint included: Chrome and uv work on GitHub's machines.
+- **Its first run (commit 7054db4) failed on one browser test,** `ui/designs/board/board.browser.test.tsx`: the click on the card's name "Cheese tax" timed out, because the sticky top strip left no room when the page scrolled to an element. It never reproduced on the desktop; the fix went in with a785d99.
+- **The publishing job ran for the first time on a785d99 and failed** at `actions/configure-pages` with "Get Pages site failed … Not Found": GitHub Pages is not switched on for the repo ([screen](design/screen.md) → Publishing).
 
 **`npm run check` does not check Markdown:** `.prettierignore` skips `*.md` and `docs`.
 
@@ -675,17 +885,35 @@ After each one, run `npm run sim -- --scenario <name> --seed 1 --out runs/x.csv`
 
 ## Left out on purpose
 
-Stage 5 brings, in Python, a warning for loops whose combined strength is one or more, a check for variables stuck at the end of their range, and a batch command in the runner that plays many games in one process (D-173, [roadmap](roadmap.md) → Decided for stage 5). None of it is built. A field that marks a designed index (D-039) comes with the first such variable; until then the loader refuses it as an unknown field. Early endings, events and turnout are in the backlog in the [roadmap](roadmap.md).
+The harness has no search for one plan that is good on every path, no class of three or more policies moved together, and no choice of a game by its seed: the paths are all the chance there is until events draw random numbers.
+
+Other kinds of search, and when they would come:
+
+- **Evolutionary search,** which mixes good plans with each other: only if climbs keep getting stuck.
+- **A map of the best plan per style of play** (MAP-Elites): a good second step, for the question "how many ways to win are there?"
+- **Tree search** (Monte Carlo): fits poorly. One turn has thousands to millions of possible moves, so the tree is very wide and only 16 turns deep.
+- **Reinforcement learning:** fits poorly. It needs a large package, training and tuning, and pays when the game reacts or contains chance, which this one hardly does.
+
+Measures not built:
+
+- how results react to one data value, because each value costs a search of its own;
+- the loss from being forced to use a policy;
+- the vote weighted by the paths' chances;
+- how often good plans use a policy;
+- how often each situation comes on.
+
+A field that marks a designed index (D-039) comes with the first such variable; until then the loader refuses it as an unknown field. Early endings, events and turnout are in the backlog in the [roadmap](roadmap.md).
 
 ## Known limits
 
 - A `share` divides by its `over` variable. The loader only warns when that variable has no `min` above 0.
 - The variable named by `other_revenue_follows` must not start at 0. This is not checked; revenue then stops being a finite number, and the runner refuses to write the run.
 - In a YAML file with syntax errors, messages stop at the first one that is not a duplicate key.
-- A scenario ID equal to `turn`, `capital` or `vote_share` cannot be written as CSV and gives an error.
-- The runner looks for `data/` in the folder it is started from, so start it from the repo's root. The drawn path can be chosen only through the seed.
+- A scenario ID equal to `turn`, `capital` or `vote_share` cannot be written as CSV and gives an error. In the batch's per-turn table, an ID equal to `id` or `path` would also collide, and nothing checks that.
+- The runner looks for `data/` in the folder it is started from, so start it from the repo's root. `npm run sim` can choose the path only through the seed; the batch takes the path's name.
+- What the balance harness cannot tell is under [Limits of the harness](#limits-of-the-harness).
 - After an edit to the data files or to the engine's rules, an old save that still plays replays with the new numbers, so its past figures differ from what the player saw. A Hungary save from before D-167 reopens with a lower debt. The cure is a fingerprint of the data in the save; it is not built.
 - The screen's dates come out right only when the turns of a year are whole months (`turns_per_year` 1, 2, 3, 4, 6 or 12). The loader does not check this.
 - On Windows, Vitest fails every test file when its working folder has a lowercase drive letter (`c:\…`). In Bash, use `cd /C/…`.
-- Toyland proves the machinery, not the game. Whether Hungary's network explodes or flatlines shows only with real rows and the balance harness.
+- Toyland proves the machinery, not the game. On Hungary, the first balance runs found no flat figure and no loop among the effect rows that can run away; loops through the budget or a situation are not covered by that number ([roadmap](roadmap.md) → "Observations for stage 5 and the playtests").
 - The data format was fixed before the real effect rows were written. It is free to change until the first public release.

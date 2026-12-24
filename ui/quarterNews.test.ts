@@ -1,6 +1,7 @@
 /** Tests the news of a turn on Toyland games, without a page. */
 import { expect, test } from 'vitest';
-import { data, findSeed } from '../runner/testScenario.ts';
+import { findSeed } from '../runner/findSeed.ts';
+import { data } from '../runner/testScenario.ts';
 import { playRun } from '../sim/playRun.ts';
 import { formatChange } from './format.ts';
 import { findQuarterNews } from './quarterNews.ts';

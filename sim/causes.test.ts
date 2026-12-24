@@ -1,6 +1,7 @@
 /** Tests that a change splits into its causes, on the recorded game of Toyland. */
 import { expect, test } from 'vitest';
-import { changes, data, findSeed } from '../runner/testScenario.ts';
+import { findSeed } from '../runner/findSeed.ts';
+import { changes, data } from '../runner/testScenario.ts';
 import { explainChange } from './causes.ts';
 import type { TurnRecord } from './model.ts';
 import { playRun } from './playRun.ts';

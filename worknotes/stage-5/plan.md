@@ -1,6 +1,6 @@
 # Stage 5, the balance harness: build plan
 
-**Status:** for the designer's approval, 2026-12-24: drafted by an Opus agent and read by the main thread. E52 to E54 are open; the next free engine number is E55. Nothing is built.
+**Status:** for the designer's approval, 2026-12-24: drafted by an Opus agent and read by the main thread. E52 to E54 are answered (2026-12-24) and their outcomes stand under each question; the designer approved the plan on 2026-12-24 ("go ahead and build the harness") and it is built; where the build departed from it, the code and `docs/architecture.md` are right and the review guide lists the departures. The next free engine number is E56. Every vote figure below was measured before the income groups changed from thirds to 60 / 30 / 10 (D-177), unless it says otherwise.
 **Related:** `answers.md` (E45 to E51 word for word), `questions.md` (the research), `../../docs/roadmap.md` (decided for stage 5; what is carried into it), `../../docs/architecture.md` (the runner), `../../docs/decisions.md` (D-173 to D-176).
 
 Temporary file. It is deleted when the designer closes stage 5.
@@ -49,6 +49,10 @@ One part of this is new to you: `"partly": true`. It means "go as far towards th
 
 Recommendation: a.
 
+**Answer (2026-12-24):** "I have not valuable input on this, you design the batch testing as you see fit"
+
+**Outcome:** Claude's call, and it is (a): plans in as JSON lines, results out as one CSV row per game, a change may carry `"partly": true`, and on request a second CSV holds every turn of every game. D-178. Nothing is built.
+
 **E53. May the runner get a small third command that writes down a scenario's basic facts?**
 The harness has to know which levels each policy allows, each figure's range, and the names of the paths. They stand in YAML files, and none of the Python packages on record can read YAML.
 
@@ -56,6 +60,10 @@ The harness has to know which levels each policy allows, each figure's range, an
 - b) **Add the package PyYAML.** Python then reads the files itself. It is a new package, and the rules for steps and named choices would exist twice.
 
 Recommendation: a.
+
+**Answer (2026-12-24):** "Yes"
+
+**Outcome:** (a): the runner gets a third command that writes a scenario's facts as one JSON file; no YAML package for Python. D-178. Nothing is built.
 
 **E54. Are these the named strategies you want to follow over time?**
 [Decided: a short hand-written list of strategies that read like players, compared before and after a change to the data (E48).]
@@ -87,6 +95,25 @@ I played them once with the real engine in a throwaway script, only to see that 
 - c) **Only the first four.** They cover the budget question; the last two are about taste.
 
 Recommendation: a.
+
+**Answer (2026-12-24):** "repair_with_vat should be dropped; a few potential strategies should include raising currently low taxes (income and/or corporate), potentially decreasing VAT to help the poor."
+
+**Outcome:** (b), with the list below. The levels in the three new rows and in the changed fifth are Claude's draft, not the designer's figures; they are inputs to the analysis and can be changed at any time. Nothing is built.
+
+| Name | What it does | Against the list asked |
+|---|---|---|
+| `cut_services` | From turn 1: health to 3,545, education to 3,710, public order to 1,284, family benefits to 1,784 | unchanged |
+| `gifts_late` | Nothing until turn 13. Then the 14th month of pension, health to 4,445, family benefits to 2,384 | unchanged |
+| `cut_taxes` | From turn 1: income tax to 10%, VAT to 23% | unchanged |
+| `help_the_poor` | From turn 1: family benefits to 2,484, housing support to 396, minimum wage to 50%, paid in part by corporate tax at 15% | unchanged |
+| `raise_corporate_tax` | From turn 1: corporate tax to 15%, then hold | new |
+| `raise_income_tax` | From turn 1: income tax to 20%, then hold | new |
+| `shift_from_vat` | From turn 1: corporate tax to 15%, VAT down to 22%, income tax to 20%, in that order | new |
+| `repair_then_gifts` | Corporate tax to 15% and income tax to 20% from turn 1, then the gifts of `gifts_late` from turn 13 | its repair was VAT to 30% |
+
+- `repair_with_vat` is dropped, as answered.
+- Why 15% and 20%: the docs' own figures say the corporate tax brings almost all it can by 15%, and 20% is halfway from today's income tax to its neutral level of 25%.
+- None of the eight has been played since the income groups changed. The table of votes in the question above is from before, with thirds.
 
 ## Choices Claude takes without asking
 
@@ -166,7 +193,7 @@ export function listTurnRows(data: GameData, state: GameState): (string | number
 
 // facts.ts
 /** What the harness must know about a scenario before it can plan. */
-export function toFactsJson(data: GameData): string;
+export function toFactsJson(data: GameData, scenario: string): string;  // scenario: the --scenario value (as built)
 ```
 
 The facts file holds:
@@ -222,7 +249,7 @@ def drop_turn(plan: Plan, turn: int) -> Plan:
 # named_strategies.py
 NAMED_MOVES: dict[str, list[tuple[int, int, str, Level]]]   # first turn, last turn, policy, level
 def build_named(turns: int) -> dict[str, Plan]:
-    """Build the named strategies of question E54 as plans."""
+    """Build the eight named strategies (the outcome of question E54) as plans."""
 
 # climbing.py: one search
 @dataclass(frozen=True)
@@ -260,7 +287,7 @@ def loop_strength(effects: pd.DataFrame) -> float:
 class RunSize:
     """How much a run plays."""
     random_plans: int
-    frozen_climbs: int
+    climbs_per_job: int          # as built: the plan first called it frozen_climbs
     free_jobs: int
     steps: int
     tries: int
@@ -445,11 +472,11 @@ Every minor step ends with `npm run check`, `npm run lint:py` and `npm run test:
 - **Antivirus and sleep.** Thousands of process starts on Windows can be slowed by a virus scanner. The desktop has to stay awake during a full run.
 
 **Assumptions**
-- The research's figures are one agent's scratch measurements. Step 4.2 measures again whatever ends up in a lasting doc.
+- The research's figures are one agent's scratch measurements, and they are from before the income groups changed to 60 / 30 / 10 (D-177): the best plans, the share of random plans that win and the freeze losses will all differ. Step 4.2 measures again whatever ends up in a lasting doc.
 - The harness is judged on Hungary only. Toyland is for tests.
 
 **Checked while writing this plan** (throwaway scripts with the real engine; nothing is in the repo)
-- Doing nothing gives 49.6, 45.3, 47.5 and 51.6%, as in the roadmap. Seeds 1, 2, 3 and 14 draw steady, downturn, slowdown and upswing.
+- Doing nothing gave 49.6, 45.3, 47.5 and 51.6% (steady, downturn, slowdown, upswing), as in the roadmap then. With the income groups at 60 / 30 / 10 it gives 50.0, 46.7, 48.4 and 51.5% (the main thread, 2026-12-24, with the real engine). Seeds 1, 2, 3 and 14 draw steady, downturn, slowdown and upswing.
 - Trying many changed plans per step costs no quality. Steady path, 12 climbs of 20,000 games each:
 
 | Tries per step | Worst | Best | Range after the first 4,000 games |
@@ -480,5 +507,5 @@ Every minor step ends with `npm run check`, `npm run lint:py` and `npm run test:
 
 ## What the designer does
 
-1. **Now:** approve this plan and answer E52 to E54, or say "defaults".
+1. **Now:** approve this plan. E52 to E54 are answered; object to the eight named strategies under E54 if a level is wrong.
 2. **At the end:** run `uv run balance/balance_run.py quick`, open the notebook, follow the review guide, answer the questions the first findings raise, and close the stage.

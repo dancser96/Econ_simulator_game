@@ -1,0 +1,15 @@
+# The Python packages of the balance harness and its notebooks; uv.lock pins what they need.
+[project]
+name = "econ-simulator-balance"
+version = "0"
+requires-python = "==3.14.*"
+dependencies = [
+    "ipykernel==7.4.0",
+    "matplotlib==3.11.2",
+    "numpy==2.5.5",
+    "pandas==3.1.2",
+]
+
+[tool.uv]
+# Not a package: uv installs the dependencies only and builds nothing from this repo.
+package = false
