@@ -16,14 +16,14 @@ Object to any of them. "Plan" is the build plan you approved.
 
 ### About the game
 
-1. **The debt crisis adds exactly 1 point to the interest rate.** You wrote "shouldn't be more than 1 percent" (E55). Claude read that as exactly 1. **Not confirmed by you.**
-2. **That point still builds up over 12 months,** as the 2 points did. You did not mention it, so it stayed. **Not confirmed by you.**
+1. **The debt crisis adds exactly 1 point to the interest rate.** You wrote "shouldn't be more than 1 percent" (E55). Claude read that as exactly 1. **Confirmed by you on 2026-12-24.**
+2. **That point still builds up over 12 months,** as the 2 points did. **Confirmed by you on 2026-12-24.**
 3. **The fifteen group shares are Claude's estimate.** You set 60 / 30 / 10 and the direction of two corrections: rich people out of work moved to business owners, and private employees a little richer than public ones. The amounts are Claude's. Table: [voters](../../docs/design/voters.md) → The fifteen shares.
-4. **The approval rows did not change with the new group sizes.** They were written for three equal thirds. Changing them is a design call, so it is yours.
+4. **The approval rows did not change with the new group sizes.** They were written for three equal thirds. Changing them is a design call, so it is yours. **Your answer on 2026-12-24: "Change them".** The rows to choose from are a question round of their own, `worknotes/approval-rows/questions.md`.
 
 ### About the named strategies
 
-5. **The levels are Claude's draft in four of the eight.** You asked for the ideas (E54), not the figures. The other four stand as you were shown them.
+5. **The levels are Claude's draft in four of the eight.** You asked for the ideas (E54), not the figures. The other four stand as you were shown them. **Your answer on 2026-12-24: they are fine for now, and you review them as the game moves on.**
 
 | Strategy | Levels to judge |
 |---|---|

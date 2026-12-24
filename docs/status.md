@@ -17,7 +17,8 @@
 - **Answered so far:** rounds 1 to 12, with their outcomes in the [design specs](design/README.md) and the [decision log](decisions.md) (D-033 to D-094, D-112 to D-129 and D-145 to D-151; the sizes are in the specs only).
 - **Waiting for the designer:**
   - the review of stage 3: playable UI (`../worknotes/stage-3/review-guide.md`);
-  - the review of stage 5: harness (`../worknotes/stage-5/review-guide.md`); the levels in its eight named strategies are Claude's draft;
+  - the word to close stage 5: harness. Its review is in (2026-12-24): the debt crisis's step of 1 point over 12 months is confirmed, and the named strategies' levels stay for now;
+  - the answers to the question round on the approval rows (`../worknotes/approval-rows/questions.md`, questions 155 to 160): the designer ordered them changed for the 60 / 30 / 10 groups, and no row changes before the round is answered;
   - a commit and push of what changed after a785d99, the whole harness included (`uv.lock` together with `pyproject.toml`);
   - corrections to the short names of the figures and the voter groups, which are Claude's wording (`../data/hungary/variables.yaml`, `../data/hungary/voters.yaml`);
   - Settings → Pages → Source set to "GitHub Actions", without which the publishing job fails. It is not done: the job failed for that reason on 2026-12-24 (a785d99).

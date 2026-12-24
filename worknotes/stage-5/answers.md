@@ -5,6 +5,47 @@
 
 Temporary file. The folder is deleted when the designer closes stage 5, after the item-by-item sweep. Each question stands word for word as it was asked, followed by its answer and outcome. The research that the round's intro points to stands in `questions.md`.
 
+## The designer's notes on the review guide and the first runs (2026-12-24)
+
+Written after the hand-over of stage 5: harness. The numbers under "Confirmations" answer the four points of the hand-over message: (1) the debt crisis adds exactly 1 point, (2) over 12 months as before, (3) the levels in four named strategies are Claude's draft, (4) the approval rows were not changed for the 60 / 30 / 10 groups.
+
+**What the designer wrote, word for word:**
+
+> Notes on the current landslide strategies:
+> - While running away with debt is pretty much what every government does today, it has to be a balancing act somehow, I'm pretty sure markets would massively punish a country running 13% GDP-wise deficits in a year
+> - Giveaways during election times is a thing, and I don't have a major issue with it, what could be a balancing act is that if policies are being moved in opposite directions in a short-medium time horizon, voters punish that (and if economic policies, markets too when we have confidence indexes)
+>
+> Notes on observations/playtests:
+> - I'm not super keen to make the game hard already, but yeah, should probably be a bit less easy
+> - Because there are so little policies available, one being dominating is not surprising, but will have to be reigned in. Because changing VAT is such a big budgetary decision anyways, the moment we add some scale to change costs not just intra-policy but inter-policy, this will have to change
+> - I'm not sure the way you are testing can confidently tell if a policy is redundant, but if yes, than those six policies already being negligible is definitely an issue
+> - Repairing the budget costs votes - this is natural, the question is whether when we have more options to redistribute, does that balance out
+> - What is the VAT to Inflation multiplier?
+>
+> Confirmations:
+> 1-2. Yes, exactly one point and in 12 months
+> 3. It's okay, will review strategies as we move forward
+> 4. Change them
+>
+> Notes:
+> - I like this initial version of the balance report already, with some improvements later this will be a useful tool
+> - Going forward, let's incorporate some of your ideas on how to make the tests more effective (when I asked the question about it via depth), and also update/create new scenarios based on findings; I see that you have research already on how to look for dominant strategies, let's not delete that
+> - Where are the outstanding questions?
+>
+> What are the next steps now? Can we wrap stage 3 and stage 5 now, what's left of Phase 1? After Phase 1, are we going to work on the content roadmap?
+
+**Outcomes:**
+
+- **Confirmations 1 and 2:** the debt crisis adds exactly 1 point to the interest rate over 12 months. `docs/design/budget.md` → The debt crisis no longer calls it unconfirmed; D-088 stands.
+- **Confirmation 3:** the named strategies' levels stay; they are reviewed as the game moves on (`docs/architecture.md` → The modules of `balance/`).
+- **Confirmation 4:** the approval rows follow the new group sizes. No number changes before the designer has chosen the rows: a question round is open in `worknotes/approval-rows/questions.md` (content series, from 155).
+- **Markets punish a very large deficit; voters and markets punish a policy moved back and forth; change costs that scale across policies:** three ideas for the repair of the budget's pressure, in `docs/roadmap.md` → Backlog, and named as candidates in `docs/content-roadmap.md` → Wave A. Not designed.
+- **Difficulty:** "a bit less easy", not hard yet. `docs/content-roadmap.md` → Wave A.
+- **Redundant policies:** the test cannot say "redundant" with confidence; what it can and cannot say is in `docs/balance-runs.md` → What it cannot tell. The designer's judgement, if the finding holds: it is an issue.
+- **The VAT question:** answered in chat: one point of VAT moves inflation by 0.55 points at once and for one year (`docs/design/economy.md`, row 19).
+- **The harness going forward:** the ways to make runs cheaper and the named strategies that follow the findings are in `docs/roadmap.md` → Backlog. Claude read "scenarios" as the named strategies; unconfirmed.
+- **The research on searching for dominant strategies is kept:** when the folder is deleted, the research part of `questions.md` moves to `worknotes/content-roadmap/research-5-balance-search.md`, beside the four research files that are kept there.
+
 ## Round 2, asked 2026-12-24 during the build: the debt crisis (question E55)
 
 Opened on 2026-12-24, during the build of stage 5: harness, and answered the same day.

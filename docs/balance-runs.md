@@ -58,6 +58,7 @@ The report of the old folder now warns that the game's data or code has changed.
 ## 4. What it cannot tell
 
 - **It shows what is possible, not what players do.** A policy that costs the search much to lose is strong for a perfect planner. Whether it feels too strong is decided by the designer's own games, and a solo game has no natural target such as 50% wins.
+- **It cannot call a policy redundant.** A policy whose loss cannot be told from zero is one that a perfect planner can replace when it alone is forbidden, in a game judged by the vote after 16 turns. It may still be needed when two are forbidden together, may matter under a budget that presses, and may do its work after the election. Read the single moves in `classes.csv` beside it: they show whether the policy moves the vote at all.
 - **The best plan found is a lower bound.** Finding no dominant plan is never proof of balance.
 - **A loss from freezing a policy leans upward.** Read it beside the search's own miss, which part 3 prints.
 - **The quick size's spread comes from 3 climbs,** so which bars are grey is a weak guide.
