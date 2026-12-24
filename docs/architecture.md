@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** the simulation engine runs from the command line and in the browser, where a full term can be played and is saved. It is tested against Toyland, a made-up scenario. Hungary's data is in `data/hungary/`, written from all twelve content rounds and the later inflation row of the interest rule (D-169): 124 effect rows, approval reacts and the situations act. The files hold no placeholder; the spending levers keep their 2024 figures by decision (D-158). The balance harness, in Python, plays thousands of games through the runner and reports on them.
+**Status:** the simulation engine runs from the command line and in the browser, where a full term can be played and is saved. It is tested against Toyland, a made-up scenario. Hungary's data is in `data/hungary/`, written from all twelve content rounds and the later inflation row of the interest rule (D-169) and the approval rows for the 60 / 30 / 10 income groups (D-179): 133 effect rows, approval reacts and the situations act. The files hold no placeholder; the spending levers keep their 2024 figures by decision (D-158). The balance harness, in Python, plays thousands of games through the runner and reports on them.
 **Related:** [docs index](README.md), [design specs](design/README.md) (what the game does), [glossary](glossary.md), [decision log](decisions.md), [`../CLAUDE.md`](../CLAUDE.md) (tech rules, code style).
 
 The engine is a set of pure functions. It reads six data files, checks them, and plays a game one turn at a time; every turn adds one record to a list. The same data, seed and player actions give the same output file, byte for byte. This doc owns how the code works, the engine, the screen and the balance harness; what the rules are and why belongs to the design specs.
@@ -104,6 +104,7 @@ A scenario is one folder under `data/` with exactly the six file names below. Th
 - Quote a unit of `"%"` (a bare `%` is a YAML error) and months (`"2026-01"`).
 - An unknown field is an error. A field is required unless marked optional.
 - `description`, `source` and `read` (the date a figure was read) are optional text on variables and policies; a situation takes only `description`. The engine ignores them. All but `read` are passed on in `GameData` for the screen, with null for a text not given.
+- A `description` is read by the player. It names no size that stands in `effects.csv`, because it would go stale there. A situation's text also shows after the situation has ended, so it says "while it lasts" (E36).
 
 ### `scenario.yaml`
 
@@ -189,7 +190,7 @@ Three more fields are optional on every kind. Only the screen reads them (D-134)
 
 - The five accounting IDs are fixed and all required: `revenue`, `spending` (without interest), `interest`, `balance`, `debt`. Their `start` is the published figure.
 - Except on ordinary variables, `min` and `max` cut nothing off. They are the scale on which effect rows read the figure, and for an outside driver or a derived figure also the range behind its [chart](#the-chart-and-the-cause-bars). An accounting or derived variable needs them when it is a source.
-- A voter group's approval is an ordinary variable. Its `start` is the neutral value, and for Hungary also one common shift of −0.11, so that the vote starts at a tie (D-148); the engine works out [where approval starts](#where-approval-starts).
+- A voter group's approval is an ordinary variable. Its `start` is the neutral value, and for Hungary also one common shift of −2.58, so that the vote starts at a tie (D-148); the engine works out [where approval starts](#where-approval-starts).
 
 ### `policies.yaml`
 
@@ -364,7 +365,21 @@ An **error** is something the sim cannot run with. A **warning** is valid data t
 
 `ui/` draws the game and sends the player's actions to `sim/`; it holds no game rule. What the player sees is owned by [screen](design/screen.md). Two words: a **component** is a function from data to a piece of the page, and a **reducer** is one pure function `(old state, action) -> new state`. A **CSS module** (`X.module.css` beside `X.tsx`) holds styles whose names apply to that file only; `theme.css` holds the colours and spacing.
 
-**No package for state, charts or styling.** One screen and one game object need only React's `useReducer`; the two charts, a line of at most 17 points and a bar, are small enough to draw by hand; CSS modules come with Vite, and plain CSS can be read without learning a framework. Take `recharts` (about 119 kB compressed) if hover, zoom or several axes are ever wanted.
+**No package for state, charts or styling.** One screen and one game object need only React's `useReducer`; the two charts, a line of at most 17 points and a bar, are small enough to draw by hand; CSS modules come with Vite, and plain CSS can be read without learning a framework. Take `recharts` if hover, zoom or several axes are ever wanted.
+
+Turned down. Sizes are compressed, from Claude's own test builds of 2026-12-23, on top of React's 68 kB:
+
+| Option | Why not | Would fit |
+|---|---|---|
+| `zustand` (0.5 kB) | One game object needs no store | Many distant parts that change separate pieces of state |
+| `uplot` (22 kB) | No official React component | Thousands of points |
+| `chart.js` (60 kB), `recharts` (119 kB) | Large for two simple charts | Many chart types |
+| Tailwind, Mantine (sizes not measured) | A framework to learn, for a few own components | Many forms, menus and dialogs |
+| Fetching the data files while running | A browser cannot list a folder, and loading can fail | Players who add countries without a build |
+| IndexedDB | More work to use, and a save is tiny | Large or many saves |
+| `jsdom` with Testing Library, for the tests | It does no layout and can pass where a real browser fails | A machine without a browser |
+
+Sources, all read through a summarising tool on 2026-12-23: React on [reducers](https://react.dev/learn/scaling-up-with-reducer-and-context) and on [not storing what can be calculated](https://react.dev/learn/choosing-the-state-structure); Vite on [CSS modules and `import.meta.glob`](https://vite.dev/guide/features); Vitest on [testing in a real browser](https://vitest.dev/guide/browser/why); [uPlot](https://github.com/leeoniya/uPlot).
 
 ### The modules of `ui/`
 
@@ -416,12 +431,37 @@ What the player sees, and why, is in [screen](design/screen.md) → What moved t
 
 ### The design trial (temporary)
 
-The game runs in three looks. `control` and `board` are both kept for now, and the choice between them is put off (D-168). The plan, the rules every design keeps and the full steps for after a choice are in `../worknotes/stage-3/design-trial.md`.
+The game runs in three looks. `control` and `board` are both kept for now, and the choice between them is put off (D-168). What each looks like, where it differs from the classic screen and what the designer still has to judge is in [screen](design/screen.md) → The two trial designs.
 
-- **A design is four page components**: start page, game page, election page and footer. `App` gives each design the same props, and the session, the saving and the loading are shared. A design changes looks and layout, never a rule, a number or a text that explains a rule.
-- **`classic` is the first screen**, the files in `ui/` itself, and the default. `control` and `board` each have a folder in `ui/designs/`, loaded only when asked for, so that one design's styles do not reach another. Each has one short browser test; the classic screen keeps its full tests.
-- **To open one:** `?design=<name>` in the address, a link in the "Design trial:" line, or `npm run dev:classic`, `dev:control` or `dev:board`, one at a time. An unknown name shows a message with the valid ones.
-- **To end the trial, if one design is chosen later:** put the chosen design's files in place of the classic ones and port the tests. Then delete `ui/designs/`, `designs.ts`, `DesignTrial.tsx` with its styles, the tests of both, the three `dev:<name>` scripts, the `design` prop of `App` and `choosePage` in `main.tsx`.
+- **A design is four page components**: start page, game page, election page and footer. `App` gives each design the same props, and the session, the saving and the loading are shared.
+- **`classic` is the first screen**, the files in `ui/` itself, and the default. It stays as the plain base (E42): most of the browser tests run on it, and both designs reuse its parts, such as the detail panel, the chart and the cause bars. `control` and `board` each have a folder in `ui/designs/`, loaded only when asked for, so that one design's styles do not reach another.
+- **To open one:** `?design=<name>` in the address, a link in the "Design trial:" line, or `npm run dev:classic`, `dev:control` or `dev:board`. Vite allows one development server per project, so stop the last one first. An unknown name shows a message with the valid ones.
+
+**Rules every design keeps**
+
+1. It changes looks and layout, never a rule, a number or a mechanic. It imports the shared logic (`session.ts`, `format.ts`, `quarterNews.ts`, `describePushes`, all of `sim/`) and never changes it. A figure the logic does not give is reported, not worked out in the design.
+2. Everything the classic screen shows or does can be reached, and the texts that explain a rule keep their wording ([screen](design/screen.md) → What the screen must explain). Headings and labels may differ.
+3. It works at a phone's width (380 pixels) and on a wide screen (1280 pixels).
+4. A change is never shown by colour alone, and text has a contrast of at least 4.5 to 1. The measured values stand at the top of `control.css` and `board.css`.
+5. No new package, web font, file from another site or picture: shapes are hand-written SVG, and type comes from the fonts a computer already has.
+6. No real party, politician or emblem, and nothing copied from an existing game.
+
+**State.** Both were code-reviewed on 2026-12-24 and the findings fixed (E44). Each has browser tests of its own that play a short game; the classic screen keeps the full ones.
+
+**The price of two designs:** from the first content wave on, every new piece of screen is built twice, three times with classic. Claude therefore advises choosing one before that wave's screen work.
+
+**Weak spots in the code**
+
+- Each design copies small pieces of display code that the classic components keep to themselves: the money line of a policy, the slider's labelled stops, the quarter's sentences, the election's table.
+- Both restyle the shared detail panel and the shared list of pushes (`PushList`) from outside, so a change to their markup can break the look.
+- `board`: a budget piece shows its name only where it fits, judged by an assumed letter width (`BudgetBars.module.css`). The icons of the themes are tied to Hungary's theme names in `pictograms.tsx`; an unknown theme gets a neutral shape.
+- Not seen: `control` on a computer without the Bahnschrift font.
+
+**To end the trial, once the designer names the design to keep and what to take from the other:**
+
+1. Put the chosen design's files in place of the classic ones and port the full tests.
+2. Delete `ui/designs/`, `designs.ts`, `DesignTrial.tsx` with its styles, the tests of both, the three `dev:<name>` scripts, the `design` prop of `App` and `choosePage` in `main.tsx`.
+3. Bring this section, [screen](design/screen.md) and [commands](commands.md) in line.
 
 ### How state flows
 
@@ -429,7 +469,7 @@ The game runs in three looks. `control` and `board` are both kept for now, and t
 2. The session holds the game (scenario folder, `GameData`, `GameState`, the planned place of each policy) and the open panel.
 3. Every change to the session goes through `updateSession`. A planned place is cut off at what political capital reaches (`findPolicyReach`, over `findReach` in `sim/plan.ts`), so a plan is always affordable and next turn never refuses.
 4. Components work out everything else from their props while drawing. The only state outside the reducer is `App`'s one-line notice about the save.
-5. The seed of a new game is drawn in `App`, not in the reducer.
+5. The seed of a new game is drawn in `App`, not in the reducer, which must stay pure: React runs it twice during development.
 
 ### Saving
 
@@ -545,7 +585,7 @@ Support 0 gives no votes, 50 gives half and 100 gives all; a higher `k` is steep
 start = common start + sum of weight × (signal(0) − curve(neutral level)), kept within min and max
 ```
 
-The common start is the `start` in `variables.yaml`: the neutral 50, plus the scenario's common shift if it has one. Hungary's shift is −0.11, which makes it 49.89 (D-148); Toyland has none.
+The common start is the `start` in `variables.yaml`: the neutral 50, plus the scenario's common shift if it has one. Hungary's shift is −2.58, which makes it 47.42 (D-148); Toyland has none.
 
 Without `was`, `signal(0)` is the curve at today's level, whatever the row's delays; this is the rule in [voters](design/voters.md). With `was`, **only the part of the change that has arrived by turn 0 is in the start**, and the network delivers the rest; otherwise the missing part would count twice (D-108).
 
@@ -588,7 +628,7 @@ npm run sim -- --scenario toyland --seed 1 --out runs/x.csv
 | `--turns` | Optional. Turns to play, from 0 to the whole term, which is the default |
 | `--actions` | Optional. A JSON file with the player's changes. Without it, nothing is changed all game |
 
-**The actions file** has one list of changes per turn, the first for turn 1. `to` is a level or the ID of a named choice: `[[{ "policy": "bridge_repairs", "to": 55 }], [], [{ "policy": "festival_days", "to": "none" }]]`.
+**The actions file** has one list of changes per turn, the first for turn 1. `to` is a level or the ID of a named choice: `[[{ "policy": "bridge_repairs", "to": 55 }], [], [{ "policy": "festival_days", "to": "none" }]]`. The `actions` of a [save](#saving) have the same form, so with its seed a game played in the browser can be replayed here. Copying them out of the browser was not tried.
 
 **Errors**, in all three commands, print a message without a stack trace, end with exit code 1 and write no file. A refused change names its turn, and a figure that is not finite names its turn and column.
 
@@ -681,7 +721,7 @@ A plan is judged by its **share of the vote on each growth path**, with winning 
 
 **The named strategies are inputs to the analysis, not game rules.** They read like players ("cut taxes", "gifts late") and are followed before and after a data change. Their policies and levels are Hungary's, so a scenario that lacks one of those policies gets doing nothing only.
 
-**The levels in four of them are Claude's draft:** `raise_corporate_tax` (corporate tax 15%), `raise_income_tax` (20%), `shift_from_vat` (corporate tax 15%, VAT 22%, income tax 20%) and `repair_then_gifts` (corporate tax 15%, income tax 20%, then the gifts). The designer asked for strategies that raise the low taxes and cut VAT (E54), and dropped a ninth one, `repair_with_vat`. The reasons at the time: 15% was judged to bring in almost all that corporate tax can, and 20% is halfway from today's income tax of 15% to its neutral 25%. The runs have since measured more corporate tax revenue at 20% than at 15% ([roadmap](roadmap.md) → "Observations for stage 5 and the playtests"), so the first reason is weak. The designer keeps the levels for now and reviews the strategies as the game moves on (2026-12-24).
+**The levels in four of them are Claude's draft:** `raise_corporate_tax` (corporate tax 15%), `raise_income_tax` (20%), `shift_from_vat` (corporate tax 15%, VAT 22%, income tax 20%) and `repair_then_gifts` (corporate tax 15%, income tax 20%, then the gifts). The designer asked for strategies that raise the low taxes and cut VAT (E54). The reasons at the time: 15% was judged to bring in almost all that corporate tax can, and 20% is halfway from today's income tax of 15% to its neutral 25%. The runs have since measured more corporate tax revenue at 20% than at 15% ([roadmap](roadmap.md) → "Observations for stage 5 and the playtests"), so the first reason is weak. The designer keeps the levels for now and reviews the strategies as the game moves on (2026-12-24).
 
 ### One run
 
@@ -782,7 +822,7 @@ Ways to keep runs affordable as the game grows, none of them built:
 
 ### Sources
 
-What the harness's design was checked against, and how far each source was read:
+What the harness's design was checked against, and how far each source was read. The research itself, with its measurements of the search, is kept in `worknotes/content-roadmap/research-5-balance-search.md`.
 
 1. A. Jaffe, *Understanding Game Balance with Quantitative Methods*, 2013: [thesis](https://digital.lib.washington.edu/researchworks/handle/1773/22797) (read in parts) and the [2012 paper](https://ojs.aaai.org/index.php/AIIDE/article/view/12513) (summary only). The source of restricted play.
 2. García-Sánchez and others, [*Automated Playtesting in Collectible Card Games using Evolutionary Algorithms*](https://iris.polito.it/handle/11583/2706329), 2018 (summary only).
@@ -820,6 +860,8 @@ What the harness's design was checked against, and how far each source was read:
 | `balance/test_search.py` | A very short search on Toyland: never worse than doing nothing, no loss below zero, the same seed gives the same table; the loss and spread rules on a hand-written table |
 | `balance/test_checks.py` | The three checks on small made-up tables, and on one the runner wrote |
 
+**The screen's tests are thin.** In a review on 2026-12-23, 12 things were broken on purpose and the tests caught 4. Tests for the election page, the figures and the old save were added afterwards; the count was not repeated.
+
 **Figures that must not be bent.** `sim/game.test.ts` holds figures worked out by hand; if one fails, find the cause and do not change the figure. Toyland's `loan_rate` maximum (6) and `bridges` minimum (37) are set so that a test game reaches the end of a range; without that, a broken cut-off passes the end-to-end tests.
 
 **The recorded run** plays seed 2, the hailstorm path, with the changes in `runner/recorded/toyland-actions.json`; all three situations switch on. It shows that numbers changed, not that they are right. For several kinds of fault it is the only end-to-end catch, so read the difference before you accept it. After a deliberate change to the engine or to Toyland, record it again with `npx vitest run runner/recordedRun.test.ts -u`.
@@ -838,15 +880,15 @@ What the harness's design was checked against, and how far each source was read:
 
 **Lint keeps `sim/` pure, not the type check** (D-097). The type files of `csv-parse` bring Node's types with them, so `process` and `console.log` pass the type check inside `sim/`. Lint also demands a return type and a doc comment on every function, and applies the React hooks rules to `ui/`.
 
-**The check on GitHub** (`.github/workflows/check.yml`) runs `npm run check`, `npm run lint:py` and `npm run test:py` on every push and pull request. `setup-uv` is pinned to a full version because it publishes no moving `v10` tag; its cache is keyed on `uv.lock` and `pyproject.toml`. Unverified: the `test:py` step, which has not run on GitHub yet. GitHub uses Linux. When a step fails, a step after `npm run check` uploads `.vitest/attachments`, where Vitest saves the picture of a failed browser test, as the artifact `failed-browser-tests` of the run. Unverified: that the pictures arrive, because no browser test has failed there since the step was added.
+**The check on GitHub** (`.github/workflows/check.yml`) runs `npm run check`, `npm run lint:py` and `npm run test:py` on every push and pull request. `setup-uv` is pinned to a full version because it publishes no moving `v10` tag; its cache is keyed on `uv.lock` and `pyproject.toml`. GitHub uses Linux. When a step fails, a step after `npm run check` uploads `.vitest/attachments`, where Vitest saves the picture of a failed browser test, as the artifact `failed-browser-tests` of the run. Unverified: that the pictures arrive, because no browser test has failed there since the step was added.
 
-- **It passes since its second run, on 2026-12-24 (commit a785d99),** the Python lint included: Chrome and uv work on GitHub's machines.
-- **Its first run (commit 7054db4) failed on one browser test,** `ui/designs/board/board.browser.test.tsx`: the click on the card's name "Cheese tax" timed out, because the sticky top strip left no room when the page scrolled to an element. It never reproduced on the desktop; the fix went in with a785d99.
-- **The publishing job ran for the first time on a785d99 and failed** at `actions/configure-pages` with "Get Pages site failed … Not Found": GitHub Pages is not switched on for the repo ([screen](design/screen.md) → Publishing).
+- **It passes since its second run, on 2026-12-24 (commit a785d99),** the Python lint included: Chrome and uv work on GitHub's machines. The harness's tests pass there too, since 50fa4ac.
+- **A design with a sticky top strip needs `scroll-padding-top`,** as `board.css` has. Without it, the click on a card's name in `board.browser.test.tsx` timed out on the first run (commit 7054db4): Playwright retries a click at other scroll positions, which put the card under the resting pointer, where its hover lift kept it moving, or left the name under the strip. It showed on the desktop only with the page slowed down.
+- **The publishing job fails on every push** (first run a785d99, last seen 4976d01), at `actions/configure-pages` with "Get Pages site failed … Not Found": GitHub Pages is not switched on for the repo ([screen](design/screen.md) → Publishing).
 
 **`npm run check` does not check Markdown:** `.prettierignore` skips `*.md` and `docs`.
 
-**Publishing** is a second job of that workflow, `deploy`: on a push to `main`, after the checks pass, it runs `npm run build` and publishes `dist/` to GitHub Pages (D-157). `vite.config.ts` sets `base: './'`, so the page also works from a subfolder. Until Settings → Pages → Source is "GitHub Actions", expect the job to fail on every push to `main`. On the first push it was skipped, because the check failed. The job is therefore still unverified, and the public link is not live.
+**Publishing** is a second job of that workflow, `deploy`: on a push to `main`, after the checks pass, it runs `npm run build` and publishes `dist/` to GitHub Pages (D-157). `vite.config.ts` sets `base: './'`, so the page also works from a subfolder. Until Settings → Pages → Source is "GitHub Actions", expect the job to fail on every push to `main`. The upload and publishing steps are therefore still unverified, and the public link is not live. After the switch, start the failed run again under Actions, or push. The address should then be `https://dancser96.github.io/Econ_simulator_game/` (unverified).
 
 ## Recipes
 
@@ -914,6 +956,8 @@ A field that marks a designed index (D-039) comes with the first such variable; 
 - What the balance harness cannot tell is under [Limits of the harness](#limits-of-the-harness).
 - After an edit to the data files or to the engine's rules, an old save that still plays replays with the new numbers, so its past figures differ from what the player saw. A Hungary save from before D-167 reopens with a lower debt. The cure is a fingerprint of the data in the save; it is not built.
 - The screen's dates come out right only when the turns of a year are whole months (`turns_per_year` 1, 2, 3, 4, 6 or 12). The loader does not check this.
+- **The screen was tried only in Chrome on the desktop,** phone widths included. Not tried: Firefox, Safari, a real phone. The line "held at its limit" never came up in a played game; a test covers it.
+- The page's main script is 527 kB (build of 2026-12-24), over Vite's warning line of 500 kB. In a test build React, the engine with its three parsers and Toyland's data came to 155 kB compressed, so they are probably most of it (own).
 - On Windows, Vitest fails every test file when its working folder has a lowercase drive letter (`c:\…`). In Bash, use `cd /C/…`.
 - Toyland proves the machinery, not the game. On Hungary, the first balance runs found no flat figure and no loop among the effect rows that can run away; loops through the budget or a situation are not covered by that number ([roadmap](roadmap.md) → "Observations for stage 5 and the playtests").
 - The data format was fixed before the real effect rows were written. It is free to change until the first public release.

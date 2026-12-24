@@ -1,17 +1,7 @@
-# Stage 5, the balance harness: questions and research
+# Research 5: how to search a game for dominant strategies
 
-**Status:** the wide start of stage 5. Round 1 (E45 to E51) is answered, and so are the build plan's questions E52 to E54 (`answers.md`). Round 2 (E55, raised by the designer during the build) is answered too; no question is open. The research stands below. The next free engine number is E56.
-**Related:** [answers](answers.md), [roadmap](../../docs/roadmap.md) (what is carried into stage 5), [architecture](../../docs/architecture.md) (the runner), [turn and term](../../docs/design/turn.md) (political capital), [content roadmap](../../docs/content-roadmap.md) (what each wave expects from the balance run), [research 4](../content-roadmap/research-4-voters-design.md) (G4 and G6).
-
-## Round 2
-
-Answered on 2026-12-24 (E55, the debt crisis); see `answers.md`.
-
-## Round 1
-
-Answered on 2026-12-24 with the defaults; see `answers.md`.
-
-## Research
+**Status:** the research behind the balance harness (stage 5: harness of phase 1), 2026-12-24. Kept on the designer's word when the stage's folder was deleted. Its measurements are from before the income groups changed and from before the harness was built; what was built and measured since is in the architecture doc and the roadmap. Nothing here is decided.
+**Related:** [architecture](../../docs/architecture.md#the-balance-harness) (the harness as built, its limits and its sources), [balance runs](../../docs/balance-runs.md), [roadmap](../../docs/roadmap.md) (what the first runs found), [research 4](research-4-voters-design.md) (restricted play, its candidate G4).
 
 How to read this:
 - **Measured** means a command was run on the designer's desktop on 2026-12-24 (Windows 11, 28 logical cores, Node 26.15.1).
@@ -92,7 +82,7 @@ The price table matters. The cost of a move depends on the distance and the dire
 | Each later game, mean of 1,000 and of 10,000 | 1.14 and 1.16 ms |
 | Writing one game as CSV text, as JSON text | 0.24 and 0.33 ms |
 
-The stage 3 notes say that replaying a game "takes under a millisecond" and that a turn takes about 0.03 ms (`worknotes/stage-3/questions.md`, lines 40 and 92). Measured now it is slightly over a millisecond for a game, or about 0.07 ms a turn. The order of magnitude holds.
+The stage 3 notes say that replaying a game "takes under a millisecond" and that a turn takes about 0.03 ms (the stage's question file, deleted when it closed). Measured now it is slightly over a millisecond for a game, or about 0.07 ms a turn. The order of magnitude holds.
 
 **A prototype batch** (scratch, called from Python): 10,000 Hungary games, plans in as JSON lines, results out as CSV.
 - One summary row per game: 11.4 s in all.

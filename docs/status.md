@@ -1,39 +1,37 @@
 # Status
 
-**Status:** phase 1. Stage 2 (sim core) is closed. Stage 3: playable UI and stage 5: harness are built and wait for the designer's review. Updated 2026-12-24.
+**Status:** phase 1 is closed, with all its stages. Wave A of the content roadmap, "the budget presses again", is next. Updated 2026-12-24.
 **Related:** [docs index](README.md), [roadmap](roadmap.md) (the state of every stage, open decisions, backlog), [`../CLAUDE.md`](../CLAUDE.md).
 
 ## Now
 
-- **Working on:** closing phase 1's building: the designer's reviews of stage 3: playable UI and stage 5: harness.
-  - Stage 3 is built from the approved plan (`../worknotes/stage-3/plan.md`; the screen's rules are in [screen](design/screen.md)). It was checked by independent reviews and a play-through in a real browser, and is handed over with `../worknotes/stage-3/review-guide.md`; it waits for the designer's review. The designer committed and pushed stages 2 and 3 on 2026-12-24 (7054db4), and that morning's later changes as a785d99.
-  - Added on 2026-12-23: inflation wears the debt away and raises the interest rate on it ([budget](design/budget.md)); a trial of designs, `control` and `board`, which are both kept for now ([architecture](architecture.md) → The design trial); short names for the figures, a calmer chart scale and readable cause bars ([screen](design/screen.md)). Added on 2026-12-24: short names for the voter groups (E41).
-  - Stage 5: harness is built from the approved plan (`../worknotes/stage-5/plan.md`, approved 2026-12-24) and every step was reviewed: the runner's batch and facts commands, the Python harness in `balance/`, the run command, the report notebook and the docs ([balance runs](balance-runs.md)). It is not committed.
-  - Its first runs on Hungary (quick with two seeds, and full): the best plans found get 84 to 92% of the vote on every path by giving money away and borrowing until the election, and the budget does not stop it; VAT is the one policy that stands far out ([roadmap](roadmap.md), Observations for stage 5 and the playtests).
-  - Question E55 is answered and applied (2026-12-24): the debt crisis keeps lowering approval, and it now adds a smaller step to the interest rate ([budget](design/budget.md) → The debt crisis). The findings above were measured with the earlier step.
-  - Before any harness run the designer changed the income groups from thirds to 60 / 30 / 10 of adults (D-177, [voters](design/voters.md)).
-  - The designer finds the main goal of phase 1 (playable, fun) already achieved. What follows is researched, for several countries and not only Hungary, in the [content roadmap](content-roadmap.md). Its direction is decided (D-171, D-172): phase 1 is closed first, then come the repair of the budget's pressure, deeper taxes and events. Nothing of it is built, and what each wave holds is still open.
-  - Both designs, `control` and `board`, were code-reviewed and the findings fixed. The classic screen stays as the plain base (E42). The workflow keeps the picture of a failed browser test (E43), unverified until a browser test fails there.
-- **Answered so far:** rounds 1 to 12, with their outcomes in the [design specs](design/README.md) and the [decision log](decisions.md) (D-033 to D-094, D-112 to D-129 and D-145 to D-151; the sizes are in the specs only).
+- **Working on:** nothing. Phase 1's last item, the approval rows for the 60 / 30 / 10 income groups, is in the data (questions 155 to 165, D-179, [voters](design/voters.md) → The approval rows).
+  - The low group's VAT row is weaker and it feels the income tax and its pay; deficits and debt now cost votes.
+  - A quick balance run on the new rows: giving money away still wins by a landslide, a little lower than before, and repairing the budget got harder ([roadmap](roadmap.md), Observations for stage 5 and the playtests).
+- **Just closed (2026-12-24):** stage 3: playable UI and stage 5: harness, and phase 1 with them.
+  - The designer confirmed the debt crisis's step on the interest rate (1 point over 12 months, [budget](design/budget.md) → The debt crisis) and keeps the named strategies' levels for now.
+  - The harness's first runs found that giving money away and borrowing wins by a landslide, and that the budget does not stop it ([roadmap](roadmap.md), Observations for stage 5 and the playtests). Wave A starts from there.
+- **Answered so far:** content rounds 1 to 12, with their outcomes in the [design specs](design/README.md) and the [decision log](decisions.md) (D-033 to D-094, D-112 to D-129 and D-145 to D-151; the sizes are in the specs only).
 - **Waiting for the designer:**
-  - the review of stage 3: playable UI (`../worknotes/stage-3/review-guide.md`);
-  - the word to close stage 5: harness. Its review is in (2026-12-24): the debt crisis's step of 1 point over 12 months is confirmed, and the named strategies' levels stay for now;
-  - the answers to the question round on the approval rows (`../worknotes/approval-rows/questions.md`, questions 155 to 160): the designer ordered them changed for the 60 / 30 / 10 groups, and no row changes before the round is answered;
-  - a commit and push of what changed after a785d99, the whole harness included (`uv.lock` together with `pyproject.toml`);
+  - the word to close the approval rows step, so that `../worknotes/approval-rows/` can be swept and deleted;
+  - the scope line for phase 2 (`../CLAUDE.md` → Scope line still gives phase 1's limits), set at the start of wave A;
+  - Settings → Pages → Source set to "GitHub Actions", planned with the next push;
   - corrections to the short names of the figures and the voter groups, which are Claude's wording (`../data/hungary/variables.yaml`, `../data/hungary/voters.yaml`);
-  - Settings → Pages → Source set to "GitHub Actions", without which the publishing job fails. It is not done: the job failed for that reason on 2026-12-24 (a785d99).
-- **Next:** the two reviews close phase 1's building. Then the repair of the budget's pressure through costs that grow by themselves, then deeper taxes, then events (D-171, D-172; [content roadmap](content-roadmap.md)). The repair starts wide, as a major step; nothing of it is designed.
-- **Blockers:** publishing. The check passes on GitHub since a785d99, but the publishing job fails at its Pages step until the designer switches GitHub Pages on (Settings → Pages → Source: "GitHub Actions"; [architecture](architecture.md) → Tooling).
+  - the two trial designs: accept or drop their three differences from the spec and their added texts ([screen](design/screen.md) → The two trial designs), and choose one of them. Claude advises choosing before the first wave's screen work, because until then every new piece of screen is built twice;
+  - whether the public test link counts as the "first public release" of the save-format rule. Claude reads it as no, so saves may still break;
+  - whether to delete three git-ignored scripts whose import is broken: `runs/hu_verify.mjs`, `runs/r12-check.mjs` and `runs/r12-more.mjs`.
+- **Next:** phase 2, which opens with wave A, "the budget presses again" ([content roadmap](content-roadmap.md)). It is a major step and starts wide, in a new chat (`../worknotes/handovers/wave-a.md`). Its first job is to refresh the plan for the phase. Nothing of it is designed. Deeper taxes and then events follow (D-171, D-172).
+- **Blockers:** publishing only. The checks pass on GitHub, but the publishing job fails on every push until GitHub Pages is switched on ([architecture](architecture.md) → Tooling).
 
 ## What exists
 
-- The screen (`npm run dev`): a full 16-turn term from "New game" to the election, saved after every turn ([screen](design/screen.md)). It runs in three designs, `classic`, `control` and `board`. The public link is not live: the checks pass on GitHub, but the publishing job fails at its Pages step until GitHub Pages is switched on.
+- The screen (`npm run dev`): a full 16-turn term from "New game" to the election, saved after every turn ([screen](design/screen.md)). It runs in three designs, `classic`, `control` and `board`. The public link is not live yet (Blockers, above).
 - The engine, described in [architecture](architecture.md): `sim/` loads and checks a scenario's data files and plays a game turn by turn; `runner/` runs a game without the UI (`npm run sim`) and writes CSV or JSON.
-- Two scenarios. Toyland is made up for the tests (`data/toyland/`). Hungary (`data/hungary/`) has its variables, policies, voter shares, thresholds and 124 effect rows, from rounds 1 to 12 and question E38; approval moves, the situations act and the interest rule runs.
+- Two scenarios. Toyland is made up for the tests (`data/toyland/`). Hungary (`data/hungary/`) has its variables, policies, voter shares, thresholds and 133 effect rows, from rounds 1 to 12, question E38 and the approval rows of 2026-12-24; approval moves, the situations act and the interest rule runs.
 - The balance harness in `balance/`, on the runner's batch and facts commands (`npm run batch`, `npm run facts`): a quick and a full run (`uv run --locked balance/balance_run.py quick` or `full`), and the report notebook `balance/balance_report.ipynb` ([balance runs](balance-runs.md); how it works: [architecture](architecture.md#the-balance-harness)).
 - A notebook, `balance/explore_run.ipynb`, that plays one game through the runner and loads it into pandas.
 - Every command you can run is listed in [commands](commands.md).
-- `npm run check`: type check, lint, format check and tests (43 test files, 341 tests, all passing on the desktop on 2026-12-24; some in the installed Chrome). `npm run test:py` runs the harness's 22 tests and `npm run lint:py` lints the Python. A workflow runs the checks on GitHub on every push and then publishes `main`; the check passes there since the second push of 2026-12-24, and the publishing job still fails ([architecture](architecture.md) → Tooling).
+- `npm run check`: type check, lint, format check and tests (43 test files, 341 tests, all passing on the desktop on 2026-12-24; some in the installed Chrome). `npm run test:py` runs the harness's 22 tests and `npm run lint:py` lints the Python. A workflow runs all three on GitHub on every push and then publishes `main`. All three pass there, the harness's tests since 50fa4ac; publishing does not work yet (Blockers, above).
 - The design of phase 1, in [design/](design/README.md), with the content authored round by round.
 
 ## Log of major changes
@@ -41,9 +39,9 @@
 | Date | Change |
 |---|---|
 | 2026-12-18 | Kickoff: working rules in `CLAUDE.md`, the remote-access guide, the review and delegation tooling |
-| 2026-12-19 | Stage 0 closed: design questions 11–26 answered |
-| 2026-12-19 | Stage 1 built and closed: Node.js, uv and Python installed; project skeleton; compaction and keep-awake hooks; usage report; doc set |
-| 2026-12-19 | Stage 2 started; a ceiling of 25–30% set for the Fable share of usage (D-032) |
+| 2026-12-19 | Stage 0: design questions closed: design questions 11–26 answered |
+| 2026-12-19 | Stage 1: foundations built and closed: Node.js, uv and Python installed; project skeleton; compaction and keep-awake hooks; usage report; doc set |
+| 2026-12-19 | Stage 2: sim core started; a ceiling of 25–30% set for the Fable share of usage (D-032) |
 | 2026-12-19 | Stage 2 question round 1 answered (questions 31–43, D-033 to D-045) |
 | 2026-12-19 | Stage 2 question round 2 answered (questions 44–59, D-046 to D-055): growth abroad, the 16 variables, the collected share of each tax |
 | 2026-12-20 | Stage 2 question round 3 answered (questions 60–64, D-056 to D-061): fixed policy steps, `instant_share`, four paths of growth abroad with chances, the ranges; settled rounds move to `answers.md` |
@@ -64,9 +62,10 @@
 | 2026-12-23 | Inflation wears the debt away (D-167), after the designer's first play; a trial of four designs to choose from (D-168); questions E36 and E37 answered, E38 to E40 asked |
 | 2026-12-23 | Second round of the design trial after the designer played it: one design dropped, `control` and `board` reworked; short names for eighteen figures, the chart's scale and the cause bars changed in every design; questions E38 to E40 answered, and the interest rate follows inflation (D-169) |
 | 2026-12-23 | The content roadmap: what could follow phase 1, researched across several countries and proposed in seven waves ([content roadmap](content-roadmap.md)); nothing decided, questions 150 to 154 and E41 asked |
-| 2026-12-24 | Stages 2 and 3 committed and pushed (7054db4). The check workflow ran on GitHub for the first time and failed on one browser test of 323, so publishing was skipped |
+| 2026-12-24 | Stage 2: sim core and stage 3: playable UI committed and pushed (7054db4). The check workflow ran on GitHub for the first time and failed on one browser test of 323, so publishing was skipped |
 | 2026-12-24 | Questions 150 to 154 and E41 answered (D-168 replaced, D-170 to D-172): both designs kept, the order of the content waves, short names for the voter groups (built) |
 | 2026-12-24 | Questions E42 to E51 answered with their defaults: the workflow keeps the picture of a failed browser test (built), a code review of both designs started, and stage 5's design round closed (D-173 to D-176) |
 | 2026-12-24 | Second push (a785d99): the check passes on GitHub for the first time, the Python lint included; the publishing job ran and failed, because GitHub Pages is not switched on |
 | 2026-12-24 | The income groups changed from thirds to 60 / 30 / 10 of adults (D-177), with the fifteen shares and the starting shift worked out again; the stage 5 plan's questions E52 to E54 answered (D-178) |
 | 2026-12-24 | Stage 5: harness built and first runs played: the best plans found win by a landslide on every path by giving money away and borrowing, and the budget does not stop it. Question E55 answered and applied (D-088): the debt crisis adds a smaller step to the interest rate |
+| 2026-12-24 | Stage 3: playable UI and stage 5: harness closed by the designer, and phase 1 with them; their lasting facts moved into the docs. The harness is committed and pushed (50fa4ac, 4976d01). Questions 155 to 165 on the approval rows answered and the rows changed for the 60 / 30 / 10 income groups (D-179) |

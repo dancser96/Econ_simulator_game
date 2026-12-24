@@ -1,11 +1,11 @@
 # Content roadmap
 
-**Status:** the direction was decided on 2026-12-24 (questions 150 to 154; D-171 and D-172 in the [decision log](decisions.md)). Which items each wave holds, and every number, is still open and is asked when that wave is designed. Nothing of it is built. The evidence behind each candidate stays in the four research files until that candidate is authored into a design spec.
-**Related:** [roadmap](roadmap.md) (phases and the backlog), [design specs](design/README.md), [decision log](decisions.md). Research: [1, public finance](../worknotes/content-roadmap/research-1-public-finance.md), [2, economy and society](../worknotes/content-roadmap/research-2-economy-society.md), [3, shocks and events](../worknotes/content-roadmap/research-3-shocks-events.md), [4, voters and design practice](../worknotes/content-roadmap/research-4-voters-design.md).
+**Status:** the direction was decided on 2026-12-24 (questions 150 to 154; D-171 and D-172 in the [decision log](decisions.md)). Which items each wave holds, and every number, is still open and is asked when that wave is designed. Nothing of it is built. The evidence behind each candidate stays in research files 1 to 4 until that candidate is authored into a design spec.
+**Related:** [roadmap](roadmap.md) (phases and the backlog), [design specs](design/README.md), [decision log](decisions.md). Research: [1, public finance](../worknotes/content-roadmap/research-1-public-finance.md), [2, economy and society](../worknotes/content-roadmap/research-2-economy-society.md), [3, shocks and events](../worknotes/content-roadmap/research-3-shocks-events.md), [4, voters and design practice](../worknotes/content-roadmap/research-4-voters-design.md), [5, searching for dominant strategies](../worknotes/content-roadmap/research-5-balance-search.md) (for the balance runs, not for content).
 
 ## The verdict
 
-1. **Phase 1 is closed first,** balance harness included.
+1. **Phase 1 came first** and is closed, balance harness included.
 2. **Then the budget's pressure is repaired** (wave A). The budget hardly presses today, and a late gift wins votes at once. New levers on top would hide both problems. The budget is to press through costs that grow by themselves, not through cliffs alone.
 3. **Then taxes get deeper** (wave B): cheap, evidenced in several countries, and it is what makes this game different.
 4. **Then things happen** (wave C): events and hard choices, which are to become a big part of the game.
@@ -18,11 +18,11 @@ The reasons, and the options not taken, are under [What the designer decided](#w
 One term in Hungary plays from start to election, with 12 policies, 20 simulated variables, 8 voter groups and 3 situations. There are no events and no dilemmas. What it lacks most:
 
 - **Pressure from the budget.** Since inflation wears the debt away, a player who changes nothing never reaches the debt crisis, on any path. Even 1,200 billion forint a year more for health brings it only on the downturn path, in turn 14 ([budget](design/budget.md)).
-- **A reason to act.** Doing nothing gets 47 to 52% of the vote, and wins on the steady and upswing paths ([roadmap](roadmap.md), Observations).
-- **A cost for last-minute gifts.** A 14th month of pension adds 2.4 points of the vote in turn 16 and 2.7 in turn 12, so this gift does not gain from being late. What does pay late is a VAT cut in the last four turns, because inflation is still down at the election, and starting the debt crisis in turn 16, when it can no longer cost votes ([roadmap](roadmap.md), Observations for stage 5 and the playtests).
+- **A reason to act.** Doing nothing gets 45 to 52% of the vote, and wins on the upswing path only ([voters](design/voters.md) → Where approval starts).
+- **A cost for last-minute gifts.** A 14th month of pension adds 2.4 points of the vote in turn 16 and 2.7 in turn 12, so this gift does not gain from being late (measured before the approval rows of 2026-12-24). What does pay late is a VAT cut in the last four turns, because inflation is still down at the election, and starting the debt crisis in turn 16, when it can no longer cost votes ([roadmap](roadmap.md), Observations for stage 5 and the playtests).
 - **Surprise.** Only growth abroad differs between two games.
 
-Phase 1 is not formally closed: the screen (stage 3: playable UI) and the balance harness (stage 5: harness) are built and wait for the designer's review.
+Phase 1 is closed (2026-12-24): the screen (stage 3: playable UI) and the balance harness (stage 5: harness) are built.
 
 ## How the order was chosen
 
@@ -70,11 +70,11 @@ Sources are numbered as in research file 4. Most are experienced designers' advi
 
 "Fits today" was judged from the file formats and the code. No candidate has been run.
 
-### Before any wave: close phase 1
+### Before any wave: phase 1, closed
 
-- The designer reviews stage 3. No design is picked now: `control` and `board` are kept side by side, because the screen will change a lot anyway as content is added (D-168).
-- The balance harness is built. Its first job is to **freeze one policy at a time** (R4-G4) and find the best result without it. A policy that costs nothing to lose is useless; one that costs a lot is too strong.
-- Without these runs, no wave can show that it helped.
+- **The balance harness is built and has run.** It freezes one policy at a time (R4-G4) and finds the best result without it. A policy that costs nothing to lose may be useless; one that costs a lot is too strong. What the first runs found is in the [roadmap](roadmap.md), Observations for stage 5 and the playtests. Without such runs, no wave can show that it helped.
+- **The approval rows follow the 60 / 30 / 10 income groups** (D-179, [voters](design/voters.md) → The approval rows). Deficits and debt now cost votes, and the best plans found still get 77 to 84%. Wave A is measured against a quick balance run on these rows ([roadmap](roadmap.md), Observations for stage 5 and the playtests).
+- **Two trial designs, `control` and `board`, are kept side by side** (D-168). Claude advises choosing one before the first wave's screen work, because every new piece of screen is otherwise built twice.
 
 ### Wave A: the budget presses again
 

@@ -13,7 +13,7 @@
 | 4 | [glossary.md](glossary.md) | One meaning per term |
 | 5 | [decisions.md](decisions.md) | Why things are the way they are |
 | 6 | [architecture.md](architecture.md) | How the code is built: the modules, the data files, the order of a turn, the screen's code and saving, the formulas, the runner, the tests, publishing |
-| 7 | [content-roadmap.md](content-roadmap.md) | What could follow phase 1: researched candidates for policies, variables, links and events, in waves. The order of the first waves is decided; what each holds is not, and nothing of it is built |
+| 7 | [content-roadmap.md](content-roadmap.md) | Phase 2's content: researched candidates for policies, variables, links and events, in waves. Wave A is next; the order of the first waves is decided, what each holds is not, and nothing of it is built |
 | 8 | [remote-access.md](remote-access.md) | Working from a phone or another laptop |
 | 9 | [commands.md](commands.md) | Every command that can be run, as a list |
 | 10 | [balance-runs.md](balance-runs.md) | Running the balance harness, reading its report, comparing before and after a change |
@@ -38,6 +38,8 @@
 | What is being worked on now | [status.md](status.md) |
 | The state of each stage, open decisions, backlog | [roadmap.md](roadmap.md) |
 | The researched candidates for content after phase 1, and the order of the waves | [content-roadmap.md](content-roadmap.md) |
+| The commands that can be run | [commands.md](commands.md) |
+| Running the balance harness and reading its report | [balance-runs.md](balance-runs.md) |
 | What the game does | [design/](design/README.md) |
 | The reason behind a rule | [decisions.md](decisions.md) |
 | How the code works: modules, data file formats, formulas, saving, the runner's output, tests and publishing | [architecture.md](architecture.md) |

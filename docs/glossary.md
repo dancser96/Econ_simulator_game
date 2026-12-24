@@ -1,14 +1,15 @@
 # Glossary
 
-**Status:** current for phase 1 design. One meaning per term; a new or changed term is updated here in the same change.
+**Status:** current: phase 1 as built. One meaning per term; a new or changed term is updated here in the same change.
 **Related:** [docs index](README.md), [design specs](design/README.md), [decision log](decisions.md), [architecture](architecture.md), [commands](commands.md), [balance runs](balance-runs.md).
 
 ## Planning
 
 | Term | Meaning |
 |---|---|
-| Phase | The longest planning window. It ends in a version worth playing. The current one is phase 1 |
-| Stage | A major step inside a phase, with its own plan and review. Phase 1 has stages 0–3 and 5; stage 4 is folded into stage 3 |
+| Phase | The longest planning window. It ends in a version worth playing. Phase 1 is closed (2026-12-24); phase 2 is next |
+| Stage | A major step inside a phase, with its own plan and review. Named by number and a few words. Phase 1 had stage 0: design questions, stage 1: foundations, stage 2: sim core, stage 3: playable UI and stage 5: harness; stage 4: deployment was folded into stage 3 |
+| Wave | One batch of content after phase 1 that gives the player one new kind of decision, such as wave A, "the budget presses again". Listed in the [content roadmap](content-roadmap.md) |
 | Scope line | The limits on phase 1 content, in `../CLAUDE.md` |
 | Backlog | Ideas for later phases, each with a line of scope, in the [roadmap](roadmap.md) |
 | Open decision | A question the designer has not yet answered, with an `OD-nn` ID, in the [roadmap](roadmap.md) |
@@ -31,7 +32,7 @@
 | External driver | A variable set from outside the country, not by the player's policies. Its values come from the scenario file. Phase 1 has two, growth abroad and the usual pace |
 | Growth abroad | The EU's real growth, the first external driver of phase 1. Stored as an index with 2025 = 100; the screen shows the yearly growth rate |
 | Usual pace | The second external driver of phase 1: an index of ordinary growth, 2025 = 100, rising 1.5% a year on every path. Its rows balance what ordinary growth does, so that quiet years leave unemployment still. The rows are in [economy](design/economy.md) |
-| Path (of a driver) | One sequence of a driver's yearly values over the term, with a chance in the data. Growth abroad has four paths; one is drawn when a game starts, and all share the first year |
+| Path (of a driver) | One sequence of a driver's yearly values over the term, with a chance in the data. Growth abroad has four paths; one is drawn when a game starts, and all share the first year. The balance harness calls it a growth path |
 | Money variable | A variable that is an amount of money. Always a plain sum |
 | Base level | A variable's value before any effect is added |
 | Policy | A lever the player adjusts. Nearly every one has a cost or a revenue. Phase 1 has twelve, listed in [scenario](design/scenario.md) |

@@ -80,14 +80,14 @@ In the [backlog](../roadmap.md): a separate cost for introducing or changing a m
 
 | Question | Decided in |
 |---|---|
-| Whether the starting values of political capital hold up: points per turn, cap, unit and the two prices of each policy | Tuned with the balance harness |
+| Whether the starting values of political capital hold up: points per turn, cap, unit and the two prices of each policy | Still open: to be tuned with the balance harness and the designer's own games |
 
 ## Evidence
 
 - In the reference game's data files, each policy has separate capital costs for raising and for lowering it. (seen) How the cost of one move depends on its size is in the program, not in the data; from memory it grows with the distance moved. (unverified)
 - One turn is a quarter in the reference game, the genre standard. (read)
 - A year per turn gives 4–5 turns, too few decisions to learn from; a month per turn gives 48, many with nothing worth changing. (own)
-- Capital that grows with approval snowballs: popular governments can do more and become more popular. This was stated in the stage 0 question round; its source was not recorded. (unverified)
+- Capital that grows with approval snowballs: popular governments can do more and become more popular. This was stated in the question round of stage 0: design questions; its source was not recorded. (unverified)
 
 Sources
 - Modding pages of the reference game: https://positech.co.uk/democracy4/modding.html (read)

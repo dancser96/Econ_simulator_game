@@ -24,7 +24,7 @@ When the player does nothing, figures still move, for four reasons: growth abroa
 - The first outside driver is "growth abroad": the EU's real growth. It is the EU's and not the world's because Hungary's growth follows the EU's more closely (correlation 0.86 against 0.78, 2005–2025).
 - History is from Eurostat. The standard path for 2026–2028 is the European Commission's forecast; 2029 repeats 2028, which is our own stated assumption. The path carries the forecast's edition and date. The Commission's forecast has clear reuse terms.
 - The data holds four paths, each with a chance. The seeded generator draws one when a game starts, and the player is not told which.
-- The first year is the same on every path, so the draw cannot be read before the second year. Each path is shaped like a real cycle, so the current growth figure and its change let the player guess the coming years. No forecast is shown; the screen belongs to stage 3. The chances are the designer's choice "for now".
+- The first year is the same on every path, so the draw cannot be read before the second year. Each path is shaped like a real cycle, so the current growth figure and its change let the player guess the coming years. No forecast is shown ([screen.md](screen.md) → Before next turn). The chances are the designer's choice "for now".
 
 | Path | Chance | 2026 | 2027 | 2028 | 2029 | Modelled on |
 |---|---|---|---|---|---|---|

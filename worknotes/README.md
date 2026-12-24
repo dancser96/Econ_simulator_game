@@ -8,6 +8,7 @@
 | `handovers/<topic>.md` | Checkpoint and chat handover, one file per topic | At the end of each minor step, or by `/handover <topic>`; overwrites that topic's file | When the topic is finished |
 | `handovers/_scratch.md` | Checkpoint of a session with no topic of its own | As above | Git-ignored |
 | `<step>/` | The step being built: its open questions with defaults (`questions.md`, newest round on top), the settled rounds word for word (`answers.md`), the build plan, the review guide | At the start of the step | Whole folder, when the designer closes the step |
+| `content-roadmap/research-*.md` | The research behind the content waves and the search for dominant strategies | When the roadmap was researched | Each candidate's evidence stays until it is authored into a design spec |
 
 **Rules**
 - These files are not a second source of truth. Decisions, status and open decisions go to their owner docs under `docs/`.

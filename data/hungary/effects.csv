@@ -63,7 +63,7 @@ income_tax,income_tax_collected,-0.175,accelerating,,,12,,Collected share of the
 corporate_tax,corporate_tax_collected,-0.178,linear,,,24,,Collected share of the corporate tax: the straight part
 corporate_tax,corporate_tax_collected,-0.063,accelerating,,,24,,Collected share of the corporate tax: the steepening part
 debt_share,interest_rate,6.4,linear,,,24,,Interest rule: one more point of GDP adds 0.08 points
-balance_share,interest_rate,-2.4,linear,,,24,,Interest rule: a balance better by one point of GDP takes 0.20 points off
+balance_share,interest_rate,-3.4,linear,,,24,,Interest rule: a balance better by one point of GDP takes 0.20 points off
 inflation,interest_rate,8.1,linear,,,24,,Interest rule: one more point of inflation adds 0.3 points (E38)
 debt_crisis,interest_rate,1,linear,,,12,,Debt crisis: the rate steps up by 1 point on top of the interest rule (E55)
 doctor_shortage,good_health,-1,linear,,,12,,Doctor shortage: 1.0 point off on top of S2
@@ -88,17 +88,22 @@ profits,approval_business,40,linear,,,,,A14: +0.5 per 1% of profits
 business_support,approval_business,20,linear,,,,,A15: +2.5 per 100 bn
 corporate_tax,approval_business,-40,linear,,,,,A16: -1.6 per point of the rate
 minimum_wage,approval_business,-15,linear,,,,,A17: -0.6 per point
+balance_share,approval_business,15,diminishing,,,,,A51: as A48
 family_benefits,approval_out_of_work,35,linear,,,,,A18: +1.9 per 100 bn
 public_works,approval_out_of_work,10,linear,,,,,A19: +0.8 per 25 bn
 housing_support,approval_out_of_work,10,linear,,,,,A20: +0.6 per 25 bn
 unemployment,approval_out_of_work,-48,linear,,,,,A21: -4 per point
 family_benefits,approval_low_income,25,linear,,,,,A22: +1.4 per 100 bn
 minimum_wage,approval_low_income,25,linear,,,,,A23: +1 per point
-vat,approval_low_income,-40,linear,,,,,A24: -2 per point of the rate
+vat,approval_low_income,-31,linear,,,,,A24: -1.55 per point of the rate
 poverty,approval_low_income,-35,linear,,,,,A25: -1.5 per point
 housing_costs,approval_low_income,-20,linear,,,,,A26: -0.9 per point
 gini,approval_low_income,-15,linear,,,,,A27: -1.1 per Gini point
 inflation,approval_low_income,-40,linear,,,,,A38: -1.5 per point
+income_tax,approval_low_income,-15,linear,,,,,A45: -0.5 per point of the rate
+net_earnings,approval_low_income,20,linear,,,,,A46: +0.2 per 1% of pay
+balance_share,approval_low_income,15,diminishing,,,,,A48: each further point of deficit costs more; -5 at 10% of GDP and -9 at 13%
+debt_share,approval_low_income,-4,linear,,,,,A52: -0.05 per point of GDP
 net_earnings,approval_middle_income,50,linear,,,,,A28: +0.6 per 1% of pay
 pisa,approval_middle_income,20,linear,,,,,A29: +0.3 per point
 good_health,approval_middle_income,25,linear,,,,,A30: +1.1 per point
@@ -106,13 +111,17 @@ income_tax,approval_middle_income,-30,linear,,,,,A31: -1 per point of the rate
 housing_costs,approval_middle_income,-15,linear,,,,,A32: -0.7 per point
 crime,approval_middle_income,-40,linear,,,,,A33: -0.7 per 100 crimes
 inflation,approval_middle_income,-20,linear,,,,,A39: -0.75 per point
-balance_share,approval_high_income,36,linear,,,,,A34: +3 per point of GDP
+balance_share,approval_middle_income,15,diminishing,,,,,A49: as A48
+debt_share,approval_middle_income,-4,linear,,,,,A53: -0.05 per point of GDP
+balance_share,approval_high_income,20,diminishing,,,,,A50: as A48 but a third more
+debt_share,approval_high_income,-24,linear,,,,,A54: -0.3 per point of GDP
 income_tax,approval_high_income,-30,linear,,,,,A35: -1 per point of the rate
 corporate_tax,approval_high_income,-20,linear,,,,,A36: -0.8 per point of the rate
 crime,approval_high_income,-40,linear,,,,,A37: -0.7 per 100 crimes
 usual_pace,approval_private,-63.4,linear,,6,12,,A42: with A6 ordinary pay growth does not lift approval
 usual_pace,approval_middle_income,-45.3,linear,,6,12,,A43: with A28 as A42
 usual_pace,approval_business,-40.1,linear,,,6,,A44: with A14 ordinary profit growth does not lift approval
+usual_pace,approval_low_income,-18.1,linear,,6,12,,A47: with A46 as A42
 debt_crisis,approval_pensioners,-8,linear,,,,,Debt crisis: every group falls at once
 debt_crisis,approval_private,-8,linear,,,,,Debt crisis
 debt_crisis,approval_public,-8,linear,,,,,Debt crisis

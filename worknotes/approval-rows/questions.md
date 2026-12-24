@@ -1,140 +1,39 @@
 # Approval rows for the new income groups: questions and research
 
-**Status:** an open round, questions 155 to 160 (content series), put to the designer on 2026-12-24; nothing answered. The next free number after it is 161. Nothing in the game's data has been changed.
+**Status:** round 1 (questions 155 to 160) was answered on 2026-12-24 (`answers.md`). Round 2 (161 to 165, the sizes Claude chose inside those answers) was answered the same day, all defaults. No question is open. The result (section 9, package P0+M) is in the game's data, and its lasting facts are in [voters](../../docs/design/voters.md) and [budget](../../docs/design/budget.md). The next free number is 166.
 **Related:** [voters](../../docs/design/voters.md) (the groups, today's rows, the evidence), [roadmap](../../docs/roadmap.md) (what the balance runs found), [balance runs](../../docs/balance-runs.md) (how a copy is played), [budget](../../docs/design/budget.md) (the debt crisis).
 
-## The round
+## Round 2: the sizes inside your answers (questions 161 to 165)
 
-**Why this round.** The income groups were thirds and are now the lower 60%, the next 30% and the top 10% of adults (D-177). The rows that say what each group cares about were written for thirds. You said: change them.
+Answered on 2026-12-24 with "161-165 all default"; see `answers.md`.
 
-**What a row does.** It says how many points a group's approval moves when a figure moves. The vote then counts each group by its size, so a row on the low group now weighs almost twice as much as before, and a row on the high group less than a third.
+Asked in chat on 2026-12-24, while the measurements run. Your answers to round 1 give the direction; the sizes below are Claude's. A skipped question takes its default, and the defaults are built and marked as Claude's sizes in [voters](../../docs/design/voters.md).
 
-**How to read the numbers**
-- "Points" are points of the vote, unless the text says points of approval.
-- Every measured number comes from the real game, played on copies of Hungary. Unless a line says otherwise, a move is made in turn 1 on the steady path and compared with doing nothing.
-- "In turn 1" is the vote right after the move. "At the election" is the vote in turn 16, with the move kept.
-- Each option was measured alone, with the other questions left as today. The package of all leanings is at the end of the round.
+**161. How much weaker is the low group's VAT row?** You said: between today and the mix.
+- Today it is −2 points of approval per point of VAT; the mix was −1.1.
+- **Default: −1.55, the midpoint.** The other six rows of the low group stay.
 
-**Out of this round:** deficit rules, market reactions, costs that grow by themselves, and voters punishing a change of direction. They belong to the later repair of the budget's pressure.
+**162. How strongly does the low group feel the income tax rate and its pay?** You said: some effect from the rate, and pay scaled so that the two together are sensible.
+- **Default: −0.5 points of approval per point of the rate,** half the middle group's −1, and **+0.22 per 1% of pay,** half of what round 1 proposed, with the partner row that cancels ordinary growth.
+- Round 1 measured −0.5 with the full pay row: income tax to 20% then cost 7.6 points of vote, against 5.5 today. With half the pay row it should cost about 7 (own estimate; the measurement follows).
 
-### 155. How strongly should the low group feel the seven things it already cares about?
+**163. Which shape does the deficit's hit get?** You said: non-linear, exponential.
+- The game has four shapes, and none is an exponential. The nearest gives a hit that grows with the square of the deficit: each further point of deficit costs more than the one before.
+- **A. Use that shape.** Data only, nothing new in the engine.
+- **B. Add a true exponential shape.** A small engine change with its own approval; steeper at the far end.
+- **Default: A now,** and B noted in the backlog.
+- Either way the deficit's scale has to grow from −10% to −15% of GDP. Today everything past 10% costs nothing more, and the best plans end at 11 to 13%. The interest rule keeps its size per point, but it would then also read the deficits between 10 and 15%.
 
-The seven are family benefits, the minimum wage, VAT, poverty, housing costs, inequality and inflation. Their sizes were meant for the poorest third. Now the group also holds people from the old middle third, who had weaker rows for housing costs and inflation, and none for the other five.
+**164. How hard does the deficit hit?** You said: all income groups, slightly more for higher incomes, maybe business owners.
+- Three strengths are being measured. **Default: the middle one.** Against today's deficit of 4.7% of GDP, a deficit of 10% costs the low and middle groups about 5 points of approval and one of 13% about 9; the high group a third more; business owners as the middle group. (Own arithmetic; the measured figures follow.)
+- The high group's present row (+3 per point of GDP, a straight line) is replaced by the new one.
 
-- **A. Keep the sizes.** Choose this if a teacher's household at the 55th percentile should care about benefits and VAT as much as the poorest do.
-- **B. Mix the two old groups.** Of the new low group, 56% come from the old low third and 44% from the old middle third. Each row becomes that mix of its two old sizes. Choose this if the same people should keep the same tastes, and only the border has moved.
-- **C. Carry every old row across, for all three groups.** The same arithmetic, applied to everything. This also fixes pay, income tax, the middle group and the balance, so the later questions would fall away. Choose this to get back the game as it voted with thirds. The price: 13 rows on the low group instead of 7, and a middle group that hardly cares about pay.
+**165. How hard does the debt hit?** You said: a small general impact, much more on high incomes only.
+- **Default:** every 10 points of GDP of debt cost the low and middle groups 0.5 points of approval and the high group 3. The debt crisis keeps its 8 points on everyone.
 
-| Points of vote | A (today) | B | C |
-|---|---|---|---|
-| VAT to 23%, in turn 1 | +6.6 | +4.8 | +4.6 |
-| VAT to 23%, at the election | +3.5 | +2.0 | +1.2 |
-| Benefits +300 bn, in turn 1 | +2.4 | +1.6 | +1.6 |
-| Income tax to 20%, in turn 1 | −5.5 | −5.5 | −6.5 |
-| Corporate tax to 14%, in turn 1 | −0.7 | −0.7 | −1.3 |
+## Round 1
 
-**Claude's leaning, the proposed default: B.** It rests on simple arithmetic instead of taste, and it is the one change here that clearly weakens VAT and giveaways.
-
-### 156. Should the low group react to pay?
-
-Today it has no row for pay. Yet 47% of the group are employees, against 60% in the middle group, which has a pay row of +0.6 points of approval per 1% of pay. Low-paid employees feel pay today only through their other group (private employees).
-
-A pay row needs a partner row that cancels ordinary growth, as the other pay rows have. Otherwise approval would rise by itself every year.
-
-- **A. No row.** Choose this if feeling pay once, as an employee, is enough.
-- **B. +0.45 points of approval per 1% of pay.** The middle group's size, scaled down by the share of employees.
-- **C. +0.55 per 1%, the same as the middle group.** Choose this if pay should matter equally to everyone below the top 10%.
-
-| Points of vote | A (today) | B | C |
-|---|---|---|---|
-| Income tax to 20%, in turn 1 | −5.5 | −6.6 | −6.8 |
-| Income tax to 10%, in turn 1 | +5.2 | +6.3 | +6.6 |
-| Doing nothing, downturn path | 46.7% | 46.1% | 45.9% |
-
-**Claude's leaning, the proposed default: B.** Pay has strong evidence and is too weak today: 1% of pay is worth about 0.3 points, against about 0.9 in the best US study. B brings it to about 0.5 (own arithmetic). The cost: income tax becomes a stronger lever both ways, so tax cuts pay more and tax rises hurt more.
-
-### 157. Should the low group also react to the income tax rate itself?
-
-A higher rate already lowers take-home pay. So with a pay row, the low group feels the tax through its pay. A row on the rate would come on top. Private employees and the middle group have both.
-
-- **A. No row on the rate.** The tax is felt through pay only.
-- **B. −0.5 points of approval per point of the rate,** half the middle group's.
-- **C. −1 per point,** the same as the middle and high groups.
-
-| Points of vote, with the pay row 156 B in place | A | B | C |
-|---|---|---|---|
-| Income tax to 20%, in turn 1 | −6.6 | −7.6 | −8.7 |
-| Income tax to 10%, in turn 1 | +6.3 | +7.4 | +8.5 |
-| "Cut taxes" strategy, steady path | 50.3% | 51.3% | 52.4% |
-
-**Claude's leaning, the proposed default: A.** With the pay row, raising the income tax by 1% of GDP costs about 3.5 points; the evidence gives about 2.6 for a tax package of that size. B and C move further away from it, and make the tax cut an even better gift. If you want no pay row (156 A), B is the sensible way to let the group feel the tax at all.
-
-### 158. Does the middle group keep its list?
-
-It is now the 60th to 90th percentile: better off than the old middle third. About three quarters of it (78%) come from the old high third. Its list is pay, PISA scores, good health, the income tax, housing costs, crime and inflation.
-
-The high group needs no such question. The top 10% were all in the old high third, so their rows still describe them.
-
-- **A. Keep the list and the sizes.** Choose this if a well-paid employee should still care about pay, schools and health.
-- **B. Drop housing costs.** Most people at this level probably own their home, and the evidence even leaves the sign open for owners. It changes almost nothing (at most 0.1 points on every move measured).
-- **C. Use the mix from 155 for this group too.** Pay, schools, health, housing and inflation shrink to about a fifth, and a corporate tax row appears. Income tax to 20% then costs 4.8 in turn 1 instead of 5.5, and corporate tax to 14% costs 1.3 instead of 0.7.
-
-**Claude's leaning, the proposed default: A.** C follows the arithmetic, but it copies a gap: the old high third had no pay row, although 60% of today's middle group are employees. B is harmless and also buys nothing.
-
-### 159. Who else should care about the budget balance?
-
-Today only the high group does. [Earlier decisions: the high group is the one group that rewards a smaller deficit (D-085), and besides it only the interest rate and the debt crisis hold borrowing back (D-150).] With thirds, one point of GDP on the balance was worth 0.7 points. Now it is 0.19.
-
-- **A. Only the high group.** Choose this if the budget should press through money and crises, not through voters.
-- **B. The middle group too, at half the high group's strength:** +1.5 points of approval per point of GDP.
-- **C. The middle group more strongly:** +2.3 per point. This gives back the strength the balance had with thirds.
-- **D. All three groups:** high +3, middle +1.5, low +1. Choose this if every voter should mind a deficit. No evidence was found for the low group.
-
-| Measured | A (today) | B | C | D |
-|---|---|---|---|---|
-| One point of GDP on the balance, points of vote | 0.19 | 0.49 | 0.66 | 0.90 |
-| Doing nothing, steady | 50.0% | 49.9% | 49.8% | 49.6% |
-| Doing nothing, downturn | 46.7% | 45.8% | 45.3% | 44.7% |
-| "Cut taxes", steady | 48.9% | 47.8% | 47.1% | 46.2% |
-| "Raise income tax", steady | 43.5% | 43.8% | 43.9% | 44.0% |
-
-- **None of them stops the giveaways.** The balance is read on a scale that ends at −10% of GDP. The best plans end at −11 to −13%, and everything past −10% costs nothing more. The real brake has to come with the later repair.
-- **No row for the debt is proposed.** The debt crisis already takes 8 points of approval from every group, and the debt moves slowly. A row on the debt was not measured.
-
-**Claude's leaning, the proposed default: B.** Prudence gets a wider audience. The evidence is weak and disputed, so the row stays small. C is the choice if you want back exactly what the balance was worth before.
-
-### 160. Should the starting point be worked out again, so that the vote still starts at a tie?
-
-Every group starts from what today's policies give it, and then all are shifted by one common amount so that the vote starts at 50%. Smaller rows change that sum: today's 27% VAT annoys the low group less with 155 B, so without a new shift the game would start at 53.4%.
-
-- **A. Work it out again, tie at the start.** The rule as it is today. The shift goes from −0.11 to −2.62 with 155 B. Doing nothing then ends at 49.7% on the steady path, just short of winning.
-- **B. Keep −0.11.** The player starts at 53.4%, and doing nothing wins on three of the four paths (53.2, 55.1 and 51.1%; downturn 48.7%).
-- **C. Set the tie at the election instead:** doing nothing on the steady path ends at exactly 50.0%. The shift is −2.44 and the vote starts at 50.2%.
-
-(B and C were measured with the whole package below.)
-
-**Claude's leaning, the proposed default: A.** It keeps your rule. It also fits "a bit less easy": doing nothing no longer wins on the steady path. C differs by only 0.2 to 0.3 points.
-
-### All leanings together
-
-155 B, 156 B, 157 A, 158 A, 159 B, 160 A. Compared with two others in quick balance runs:
-
-| Measured | Today | Rows added only | **The leanings** | 155 C |
-|---|---|---|---|---|
-| Doing nothing: steady | 50.0% | 49.8% | **49.7%** | 49.6% |
-| upswing | 51.5% | 51.8% | **51.7%** | 51.6% |
-| slowdown | 48.4% | 47.6% | **47.6%** | 47.5% |
-| downturn | 46.7% | 45.2% | **45.2%** | 45.2% |
-| Best plan found (four paths) | 79–87% | 79–87% | **73–81%** | 72–79% |
-| Random plans that win, steady | 53% | 50% | **41%** | 36% |
-| Random plans that win, downturn | 20% | 13% | **8%** | 6% |
-| "Help the poor", steady | 57.4% | 57.4% | **54.3%** | 53.0% |
-| "Gifts late", steady | 57.2% | 56.7% | **55.2%** | 54.8% |
-| "Raise income tax", steady | 43.5% | 42.4% | **42.4%** | 42.9% |
-
-- "Rows added only" is 156 B and 159 B with the old sizes kept (155 A).
-- **What it does:** the best plans lose about 6 points and careless play wins less often. The fall of the best plans comes from 155 alone; the new rows help only against careless play, mostly on the downturn path.
-- **What it does not do:** giving money away still wins by a landslide, and repairing the budget with the income tax gets about one point worse.
+Answered on 2026-12-24; see `answers.md`.
 
 ## Research
 
@@ -375,3 +274,172 @@ The numbered sources are in `voters.md` → Sources. New ones, looked up 2026-12
 - Jürgens 2026, on opinions about debt in Germany: https://madoc.bib.uni-mannheim.de/72037/ (snippet; address shortened from the search result, not opened)
 - Bordignon, Gatti and Turati 2025, debt information in Italy: https://centridiricerca.unicatt.it/cifrel-cifrel_wp_2025_02.pdf (snippet)
 - Budapest Institute, income inequality and taxes in Hungary: https://budapestinstitute.eu/index.php/projects/datasheet/income_inequalities_evaluation/en (read)
+
+### 9. Round 2: the measurements
+
+Measured on 2026-12-24 on copies, with the project's own runner, in the same ways as section 6. "Today" is the game before any of these changes. Nothing under `data/hungary/` was changed for the measurements; P0+M was applied afterwards.
+
+**The findings**
+1. **The landslide survives every strength.** The best plans get 77 to 86% with the middle strength M, against 80 to 87% with the base P0.
+2. **The hit works against careless play, mostly in bad times.** With M, "cut taxes" on the downturn path falls from 46.3 to 40.8%, and random plans win there 11% of the time in place of 16%.
+3. **Repairing the budget is still not rewarded.** "Raise income tax" on the steady path gets 42.0% with M, against 41.8% with P0 and 43.5% today.
+4. **The best plans do not simply dodge the hit.** They run deficits of about 5 to 9% in the second and third year and about 10% before the election. They accept the loss, because the gifts bring more.
+
+**The packages**
+- **P0:** the low group's weaker VAT row, its new income tax and pay rows, and the shift.
+- **P0+S, P0+M, P0+L:** P0 with the deficit rows at three strengths, the debt rows (the same in all three) and the balance's scale down to −15%. The copies are `runs/approval_P0`, `approval_P0S`, `approval_P0M` and `approval_P0L`.
+
+**The weights,** on the scale of −15 to +2%
+
+| Group | S | M | L |
+|---|---|---|---|
+| Low | 10 | 15 | 22.5 |
+| Middle | 10 | 15 | 22.5 |
+| High | 13.5 | 20 | 30 |
+| Business owners | 10 | 15 | 22.5 |
+
+**Approval lost to the deficit,** against today's 4.75%, for a deficit that stays (the game's own curve code, called with the copies' data). A plus is a gain.
+
+| Deficit, % of GDP | S: low, middle, owners | S: high | M: low, middle, owners | M: high | L: low, middle, owners | L: high |
+|---|---|---|---|---|---|---|
+| 3 | +0.7 | +1.0 | +1.1 | +1.4 | +1.6 | +2.1 |
+| 7 | −1.2 | −1.7 | −1.8 | −2.5 | −2.8 | −3.7 |
+| 10 | −3.4 | −4.6 | −5.1 | −6.8 | −7.7 | −10.2 |
+| 13 | −6.2 | −8.4 | −9.3 | −12.4 | −14.0 | −18.6 |
+
+- **The shape is confirmed.** With M, the step from 5 to 6% costs the low group 0.8 points and the step from 12 to 13% costs 1.5. From 15% on nothing more is lost.
+- **The reward for saving is small near today's deficit.** With M, the high group gains 0.9 points of approval for the first point saved. Its old row gave 3. Counted over all voters the balance still matters more than before (next table).
+- **The debt rows** cost, at a debt of 87% of GDP against today's 74%, 0.6 points for the low and middle groups and 3.8 for the high group (own arithmetic).
+
+**The start, doing nothing and one point on the balance.** The shift is −2.58 in all four packages, because only rows from policies change it. Without it the vote would start at 53.4%.
+
+| Vote after doing nothing | Today | P0 | P0+S | P0+M | P0+L |
+|---|---|---|---|---|---|
+| Steady | 50.0 | 50.0 | 49.8 | 49.7 | 49.5 |
+| Upswing | 51.5 | 51.6 | 51.7 | 51.7 | 51.8 |
+| Slowdown | 48.4 | 48.3 | 47.6 | 47.3 | 46.8 |
+| Downturn | 46.7 | 46.3 | 45.2 | 44.6 | 43.7 |
+| Deficit one point smaller, points of vote | +0.19 | +0.20 | +0.33 | +0.49 | +0.74 |
+| Deficit one point larger, points of vote | −0.19 | −0.20 | −0.38 | −0.57 | −0.86 |
+
+Doing nothing ends with a deficit of 5.4% (steady), 4.2% (upswing), 6.6% (slowdown) and 7.7% (downturn). Bad times therefore cost votes twice: through jobs and pay, and through the deficit they cause.
+
+**The named strategies,** vote at the election in %: steady / upswing / slowdown / downturn
+
+| Strategy | P0 | P0+S | P0+M | P0+L |
+|---|---|---|---|---|
+| Cut services | 45.9 / 47.5 / 44.2 / 42.3 | 46.0 / 47.8 / 44.0 / 41.7 | 46.1 / 48.1 / 43.9 / 41.4 | 46.2 / 48.4 / 43.7 / 40.9 |
+| Cut taxes | 49.9 / 62.3 / 48.1 / 46.3 | 48.3 / 61.2 / 45.6 / 42.7 | 47.4 / 60.7 / 44.2 / 40.8 | 46.0 / 59.8 / 42.2 / 38.1 |
+| Gifts late | 57.3 / 58.9 / 55.5 / 53.5 | 56.7 / 58.7 / 54.5 / 51.9 | 56.3 / 58.5 / 53.8 / 50.9 | 55.7 / 58.2 / 52.8 / 49.4 |
+| Help the poor | 57.5 / 59.2 / 55.8 / 53.8 | 57.3 / 59.2 / 55.1 / 52.7 | 57.1 / 59.2 / 54.7 / 52.0 | 56.9 / 59.3 / 54.2 / 51.0 |
+| Raise corporate tax | 48.4 / 50.0 / 46.6 / 44.7 | 48.3 / 50.2 / 46.2 / 43.9 | 48.3 / 50.4 / 46.0 / 43.4 | 48.3 / 50.6 / 45.6 / 42.6 |
+| Raise income tax | 41.8 / 43.4 / 40.0 / 38.2 | 41.9 / 43.7 / 39.9 / 37.7 | 42.0 / 44.0 / 39.8 / 37.4 | 42.2 / 44.4 / 39.7 / 36.9 |
+| Repair, then gifts | 47.3 / 49.0 / 45.5 / 43.7 | 47.4 / 49.3 / 45.2 / 42.9 | 47.3 / 49.4 / 45.0 / 42.4 | 47.3 / 49.6 / 44.6 / 41.6 |
+| Shift from VAT | 43.6 / 45.2 / 41.8 / 39.9 | 43.2 / 45.2 / 41.1 / 38.7 | 43.1 / 45.2 / 40.7 / 38.1 | 42.9 / 45.4 / 40.2 / 37.1 |
+
+**Single moves,** in points of vote against doing nothing, steady path. In turn 1 the four packages give the same figures, because the budget is read one turn late.
+
+| Move | Today, turn 1 | All packages, turn 1 | Today, election | P0 | P0+S | P0+M | P0+L |
+|---|---|---|---|---|---|---|---|
+| VAT to 23% | +6.6 | +5.9 | +3.5 | +2.8 | +2.2 | +1.8 | +1.3 |
+| Income tax to 20% | −5.5 | −7.1 | −6.5 | −8.3 | −7.9 | −7.6 | −7.3 |
+| Income tax to 10% | +5.2 | +6.9 | +6.2 | +8.0 | +7.5 | +7.2 | +6.7 |
+| Benefits +300 bn | +2.4 | +2.5 | +3.0 | +3.0 | +2.9 | +2.8 | +2.7 |
+| Corporate tax to 14% | −0.7 | −0.7 | −1.3 | −1.4 | −1.2 | −1.1 | −1.0 |
+
+**The quick balance runs** (seed 1): P0, P0+M and P0+L. L was the third choice, to see whether even the strongest hit stops the landslide.
+
+| | Today | P0 | P0+M | P0+L |
+|---|---|---|---|---|
+| Best plan found: steady | 85.7 | 86.0 | 83.7 | 82.3 |
+| upswing | 87.2 | 87.2 | 85.9 | 84.8 |
+| slowdown | 83.4 | 84.1 | 81.8 | 80.2 |
+| downturn | 78.7 | 79.6 | 76.6 | 75.0 |
+| Random plans that win: steady | 53 | 48 | 45 | 45 |
+| upswing | 61 | 57 | 58 | 59 |
+| slowdown | 38 | 34 | 28 | 23 |
+| downturn | 20 | 16 | 11 | 8 |
+| Loss without VAT, over the paths | 3.4–6.8 | 3.6–5.4 | 3.7–5.1 | 3.8–5.8 |
+
+- "Best plan found" is the best of the package's own search and of the best plans of the other three runs, played again on it. So it can be a little above the run's own table. "Today" is that run's own search only.
+- S had no search of its own. The best plans of the other runs get 84.6, 86.6, 82.8 and 77.7% on it.
+- VAT stays among the costliest policies to lose; the loss without it is within the noise of the quick runs between the packages.
+
+**The shape of the best plans with P0+M** (the run's own best plan on each path)
+
+| Path | Deficit, turn 8 | Turn 12 | Turn 15 | Turn 16 | Debt at the end | Debt crisis |
+|---|---|---|---|---|---|---|
+| Steady | 7.5% | 9.2% | 10.3% | 12.0% | 87.4% | Turn 16 |
+| Upswing | 6.8% | 8.2% | 9.2% | 11.0% | 83.3% | Never |
+| Slowdown | 7.7% | 8.4% | 10.4% | 12.4% | 87.7% | Turn 16 |
+| Downturn | 6.9% | 8.0% | 10.0% | 12.1% | 87.4% | Turn 16 |
+
+- **Same recipe as before:** income tax to 10%, benefits up, a higher minimum wage, a 14th month of pension on three paths, and VAT down to 16 to 18% in the last four turns.
+- **They pay for the deficit, but cheaply.** The election reads the deficit of turn 15, about 10%. That costs the low group 4 to 6 points of approval.
+- **The last turn is a partial dodge.** The step up in turn 16, by about 2 points of GDP, is never read. If it were, the low group would lose another 2.3 to 2.9 points of approval (own arithmetic), less than 2 points of vote.
+- **The late gifts pay well.** The same plans without their changes in turn 16 get 5 to 7 points less; without any change from turn 13 on, 10 to 16 points less. They still win then, with 61 to 74%.
+- **The debt line still steers them.** On three paths the debt stands at 84.7 to 84.9% in turn 15, just under the 85% that starts the crisis.
+
+**What was checked**
+- **The interest rate is unchanged.** Doing nothing gives the same interest rate as before in every turn on all four paths; the largest gap is 0.000000000000002 points. No other figure outside approval moves by more than rounding.
+- **Past a deficit of 10% the interest rate now does change.** The old scale stopped there. At 13% the balance row adds 1.65 points to the rate, against 1.05 before.
+- **Who else reads the balance's share or its scale:**
+  - In the data, only the interest rule and the approval rows.
+  - On the screen, the small line chart uses the scale: its lowest height grows from 2.4 to 3.4 points of GDP, so small moves look a little flatter. The quarter's news leaves the figure out.
+  - In the harness, the loop number reads the scale through the strength of the rows.
+  - In the docs, `budget.md` states the scale of −10 to +2% and the weight −2.4.
+- **The tests pass.** All 341 tests, the browser ones included, pass on a copy of the repo with P0+M as Hungary's data. The Python tests were not run on it.
+- **The pay row's partner works.** Doing nothing on the steady path, the low group's pay and partner rows together stay within 0.07 points of approval; the middle group's stay within 0.18.
+
+**Applying a package**
+
+*P0, in `effects.csv`.* The first line replaces the row with the same source and target; the other three are new.
+
+```csv
+vat,approval_low_income,-31,linear,,,,,A24: -1.55 per point of the rate
+income_tax,approval_low_income,-15,linear,,,,,-0.5 per point of the rate
+net_earnings,approval_low_income,20,linear,,,,,+0.2 per 1% of pay
+usual_pace,approval_low_income,-18.1,linear,,6,12,,with the pay row ordinary pay growth does not lift approval
+```
+
+*P0, in `variables.yaml`:* `start: 47.42` for all eight approvals (today 49.89), and the comment above them, "50 - 0.11", becomes "50 - 2.58".
+
+*P0+M, on top of P0, in `effects.csv`.* Delete `balance_share,approval_high_income,36,...` (A34). The first line replaces the interest row; the rest are new.
+
+```csv
+balance_share,interest_rate,-3.4,linear,,,24,,Interest rule: a balance better by one point of GDP takes 0.20 points off
+balance_share,approval_low_income,15,diminishing,,,,,each further point of deficit costs more: -5 at a deficit of 10% and -9 at 13%
+balance_share,approval_middle_income,15,diminishing,,,,,as the low group
+balance_share,approval_high_income,20,diminishing,,,,,a third more than the low group
+balance_share,approval_business,15,diminishing,,,,,as the low group
+debt_share,approval_low_income,-4,linear,,,,,-0.05 per point of GDP
+debt_share,approval_middle_income,-4,linear,,,,,-0.05 per point of GDP
+debt_share,approval_high_income,-24,linear,,,,,-0.3 per point of GDP
+```
+
+*P0+M, in `variables.yaml`:* for `balance_share`, `min: -15` (today −10). The shift stays that of P0.
+
+*P0+S and P0+L:* as P0+M, with these four lines in place of its four deficit rows.
+
+```csv
+balance_share,approval_low_income,10,diminishing,,,,,S
+balance_share,approval_middle_income,10,diminishing,,,,,S
+balance_share,approval_high_income,13.5,diminishing,,,,,S
+balance_share,approval_business,10,diminishing,,,,,S
+```
+
+```csv
+balance_share,approval_low_income,22.5,diminishing,,,,,L
+balance_share,approval_middle_income,22.5,diminishing,,,,,L
+balance_share,approval_high_income,30,diminishing,,,,,L
+balance_share,approval_business,22.5,diminishing,,,,,L
+```
+
+**What could not be done with today's figures and curves**
+- **A true exponential.** The hit grows with the square of the deficit plus two, because the scale ends at a surplus of 2%.
+- **A hit for the last turn's deficit.** Budget figures reach approval one turn late.
+
+**Unverified**
+- The sizes are Claude's, without a source for how strongly any group reacts to a deficit.
+- The quick runs are noisy: differences of 2 or 3 points between two packages are close to that noise. The order of the packages is firmer, because replayed plans also lose votes from P0 to M to L.
+- The effect of the debt rows was not measured apart from the deficit rows.

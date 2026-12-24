@@ -45,12 +45,12 @@ Claude clones the repo from GitHub into a fresh VM, works there, and pushes a br
 
 **One-time setup:**
 1. On any browser, open `claude.ai/code` and follow the onboarding. It asks you to install the **Claude GitHub App**; grant it access to `Econ_simulator_game`.
-2. Leave the environment on its defaults: Node.js 22 and Python (with `pip`, `uv`, `pytest`) are pre-installed, and network access is limited to package registries and GitHub, which is all this project needs.
+2. Leave the environment on its defaults: Node.js 22 and Python (with `pip`, `uv`, `pytest`) are pre-installed, and network access is limited to package registries and GitHub, which is all this project needs. The project asks for Node.js 26 (`package.json`); whether the VM's Node.js 22 runs it is untested.
 
 **Each time:**
 1. Open the Claude app → **Code** (or `claude.ai/code`), pick the repo, and describe the task.
 2. Claude reads `CLAUDE.md` first, so it knows the rules and the current state.
-3. When it finishes, the **Changes** card shows the diff. Create a pull request from there and merge it on GitHub (the GitHub mobile app works well for this). Merging to `main` triggers the GitHub Pages deploy once that exists.
+3. When it finishes, the **Changes** card shows the diff. Create a pull request from there and merge it on GitHub (the GitHub mobile app works well for this). Merging to `main` triggers the deploy job, which publishes nothing until GitHub Pages is switched on (`status.md`).
 
 **Things to know:**
 - A cloud session only sees what is on GitHub. It does **not** see: the local `Democracy_4/` reference folder, Claude's per-machine memory, your personal `~/.claude` settings, or anything unpushed on the desktop.
@@ -67,7 +67,7 @@ Claude clones the repo from GitHub into a fresh VM, works there, and pushes a br
 2. In a terminal: `gh auth login` (choose GitHub.com, HTTPS, log in via browser).
 3. Clone: `gh repo clone dancser96/Econ_simulator_game`
 4. In VS Code, install the **Claude Code** extension, open the cloned folder, and sign in when prompted.
-5. Once the project has code: `npm install` in the folder.
+5. Run `npm ci` in the folder.
 
 Optional, for the terminal tool:
 - Windows (PowerShell): `irm https://claude.ai/install.ps1 | iex`
@@ -93,7 +93,7 @@ A cloud session is different by nature: the only way its work can leave the VM i
 
 ## Playtesting from the phone
 
-This does not need Claude at all. Once GitHub Pages is set up (Settings → Pages → Source: "GitHub Actions") and the checks pass, every push to `main` publishes the game to a public URL, which will be recorded in `CLAUDE.md`.
+This does not need Claude at all. Once GitHub Pages is set up (Settings → Pages → Source: "GitHub Actions") and the checks pass, every push to `main` publishes the game to a public URL. The address to expect is in [architecture](architecture.md#tooling) → Publishing.
 
 ---
 *Sources: Claude Code documentation at `code.claude.com/docs` (pages: remote-control, claude-code-on-the-web, cloud-environments, setup, sessions, memory), read on 2026-12-18. Product details change; if a menu name here no longer matches, check those pages.*

@@ -1,6 +1,6 @@
 # Game design
 
-**Status:** phase 1 design directions are decided (stage 0, closed 2026-12-19). The variable list, starting figures, ranges and the list of twelve policies are chosen ([scenario.md](scenario.md)), with the levels of every lever, and so are the two outside drivers ([effects.md](effects.md)), the effect rows of the economy and the spending levers ([economy.md](economy.md)), the eight voter groups with their shares, their approval rows and where approval starts ([voters.md](voters.md)), how far and how fast each tax's collected share falls and the interest rule ([budget.md](budget.md)), the three situations with their thresholds and effects ([scenario.md](scenario.md), [budget.md](budget.md)) and the political-capital formula ([turn.md](turn.md)). Hungary's data files (`data/hungary/`) hold all of it.
+**Status:** phase 1's design is decided and built (closed 2026-12-24). Hungary's data files (`data/hungary/`) hold its figures; every size is a starting value for the balance runs. What follows is in the [content roadmap](../content-roadmap.md).
 **Related:** [docs index](../README.md), [decision log](../decisions.md), [roadmap](../roadmap.md) (open decisions and backlog), [glossary](../glossary.md), [architecture](../architecture.md) (how the engine does it).
 
 This folder owns what the game does. Each spec has three parts: what is decided, what is still open and where it gets decided, and the evidence with its sources.
@@ -15,7 +15,7 @@ This folder owns what the game does. Each spec has three parts: what is decided,
 | [budget.md](budget.md) | The budget as a per-turn constraint, tax revenue and the collected share, the spending trend, debt and interest, the debt crisis, the starting position |
 | [voters.md](voters.md) | The eight voter groups in two layers, the approval rows, what situations do to approval, the fifteen shares, where approval starts, the election and the ending |
 | [scenario.md](scenario.md) | Hungary as one scenario's data, the sourcing rule, the variable list and ranges, the policy list, the situation list, no real politics |
-| [screen.md](screen.md) | What the player sees and does: the screen's layout, the key figures, the policy controls, saving and publishing |
+| [screen.md](screen.md) | What the player sees and does: the screen's layout, the key figures, the policy controls, the election screen, saving and publishing |
 
 ## Phase 1 in one paragraph
 
@@ -23,7 +23,7 @@ The player runs Hungary's government for one four-year term of 16 quarterly turn
 
 ## Design principles
 
-These come from the stage 0 research and guide every later round.
+These come from the research of stage 0: design questions and guide every later round.
 
 1. **An interesting decision has a trade-off, depends on the situation and gets visible feedback.** (Sid Meier)
 2. **The player must be able to see why a number changed.** When rules drive the game, hidden causes read as randomness. (Soren Johnson)

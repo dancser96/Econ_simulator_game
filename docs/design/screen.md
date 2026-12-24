@@ -1,11 +1,11 @@
 # Screen
 
-**Status:** built in stage 3; awaits the designer's review.
+**Status:** built in stage 3: playable UI, which the designer closed on 2026-12-24.
 **Related:** [design index](README.md), [turn.md](turn.md) (political capital and the order of a turn), [budget.md](budget.md), [voters.md](voters.md) (approval and the election), [architecture](../architecture.md) (what the engine offers), [decision log](../decisions.md), [roadmap](../roadmap.md).
 
 This spec owns what the player sees and does in phase 1.
 
-For now the game also runs in two trial designs beside this one ([architecture](../architecture.md) → The design trial); both are kept for now (D-168). What the screen shows, does and explains holds in every design; the layout and the looks described here are the classic design's.
+For now the game also runs in [two trial designs](#the-two-trial-designs) beside this one, both kept (D-168). What the screen shows, does and explains holds in every design; the layout and the looks described here are the classic design's.
 
 ## What the screen is
 
@@ -23,7 +23,7 @@ The minimal screen of the scope line in [`../../CLAUDE.md`](../../CLAUDE.md): th
 - The strip names the quarter being decided, and the "This quarter" box the one it reports: a new game opens on "Turn 1 of 16, Jan–Mar 2026"; after next turn the strip says "Turn 2 of 16, Apr–Jun 2026" and the box "This quarter: Jan–Mar 2026" (D-155).
 - Beside those the strip shows the turn's months, the price of the plan, the share of GDP of the three money figures and their last change.
 - The "This quarter" box sits under the strip. Below it come the policies, then the key figures with the plan's preview above them, then the voter groups: three columns on a wide screen (D-132).
-- A click on the name of a figure or a policy, or of a situation among the causes, opens the detail panel. It lies over the right part of a wide screen, and covers the page below the strip on a narrow one. Escape does not close it and the keyboard focus does not move into it; that is in the [roadmap](../roadmap.md)'s backlog (D-165).
+- A click on the name of a figure or a policy, or of a situation among the causes, opens the detail panel. It lies over the right part of a wide screen, and covers the page below the strip on a narrow one. Escape does not close it and the keyboard focus does not move into it; that is in the [roadmap](../roadmap.md)'s backlog (D-165). For the same pass: when a plus or minus button turns grey under the keyboard focus, the focus is lost.
 - Under every page stands a footer: two explanations (constant prices, with the debt as the exception, and shares that move by themselves) and, where the country's data has one, its `credit` lines as given, one paragraph each, a line with an address as a link (D-159; format in [architecture](../architecture.md)).
 - Nothing appears only on hover, and the minus and plus step buttons are about 44 pixels, for touch.
 - After next turn, "New game" and "Continue" the page jumps to the top.
@@ -45,7 +45,7 @@ The screen must work with any country, so four fields in the data files tell it 
 | `better` | a variable | `up` or `down`: which way is good news. Left out where neither is, and the change gets no colour |
 | `share_of` | `scenario.yaml` | the variable money is compared with: GDP for Hungary |
 
-For Hungary the headings are Economy, Work and pay, Living standards, Health, Education, Public order and Public finances. The values, `better` among them, were proposed in the build plan and approved as proposed (D-153). A variable without a `theme` does not appear in the figure lists, and the designer can correct any cell in the data file.
+For Hungary the headings are Economy, Work and pay, Living standards, Health, Education, Public order and Public finances. The values, `better` among them, are Claude's proposal, approved as proposed (D-153). A variable without a `theme` does not appear in the figure lists, and the designer can correct any cell in the data file.
 
 Three of the approved values are value judgements: lower inflation counts as good although falling prices are not good news either, less inequality counts as good, and police has no direction, because it is a means and not an outcome.
 
@@ -137,7 +137,7 @@ Two things keep the list honest (D-139):
 
 ## Publishing
 
-- The GitHub Pages link is built in this stage, right after the first version that plays 16 turns (D-142).
+- The game is published as a GitHub Pages link (D-142).
 - The publishing job has not succeeded yet: on its first run, 2026-12-24, it failed because GitHub Pages is not switched on ([architecture](../architecture.md) → Tooling). The designer chooses "GitHub Actions" once under the repo's Settings → Pages.
 - Anyone with the address can open the page, so the credit to the statistical office is on it from the first day (D-142).
 
@@ -151,14 +151,49 @@ Two things keep the list honest (D-139):
 ## Looks and words
 
 - Interface words are English and stand in the screen's code; game text comes from the data files (D-044).
-- One function rounds all numbers, so two devices show the same text.
+- One function rounds all numbers, so two devices show the same text. Figures of 1,000 and more are whole, smaller ones have one decimal; a policy's setting shows only the decimals it has.
+- A change is rounded from the exact values, so it can differ by 0.1 from the two rounded figures beside it.
 - Every change shows a sign and an arrow as well as a colour.
 - One light theme with the system font.
 
+## The two trial designs
+
+The rules both keep, how to open them, their weak spots in the code and how the trial ends are in [architecture](../architecture.md#the-design-trial-temporary). A third, `paper`, was dropped after the first round: the designer loved the theme, but it did not look like a game.
+
+**`control`, the control room.** Everything that matters on one board, for players who like dashboards.
+- Slate background, light text, figures in a fixed-width face. Green, amber and red are kept for state; taxes are orchid, spending blue, rules violet.
+- A top bar, then tiles: the budget as stacked bars, each key figure with its change and a line of its history, each voter group as a meter from 0 to 100. The policies are a column of compact rows, and the detail panel is a side drawer.
+- Each situation is a warning light with its figure and threshold. It reads "Near" while the figure lies between the situation's two thresholds in the data.
+- On a phone it has jump links, and previous and next buttons for the pieces of the budget.
+
+**`board`, the cabinet table.** A board game about a budget, the most game-like of the looks.
+- A light table with white cards, a colour per kind of policy, and small pictograms drawn for it.
+- Policies are cards with a notched track, political capital a row of tokens, the voters a crowd of one hundred figures filled to the expected vote. A win shows at least 51 of them. A group's face bends its mouth with its approval.
+- The debt is a tower with a dashed line where the debt crisis starts.
+
+**In both** the pieces of the budget bars name themselves when pointed at or tapped, and those that have a panel open it with a click or a second tap. Active situations stand at the top, the others at the foot.
+
+What the designer liked, for any later round (2026-12-23): in `control` the top bar with the first two rows, and the budget in its tile; in `board` the layout, the colours and above all the policies grouped by kind with a colour each, "definitely a direction we'll move towards". The complaints of that round are built in: `control` was too dark, `board` looked like a website from the 2000s, budget pieces did not say what they were.
+
+**Differences from this spec,** for the designer to accept or drop:
+1. `control` says "Costs now, with their yearly growth" once, in the Spending heading, and not on every lever.
+2. `board` has no "Still on: …" line in the quarter's news, because a banner shows an active situation.
+3. `board` leaves out the share of GDP and the change beside the interest bill and the balance in its budget card, because the top strip shows them.
+
+Each also added a few short labels and texts of Claude's, such as "You hold the budget. The voters hold the election." on `board`.
+
+**Weak spots on screen**
+- On a phone the plan comes after all twelve policies, in every design.
+- `control`: an active situation shows in three places. The white outline of a picked budget piece is faint against amber and pink. With three planned changes the lower half of the budget falls below a screen 850 pixels high.
+- `board`: the banner of an active situation pushes the first row of policies partly below the first screen. The top strip is about 200 pixels high on a phone, and the two smallest spending pieces are slivers.
+
 ## Left out of phase 1's screen
 
-A network map, charts of every cause over time, news texts, a take-back button, several saves, dark mode, sound and a tutorial.
+A network map, charts of every cause over time, news texts, a take-back button, several saves, dark mode, sound and a tutorial. These are in the [roadmap](../roadmap.md)'s backlog.
+
+Two smaller ones are not: holding down plus or minus to run through the steps, which nobody has missed yet because the slider makes the big moves; and folding small causes into "other causes", which needs a cut-off, while a list is about a dozen lines at most.
 
 ## Still open
 
-- The wording of the short names, which is Claude's. The designer corrects any of them in `data/hungary/variables.yaml` (figures) and `data/hungary/voters.yaml` (voter groups).
+- The wording of the short names, which is Claude's. The designer corrects any of them in `data/hungary/variables.yaml` (figures) and `data/hungary/voters.yaml` (voter groups; the names of their approval figures are in `variables.yaml`). "Business owners" leaves the self-employed out of the name although they are in the group; "Self-employed and owners" is the alternative.
+- Which of the two trial designs to keep, the three differences and the added texts (The two trial designs, above).

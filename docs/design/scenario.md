@@ -265,7 +265,7 @@ Claude's, recorded when the decision was made:
 - In 2012 public works probably held unemployment down, and in 2020 wage subsidies did. (from memory, not confirmed) Real profits are approximate: they use the GDP deflator.
 - **Doctor shortages: the evidence is thin.** A study of all Hungarian general practices in 2006–2014 finds the effect of vacant practices on early deaths "hardly detectable" once other causes are counted. (read) No poll evidence on a shortage and no European study with a size for doctor numbers was found.
 - For scale: doctors per 10,000 people stood at 38.2 in 2020 and 40.2 in 2021, below the game's threshold; the cause of the 2020 drop was not checked. (read) 12.8% of general-practice districts were vacant in January 2024 (read), about 16% in 2026 (snippet; lists differ). 1.4% of people went without a needed examination in 2025 because of cost, distance or waiting (read), and 41% are satisfied with the availability of good care, against 64% across the OECD (read).
-- A fictional country would need no sourcing and could not be "wrong"; the designer chose recognisability over that. (stage 0, question 21)
+- A fictional country would need no sourcing and could not be "wrong"; the designer chose recognisability over that. (stage 0: design questions, question 21)
 
 Sources
 - Suzerain budget criticism: https://steamcommunity.com/app/1207650/discussions/0/4358995119363747661 (snippet)

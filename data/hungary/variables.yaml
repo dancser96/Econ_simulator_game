@@ -278,7 +278,7 @@
   read: '2026-12-23'
 
 # Approval of the eight voter groups. On load the engine adds what today's policies give to `start`.
-# 50 is neutral; every start is 50 - 0.11, one common shift, so that the vote starts at a tie.
+# 50 is neutral; every start is 50 - 2.58, one common shift, so that the vote starts at a tie.
 # Work the shift out again when a row from a policy to approval changes, or such a policy's range,
 # start or neutral level, or a voter share.
 - id: approval_pensioners
@@ -287,7 +287,7 @@
   unit: '%'
   min: 0
   max: 100
-  start: 49.89
+  start: 47.42
   better: up
 - id: approval_private
   name: Approval of private employees
@@ -296,7 +296,7 @@
   unit: '%'
   min: 0
   max: 100
-  start: 49.89
+  start: 47.42
   better: up
 - id: approval_public
   name: Approval of public employees
@@ -305,7 +305,7 @@
   unit: '%'
   min: 0
   max: 100
-  start: 49.89
+  start: 47.42
   better: up
 - id: approval_business
   name: Approval of business owners
@@ -314,7 +314,7 @@
   unit: '%'
   min: 0
   max: 100
-  start: 49.89
+  start: 47.42
   better: up
 - id: approval_out_of_work
   name: Approval of people out of work
@@ -323,7 +323,7 @@
   unit: '%'
   min: 0
   max: 100
-  start: 49.89
+  start: 47.42
   better: up
 - id: approval_low_income
   name: Approval of the low income group
@@ -332,7 +332,7 @@
   unit: '%'
   min: 0
   max: 100
-  start: 49.89
+  start: 47.42
   better: up
 - id: approval_middle_income
   name: Approval of the middle income group
@@ -341,7 +341,7 @@
   unit: '%'
   min: 0
   max: 100
-  start: 49.89
+  start: 47.42
   better: up
 - id: approval_high_income
   name: Approval of the high income group
@@ -350,7 +350,7 @@
   unit: '%'
   min: 0
   max: 100
-  start: 49.89
+  start: 47.42
   better: up
 
 # Outside drivers: indexes, 2025 = 100. Their growth is in scenario.yaml.
@@ -442,7 +442,7 @@
   formula: share
   of: balance
   over: gdp
-  min: -10
+  min: -15
   max: 2
   better: up
 - id: growth_abroad_rate
