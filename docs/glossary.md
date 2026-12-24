@@ -53,10 +53,10 @@
 | Situation | A condition that switches on when a variable, or a figure worked out from variables, passes a threshold and off at a second one, so that it does not flicker. Phase 1 has three: the debt crisis, the doctor shortage and the export slump. Listed in [scenario](design/scenario.md) |
 | Doctor shortage | The situation that is on when working doctors per 10,000 people fall below a threshold |
 | Export slump | The situation that is on when growth abroad falls below zero. The player cannot prevent it |
-| Voter group | One of eight groups with an approval of its own: five livelihood groups and three income thirds. Every voter belongs to one of each. Listed in [voters](design/voters.md) |
+| Voter group | One of eight groups with an approval of its own: five livelihood groups and three income groups. Every voter belongs to one of each. Listed in [voters](design/voters.md) |
 | Livelihood group | A voter group defined by what the household lives on, such as pensioners or people out of work. Phase 1 has five |
-| Income third | A voter group defined by income: the low, middle or high third of adults, by household income per person on Eurostat's equivalised scale |
-| Combination (of voter groups) | One livelihood group together with one income third. There are fifteen, each with a share of adults |
+| Income group | A voter group defined by income: the lower 60%, the next 30% or the top 10% of adults, by household income per person on Eurostat's equivalised scale |
+| Combination (of voter groups) | One livelihood group together with one income group. There are fifteen, each with a share of adults |
 | Support | The average approval of a voter's two groups. It decides how likely they are to vote for the player |
 | Approval | How satisfied a voter group is with the government, from 0 to 100, where 50 is neutral. An ordinary variable, moved by effects |
 | Steepness (of the vote curve) | How sharply the share who vote for the player changes around a support of 50. One number per scenario. See [voters](design/voters.md) |
@@ -82,7 +82,7 @@
 
 | Term | Meaning |
 |---|---|
-| Design trial | Temporary: the game runs in three looks, `classic`, `control` and `board`, until the designer keeps one. See [architecture](architecture.md) |
+| Design trial | The game runs in three looks, `classic`, `control` and `board`. The last two are both kept for now, and the choice between them is put off (D-168). See [architecture](architecture.md) |
 | Detail panel | The panel a click on a figure or a policy name opens. For a figure: its chart and what moved it. See [screen](design/screen.md) |
 | Expected vote | The vote share if the election were held at the end of the latest turn |
 | Key figure | One of the figures in view on the main screen without a click. See [screen](design/screen.md) |

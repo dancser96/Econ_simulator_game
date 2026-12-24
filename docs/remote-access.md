@@ -1,6 +1,6 @@
 # Working on the game away from the desktop
 
-**Status:** current. The deploy to GitHub Pages it mentions arrives in stage 4.
+**Status:** current. The deploy to GitHub Pages it mentions is built but has not run yet (`status.md`).
 **Related:** [docs index](README.md), `../CLAUDE.md` → Git and environment.
 
 GitHub is the source of truth. Whatever is not pushed does not exist for any other device.
@@ -93,7 +93,7 @@ A cloud session is different by nature: the only way its work can leave the VM i
 
 ## Playtesting from the phone
 
-This does not need Claude at all. Once GitHub Pages is set up (stage 4), every push to `main` publishes the game to a public URL, which will be recorded in `CLAUDE.md`.
+This does not need Claude at all. Once GitHub Pages is set up (Settings → Pages → Source: "GitHub Actions") and the checks pass, every push to `main` publishes the game to a public URL, which will be recorded in `CLAUDE.md`.
 
 ---
 *Sources: Claude Code documentation at `code.claude.com/docs` (pages: remote-control, claude-code-on-the-web, cloud-environments, setup, sessions, memory), read on 2026-12-18. Product details change; if a menu name here no longer matches, check those pages.*

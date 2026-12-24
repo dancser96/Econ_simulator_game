@@ -18,7 +18,7 @@ Public finance is meant to become the game's distinguishing depth. In phase 1 th
 - The interest rate climbs gently as the debt grows or prices rise faster, and falls when the deficit shrinks (the interest rule, below).
 - The interest rate on the debt is an ordinary variable moved by effect rows, and the interest bill is that rate times the debt at the start of the turn ([architecture](../architecture.md) → The budget).
 - Past a visible threshold the debt crisis starts. It is one of phase 1's three situations, listed in [scenario.md](scenario.md).
-- Nothing else limits borrowing in phase 1, apart from the high income third's dislike of deficits ([voters.md](voters.md)). The real fiscal rules are in the [backlog](../roadmap.md).
+- Nothing else limits borrowing in phase 1, apart from the high income group's dislike of deficits ([voters.md](voters.md)). The real fiscal rules are in the [backlog](../roadmap.md).
 
 *The interest rule*
 
@@ -58,15 +58,16 @@ Public finance is meant to become the game's distinguishing depth. In phase 1 th
 
 | Path (seed) | Debt crisis, before | Debt crisis, now | Debt after 16 turns, % of GDP | Interest rate at the end, % | Vote, before | Vote, now |
 |---|---|---|---|---|---|---|
-| Steady (1) | turn 10 | never | 77.4 | 5.39 | 36.4% | 49.6% |
-| Upswing (14) | turn 11 | never | 74.6 | 5.17 | 38.5% | 51.6% |
-| Slowdown (3) | turn 9 | never | 80.5 | 5.65 | 34.4% | 47.5% |
-| Downturn (2) | turn 8 | never | 83.5 | 6.04 | 33.0% | 45.3% |
+| Steady (1) | turn 10 | never | 77.4 | 5.39 | 36.4% | 50.0% |
+| Upswing (14) | turn 11 | never | 74.6 | 5.17 | 38.5% | 51.5% |
+| Slowdown (3) | turn 9 | never | 80.5 | 5.65 | 34.4% | 48.4% |
+| Downturn (2) | turn 8 | never | 83.5 | 6.04 | 33.0% | 46.7% |
 
 - "Before" is without the rule. On the steady path the debt then ended at 95.2% of GDP and the rate at 8.64%. (engine, 2026-12-23; the "now" figures are from after the inflation row of the interest rule)
+- The "before" votes were measured with the income groups as thirds of adults, the "now" votes with 60 / 30 / 10 on 2026-12-24.
 - On the steady path the debt share now stands at 75.2, 76.0, 76.7 and 77.4% after turns 4, 8, 12 and 16. It rises by about 0.9 points in the first year, as in reality in 2025, and by 0.7 to 0.8 a year after that. (engine)
 - The inflation row changes none of these figures, because inflation stays at 4.4% on all four paths. In phase 1 only VAT and the minimum wage move it, and each push fades again.
-- On the upswing path doing nothing now wins the election.
+- On the upswing path, and by a hair on the steady path (50.04%), doing nothing now wins the election.
 - The thresholds of the debt crisis stay; whether the budget presses enough is watched in the designer's next games and in the balance runs of stage 5 (E40).
 
 *What the inflation row does.* VAT raised from 27% to 29% in turn 1 on the steady path, nothing else changed; inflation is 5.5% for four turns, then 4.4% again (engine, 2026-12-23):

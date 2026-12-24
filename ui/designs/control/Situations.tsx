@@ -56,7 +56,10 @@ export function WarningLights(props: SituationProps & { on: boolean }): ReactEle
           const state = readLight(situation, value, on);
           const watched = data.variables[reads]!;
           return (
-            <div key={id} className={`${styles.light} ${styles[state]}`}>
+            <div
+              key={id}
+              className={state === 'off' ? styles.light : `${styles.light} ${styles[state]}`}
+            >
               <h3 className={styles.name}>
                 <OpenButton wholeTile onClick={() => onShow({ kind: 'situation', index })}>
                   {name}

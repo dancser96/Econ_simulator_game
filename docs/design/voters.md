@@ -6,7 +6,7 @@
 ## Decided
 
 **Two layers, eight voter groups**
-- Every voter belongs to one livelihood group and one income third. There are five of the first and three of the second.
+- Every voter belongs to one livelihood group and one income group. There are five of the first and three of the second.
 - Each of the eight groups has its own approval.
 - The groups are social groups, not party bases.
 
@@ -17,10 +17,10 @@
 4. Business owners and the self-employed.
 5. People out of work: the unemployed (about 217,000), public-works participants (65,000), students aged 18 and over (about 250,000), parents on childcare leave (about 200,000) and other adults without work (about 375,000).
 
-**The three income thirds:** low, middle and high. Each is a third of adults, by household income per person on Eurostat's equivalised scale, which counts a shared household as cheaper per head. Low pay is the low third, not a livelihood group.
+**The three income groups:** low (the lower 60% of adults), middle (the next 30%) and high (the top 10%), by household income per person on Eurostat's equivalised scale, which counts a shared household as cheaper per head. Low pay is the low income group, not a livelihood group.
 
 **From approval to the vote**
-1. The two layers give fifteen combinations, such as pensioners in the low third.
+1. The two layers give fifteen combinations, such as pensioners in the low income group.
 2. A voter's support is the average of the approval of their two groups.
 3. Support translates smoothly into the share of the combination that votes for the player. There is no hard switch at 50%. The curve is S-shaped (support 0 gives no votes, 50 half, 100 all), with one steepness for the whole scenario, a number in the data ([architecture](../architecture.md) → The vote). Hungary's steepness is 1, a gentle curve: one point of support near 50 is worth 1.4 points of vote, so elections are decided by several groups moving, not by one.
 4. The election adds up the fifteen combinations by their shares of adults.
@@ -29,16 +29,17 @@
 
 | Group | Low | Middle | High | Total |
 |---|---|---|---|---|
-| Pensioners | 12.1 | 9.1 | 6.1 | 27.3 |
-| Employees of private firms | 9.3 | 13.7 | 13.3 | 36.3 |
-| Public-service employees | 3.7 | 5.4 | 5.3 | 14.4 |
-| Business owners and the self-employed | 1.2 | 1.9 | 4.5 | 7.6 |
-| People out of work | 7.0 | 3.2 | 4.2 | 14.4 |
-| Total | 33.3 | 33.3 | 33.3 | 100 |
+| Pensioners | 19.6 | 6.4 | 1.3 | 27.3 |
+| Employees of private firms | 20.1 | 12.9 | 3.3 | 36.3 |
+| Public-service employees | 8.0 | 5.1 | 1.3 | 14.4 |
+| Business owners and the self-employed | 2.7 | 2.7 | 2.2 | 7.6 |
+| People out of work | 9.6 | 2.9 | 1.9 | 14.4 |
+| Total | 60.0 | 30.0 | 10.0 | 100 |
 
 - The five group totals are within about two points.
 - **Every cell's split by income is an estimate.** No source publishes this table. It is Claude's fit to official income and labour figures (see Evidence).
-- Public-service employees are spread over the thirds exactly like private employees. That is the designer's rule: they are not richer on average.
+- Each livelihood group's split in low / middle / high, %: pensioners 72 / 23 / 5; private and public employees 55 / 36 / 9; business owners 36 / 36 / 29; out of work 67 / 20 / 13.
+- Public-service employees are spread over the income groups like private employees, up to rounding. That is the designer's rule: they are not richer on average.
 - Totals can differ from the sum of the cells by 0.1, through rounding.
 
 **What approval reacts to**
@@ -83,7 +84,7 @@
 | A20 | Housing support → out of work | +10 | +0.6 per 25 bn | None |
 | A21 | Unemployment → out of work | −48 | −4 per point | Strong |
 
-*By income third*
+*By income group*
 
 | # | Row | Weight | In plain words | Evidence |
 |---|---|---|---|---|
@@ -117,7 +118,7 @@
 - **Ordinary growth does not lift approval.** On the steady path pay and profits rise with the player doing nothing; A42 to A44 take that out, so only pay and profits above or below the usual pace count ([economy.md](economy.md) → The two outside drivers). They carry the delays of the pay and profit rows they balance.
 - Their sizes are Claude's arithmetic: on the steady path pay and profits each rise 1% per index point of the usual pace, so a weight is that of the balanced row × 1% of the variable's start × 80 ÷ the variable's range. Confirmed in the engine: on the steady path, private employees' approval drifts by at most about 0.7 points over the whole term (re-run on 2026-12-23, after inflation began to wear the debt away, D-167).
 - **Public employees feel the income tax and inflation like private employees.** Net earnings stay out for them: their pay is their three spending rows and teachers' relative pay.
-- The high third is the one group that rewards a smaller deficit, so that prudence has supporters, which suits a game about public finance. This is Claude's idea, not a finding. The scale of the balance as a source is in [budget.md](budget.md).
+- The high income group, 10% of adults, is the one group that rewards a smaller deficit, so that prudence has supporters, which suits a game about public finance. This is Claude's idea, not a finding. The scale of the balance as a source is in [budget.md](budget.md).
 - No group cares directly about life expectancy, police numbers, the wage bill, household consumption, GDP or the collected shares. The last five do their work as tax bases and capacities; life expectancy barely moves in a term.
 
 **What the situations do to approval,** at once and for as long as the situation is on:
@@ -129,28 +130,30 @@
 | Export slump | None directly | 0 |
 
 - A situation is read one turn late, so the fall comes in the turn after it switches on.
-- The crisis is worth about 10.8 points of vote (the same in the engine): an election with it on is very hard to win, but not impossible. The shortage is worth about 1.1. (Claude's script)
+- The crisis is worth about 10.7 points of vote: an election with it on is very hard to win, but not impossible. The shortage is worth about 1.1. (Claude's script)
 - When each switches on, and what else it does: [budget.md](budget.md) for the debt crisis, [scenario.md](scenario.md) for the other two.
 
 **What single moves do to the vote,** at full strength (Claude's script with the engine's formulas, not the engine):
 
 | Move | Points of vote |
 |---|---|
-| A 14th month pension | +2.2 |
-| Family and social benefits +300 bn | +1.5 |
-| Income tax 15% → 20%, the fall in net pay included | −6.4 |
-| VAT 27% → 30%, in the first year, through inflation | −3.2 |
-| VAT 27% → 30%, for good | −1.3 |
-| Corporate tax 9% → 14% | −1.3 |
+| A 14th month pension | +2.3 |
+| Family and social benefits +300 bn | +2.3 |
+| Income tax 15% → 20%, the fall in net pay included | −5.3 |
+| VAT 27% → 30%, in the first year, through inflation | −4.8 |
+| VAT 27% → 30%, for good | −2.4 |
+| Corporate tax 9% → 14% | −0.7 |
 | Unemployment +1 point | −1.4 |
-| Inflation +1 point, while it lasts | −1.2 |
-| Net pay +5% | +1.6 |
+| Inflation +1 point, while it lasts | −1.4 |
+| Net pay +5% | +1.5 |
 
-- Confirmed in the engine, for single moves at turn 1: 14th month +2.28, benefits +1.55, income tax 20% −6.48, VAT 30% −3.16, corporate tax 14% −1.33.
+- Confirmed in the engine, for single moves at turn 1: 14th month +2.34, benefits +2.44, income tax 20% −5.46, VAT 30% −4.76, corporate tax 14% −0.67.
+- Against the thirds the game had until 2026-12-24, moves that reach the low income group count about 1.6 to 1.9 times as much (VAT for good −2.4 against −1.3, benefits +2.3 against +1.5) and moves that reach the high income group about half or less (corporate tax −0.7 against −1.3).
 
 **Where approval starts**
 - A group starts at 50, plus what its own approval rows give when each policy moves from its neutral level to today's level. Only policies count, not variables.
-- Every group is then shifted by the same amount, −4.83, so that the vote starts at a tie, 50.0%. It is the neutral point until the balance runs show how hard the term is.
+- Every group is then shifted by the same amount, −0.11, so that the vote starts at a tie, 50.0%. It is the neutral point until the balance runs show how hard the term is.
+- With the income groups at 60 / 30 / 10 the rows alone already give almost a tie, so the shift is small.
 - The same rows carry on from there during the game, so the start and the play use one set of weights. The engine works the start out from the rows when a game loads.
 - Of a policy changed shortly before the game starts, only the part of the change that has arrived by then counts in the start; the effect rows deliver the rest ([architecture](../architecture.md) → Where approval starts).
 - A policy's neutral level is the middle of its range. VAT is the exception: its neutral level is 20%, the designer's choice. The data holds one number per policy.
@@ -169,16 +172,16 @@
 
 | Group | From the rows | Start, after the shift |
 |---|---|---|
-| Pensioners | 50.0 | 45.2 |
-| Employees of private firms | 62.0 | 57.2 |
-| Public-service employees | 62.0 | 57.2 |
-| Business owners and the self-employed | 66.3 | 61.5 |
-| People out of work | 45.8 | 41.0 |
-| Low income third | 31.5 | 26.7 |
-| Middle income third | 60.0 | 55.2 |
-| High income third | 66.8 | 62.0 |
+| Pensioners | 50.0 | 49.9 |
+| Employees of private firms | 62.0 | 61.9 |
+| Public-service employees | 62.0 | 61.9 |
+| Business owners and the self-employed | 66.3 | 66.2 |
+| People out of work | 45.8 | 45.7 |
+| Low income group | 31.5 | 31.4 |
+| Middle income group | 60.0 | 59.9 |
+| High income group | 66.8 | 66.7 |
 
-- The figures and the shift are Claude's arithmetic; in the engine the vote at turn 0 is 49.996%. If a row from a policy changes, the shift is worked out again.
+- The figures and the shift are Claude's arithmetic; in the engine the vote at turn 0 is 49.998%. If a row from a policy changes, the shift is worked out again.
 - For scale: since 2006 Hungary's main governing party went into its terms with 43% to 54% of the list vote.
 - **Caution:** the ranges were drawn for other reasons, so the middle is not a judgement of what is normal.
 
@@ -199,15 +202,18 @@ Nothing for phase 1.
 
 ## Cautions
 
-- **VAT's lasting cost in votes is low.** Only the low third has a VAT row; the rest of the cost is inflation, which passes after a year. "Raise VAT, pay pensions" is therefore a candidate for a dominant strategy, for the balance runs to test.
+- **A VAT cut paid for with corporate tax may dominate.** Only the low income group has a VAT row, but that group is 60% of adults, so three points of VAT cost about 2.4 points of vote for good and 4.8 in the first year, and a VAT cut gains as much. "Cut VAT and pay for it with corporate tax" is therefore a candidate for a dominant strategy, for the balance runs to test: in the engine, VAT 27% → 23% gained 6.57 points of vote at turn 1, while one point more corporate tax (9% → 10%) cost about 0.13.
+- **The approval rows were written for thirds and have not been changed.** The low income group, now most voters, has no row from net earnings or from the income tax (those reach it only through its livelihood groups), and the one group that rewards a smaller deficit is now a tenth of adults: one point of GDP on the balance is worth about 0.2 points of vote, against about 0.7 with thirds. Whether the rows should follow the new sizes is for the balance runs and the designer; nothing is decided.
 - **The last turn is nearly free.** A gift made in it counts in full and costs one quarter of its yearly price, and its deficit reaches no row before the election, because budget figures are read one turn late. Political capital is the only brake. The balance runs show whether a last-turn spree wins too easily.
 
 ## Evidence
 
 **The shares** (looked up 2026-12-23; figures for 2025 unless noted)
 - **Group sizes.** They come from KSH and Eurostat labour, pension and benefit figures, over about 7.68 million adults in private households. Administration, education, health and social care employ about 1.13 million people. Students aged 18 and over, parents on leave and other adults without work are Claude's estimates from those figures. (read; the sums are own)
-- **Income split.** For each group a curve was fitted to its median income and its share of people on low incomes, from Eurostat's 2025 income survey (EU-SILC) by activity. The cells were then scaled until rows and columns added up. (own)
-- **Conflict on pensioners.** KSH's 2020 table, by income per head, puts 19% of pensioners in the low third. The 2025 fit puts 50% there, or 44% after the scaling (12.1 of 27.3). Pensions have fallen behind pay since 2020, and the two measures differ. (read; the fit is own)
+- **Income split.** For each group a curve was fitted to its median income and its share of people on low incomes, from Eurostat's 2025 income survey (EU-SILC) by activity. The cells were then scaled until rows and columns added up. This gave, for each livelihood group, the share of its people below the 33rd and the 67th percentile of all adults. (own)
+- **From those cut-offs to 60 / 30 / 10.** A second step on top of the fit, not a new look at the survey: for each group a straight line on the normal-distribution scale was drawn through its two points and read at the 60th and the 90th percentile. The cells were then scaled until rows and columns added up; before the scaling the columns already summed to 59.9, 29.9 and 10.2. (own: Claude's estimate)
+- **A weak spot.** 13% of people out of work land in the top 10%, more than of employees (9%). It follows from the fit, which put more of that group in the top third of incomes than in the middle one (students and parents on leave in well-off households); it has not been checked against a source. (own)
+- **Conflict on pensioners.** KSH's 2020 table, by income per head, puts 19% of pensioners in the low third of adults. The 2025 fit put 44% there (after scaling), and puts 72% in the low income group, the lower 60% (19.6 of 27.3). Pensions have fallen behind pay since 2020, and the two measures differ. (read; the fit is own)
 - **Public against private.** No figures on household income by employer were found. One figure points against the designer's rule: median gross pay for full-time staff was 660 thousand forint a month in budgetary institutions, without public-works participants, and 548.76 thousand in firms. That is one person's pay in a narrower count, not household income. (read)
 - **Public employees, the narrow count.** Staff of state and municipal institutions alone are about 650,000 people, 8% of adults. The game uses the wide count. (own, from KSH's figures)
 

@@ -1,14 +1,14 @@
 # Stage 3, the playable screen: review guide
 
-**Status:** the screen is built and waits for the designer's review, 2026-12-23. Temporary file, deleted when the designer closes the stage.
+**Status:** the screen is built and waits for the designer's review. Written 2026-12-23, brought up to date 2026-12-24. Temporary file, deleted when the designer closes the stage.
 **Related:** [build plan](plan.md), [design trial](design-trial.md), [questions and research](questions.md), [answers](answers.md), [screen spec](../../docs/design/screen.md), [architecture](../../docs/architecture.md), [decision log](../../docs/decisions.md), [handover](../handovers/stage-3.md).
 
 ## 1. Verdict
 
 - **What exists:** the game plays in the browser. You move twelve policies, press "Next turn" 16 times and get an election result. The game saves itself. Every step of the plan is built. Two things came on top on 2026-12-23: inflation wears the debt away, and a trial of designs, now in its second round: the classic screen, `control` and `board`.
 - **How it was checked:** `npm run check` passed with 33 test files and 297 tests, and `npm run build` worked, when the screen was handed over; the count after the later builds is in [status](../../docs/status.md). Before those builds there were four independent code reviews and three full games played by an agent in real Chrome. They found no wrong number and nothing that blocks play.
-- **What is weak:** the publishing job has never run, only Chrome was tried, and nobody has won Hungary yet (two games played, two lost, both before inflation wore the debt away). The game is much easier since: doing nothing now ends between 45.3% and 51.6% of the vote. Difficulty is stage 5's subject.
-- **What you do to close it:** play a term (section 4), choose between `control` and `board`, correct the figures' short names, and commit. Nothing of stage 2 or stage 3 is committed. Stage 2 was closed on 2026-12-23 and has no review guide any more.
+- **What is weak:** the check on GitHub failed on its first run (one browser test of `board`, cause not found), so publishing was skipped and the public link is not live; the workflow now keeps the picture of such a failure (E43), unverified until the next push. Only Chrome was tried, and both Hungary games played by an agent were lost, both before inflation wore the debt away. The game is much easier since: doing nothing now ends between 45.3% and 51.6% of the vote. Difficulty is stage 5's subject.
+- **What you do to close it:** play a term (section 4) and correct the short names of the figures and the voter groups. You do not have to choose a design: `control` and `board` both stay for now (D-168). Stages 2 and 3 are committed and pushed (7054db4, 2026-12-24); the changes made after that commit are not. Stage 2 was closed on 2026-12-23 and has no review guide any more.
 
 ## 2. Assumptions and choices made without asking
 
@@ -28,14 +28,15 @@ Inflation and the debt ([budget](../../docs/design/budget.md) → Inflation wear
 The figures, in every design:
 
 - The eighteen short names ("Crime", "Housing burden") are Claude's wording. Correct any of them in [`variables.yaml`](../../data/hungary/variables.yaml); the `description` below the name says how the figure is measured.
+- The voter groups' short names (E41, built 2026-12-24) are Claude's wording too. Correct them in [`voters.yaml`](../../data/hungary/voters.yaml), and the names of their approval figures in `variables.yaml`, where the description says who is in the group.
 - The chart of a figure with a range shows at least a fifth of that range, so a small move looks small. The fifth is Claude's display constant. Figures without a range (the money of the budget, growth abroad) keep the old scale, the line's own lowest and highest value.
 
 The design trial ([plan](design-trial.md)):
 
 - The trial designs keep every function of the classic screen and every text that explains a rule.
-- The classic screen stays the default until you choose.
+- The classic screen stays the default, and stays as the plain base (E42).
 - Each design added a few short texts and display touches of its own (warning lights with a "Near" reading, pictograms and faces, budget pieces that name themselves), and three of them differ from the classic screen. They are listed in the [plan](design-trial.md) under "As built", for you to accept or drop.
-- The trial designs have not been through the code review; the one you keep gets it when it replaces the classic screen.
+- Both trial designs are being code-reviewed (E44, started 2026-12-24). `control`: one blocking finding and five that should be fixed, and the fixes are being applied. `board`: the review is still running.
 
 ### What the page says
 
@@ -116,7 +117,11 @@ E28 to E35 are answered with their defaults (2026-12-23). They stand word for wo
 
 E38 to E40, on inflation and the debt, were answered on 2026-12-23 with the defaults: the interest rate follows inflation (E38, D-169), all of the debt is eroded (E39), and the debt crisis's thresholds stay (E40).
 
-**No question is open.**
+E41, on short names for the voter groups, was answered on 2026-12-24 with the default and is built (D-170).
+
+E42 to E44, on the classic screen, the picture of the failed test and the code review of both designs, were answered on 2026-12-24 with the defaults; they stand in [`answers.md`](answers.md), under "Round 7".
+
+**No question of this guide is open.**
 
 ## 4. What to check, in which order
 
@@ -156,7 +161,9 @@ The numbers below are Hungary's and hold for every new game, because the first y
 22. **Read the first lines of the footer.** Money is in constant prices, and "The debt is the one exception: it is owed in the money of the day, so rising prices wear it away." Under Toyland the second sentence is missing.
 23. **Open the panel of a figure that moved a little,** such as unemployment after a few turns. The line should look nearly flat, and the two labels should be further apart than the figure moved.
 
-### Compare the designs
+### Compare the designs (optional)
+
+Both `control` and `board` stay for now, so nothing has to be chosen here.
 
 Run them one at a time (Vite allows one development server per project, so stop the last one with Ctrl+C):
 
@@ -172,7 +179,7 @@ Or start one and switch with the "Design trial:" links at the top of the page.
 2. **Try each at phone width** (step 14).
 3. **Hover over a piece of the budget bars** in `control` and `board`, or tap it. It should name itself. A click, or a second tap, opens its panel if it has one.
 4. **Open a figure with several causes in each** and read the bars.
-5. **Name the one to keep,** `control` or `board`, and anything to take over from the other. The [plan](design-trial.md) → "Second round, as built" lists what to accept or drop.
+5. **Note what you like and what bothers you in each.** The [plan](design-trial.md) → "Second round, as built" lists what to accept or drop.
 
 ### Correct a colour or a heading
 
@@ -187,7 +194,7 @@ The three to look at are inflation (down counts as good), inequality (less count
 
 | Unverified | How to check |
 |---|---|
-| The checks and the publishing job on GitHub, with Chrome on its machines | The steps below |
+| The publishing job on GitHub | The steps below, once the check passes |
 | A real phone | Open the public link on yours |
 | Firefox and Safari | Open the link there and play a few turns |
 | The Playwright server in `.mcp.json` on Windows (it lets Claude click through the game) | Start a new Claude Code session and approve it when asked |
@@ -198,8 +205,8 @@ The three to look at are inflation (down counts as good), inequality (less count
 **The public link:**
 
 1. On GitHub, open Settings → Pages and choose "GitHub Actions" as the source. Until then the publishing job is expected to fail on every push to `main`.
-2. Commit and push. The repo and the page are public.
-3. Open the run under Actions. If publishing ran before step 1, start it again there.
+2. The check must pass first. Its first run, on the push of 2026-12-24, failed on one browser test, `ui/designs/board/board.browser.test.tsx`: a click timed out. It does not happen on the desktop, and the cause is not found. Chrome itself works on GitHub's machines.
+3. After a push whose check passes, open the run under Actions. If publishing ran before step 1, start it again there. The repo and the page are public.
 4. The address should be `https://dancser96.github.io/Econ_simulator_game/`.
 
 ### How far to trust the checks
@@ -269,10 +276,9 @@ One game each, so these are observations, not findings to fix now. All Hungary g
 ## 7. To close the stage
 
 1. **Play a term** and go through section 4.
-2. **Choose between `control` and `board`.** The chosen design then replaces the classic screen, and the other one is deleted.
-3. **Glance at section 8.** Every lasting fact of the question and answer files now has a home in the docs, so the folder can be deleted. One item there is a reading of a rule that needs your nod (the test link is not the "first public release").
-4. **Commit and push,** after switching Pages on. Stage 2, the ground this stage stands on, was closed on 2026-12-23 and has no review guide any more.
-5. **Say that the stage is closed.** Only then is `worknotes/stage-3/` deleted.
+2. **Glance at section 8.** Every lasting fact of the question and answer files now has a home in the docs, so the folder can be deleted. One item there is a reading of a rule that needs your nod (the test link is not the "first public release").
+3. **Commit and push** what changed since 7054db4, after switching Pages on. Stage 2, the ground this stage stands on, was closed on 2026-12-23 and has no review guide any more.
+4. **Say that the stage is closed.** Only then is `worknotes/stage-3/` deleted.
 
 **What comes next** ([roadmap](../../docs/roadmap.md)): stage 4, deployment, was folded into this one. Stage 5 is the balance harness: Python that plays many games through the runner and looks for dominant strategies and runaway figures. Section 6 is its first input.
 

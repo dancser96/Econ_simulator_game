@@ -73,30 +73,13 @@ function PolicyCard(props: {
       data-kind={policy.kind}
       data-opens="card"
     >
-      <div className={styles.band}>
-        <span className={styles.shape}>
-          <Pictogram shape={shapeOfPolicy(data, index)} />
-        </span>
-        <div>
-          <h3 className={styles.name}>
-            <OpenName onClick={onOpen}>{policy.name}</OpenName>
-          </h3>
-          {/* A planned change shows its price here, so that the card keeps its height. */}
-          <span className={styles.note}>
-            {isPlanned ? `Costs ${formatCapital(price)} political capital` : KINDS[policy.kind]}
-          </span>
-        </div>
-        {isPlanned && (
-          <button
-            type="button"
-            className={styles.undo}
-            aria-label={`Undo ${policy.name}`}
-            onClick={() => onPlan(current)}
-          >
-            Undo
-          </button>
-        )}
-      </div>
+      <CardBand
+        data={data}
+        index={index}
+        price={isPlanned ? price : null}
+        onOpen={onOpen}
+        onUndo={() => onPlan(current)}
+      />
       <p className={styles.setting}>
         {isPlanned && (
           <>
@@ -115,6 +98,40 @@ function PolicyCard(props: {
       />
       <PolicyMoney data={data} policy={policy} record={record} place={current} />
     </li>
+  );
+}
+
+/** The top of a card: the policy's shape, name and kind, or the price of its planned change. */
+function CardBand(props: {
+  data: GameData;
+  index: number;
+  /** The political capital the planned change costs, or null without one. */
+  price: number | null;
+  onOpen: () => void;
+  onUndo: () => void;
+}): ReactElement {
+  const { data, index, price, onOpen, onUndo } = props;
+  const { name, kind } = data.policies[index]!;
+  return (
+    <div className={styles.band}>
+      <span className={styles.shape}>
+        <Pictogram shape={shapeOfPolicy(data, index)} />
+      </span>
+      <div>
+        <h3 className={styles.name}>
+          <OpenName onClick={onOpen}>{name}</OpenName>
+        </h3>
+        {/* A planned change shows its price here, so that the card keeps its height. */}
+        <span className={styles.note}>
+          {price === null ? KINDS[kind] : `Costs ${formatCapital(price)} political capital`}
+        </span>
+      </div>
+      {price !== null && (
+        <button type="button" className={styles.undo} aria-label={`Undo ${name}`} onClick={onUndo}>
+          Undo
+        </button>
+      )}
+    </div>
   );
 }
 

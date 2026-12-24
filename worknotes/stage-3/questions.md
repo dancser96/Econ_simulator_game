@@ -1,20 +1,11 @@
 # Stage 3: questions
 
-**Status:** E8 to E35 are answered: rounds 1 and 2 and the review guide's round in `answers.md`, E23 to E27 in `plan.md`. E36 to E40 are answered and in `answers.md`. E41 is open, below. The next free number is E42.
+**Status:** E42 to E44 are answered and in `answers.md`; no question is open here; the engine series continues in `../stage-5/` (next free number E52).
 **Related:** `../../docs/roadmap.md` (stages, "Carried into the stage 3 plan"), `../../docs/architecture.md` (what the engine offers), `../../docs/design/README.md` (the specs), `../../CLAUDE.md` (scope line, tech rules).
 
 Temporary file. It holds the open questions, then the choices Claude takes without asking, the cautions and the research. A round moves to `answers.md` when it is answered. The folder is deleted when the designer closes stage 3, after the item-by-item sweep.
 
 How to answer: a number and a letter is enough ("E8 a"). A skipped question takes its default.
-
-## Round 6 (asked 2026-12-23): one question
-
-**E41. Should the voter groups get short names too?** You asked for short names for the figures ("Crime" in place of "Registered crimes per 100,000 people aged 14 and over") and they are built. The eight voter groups were not part of that request, so they are untouched. Five of them are longer than they need to be on a narrow card.
-
-- **(a) Shorten them (default).** Proposed: Pensioners (unchanged), Private employees (now "Employees of private firms"), Public employees (now "Public-service employees"), Business owners (now "Business owners and the self-employed"), Out of work (now "People out of work"), Low income, Middle income, High income (now each with "third"). The old wording moves to the group's description, as it did for the figures. Use this if the cards should read at a glance.
-- **(b) Leave them.** Use this if "the self-employed" and "third" must stay in view, because the short form hides who is in the group.
-
-Recommendation: (a), with one caution. "Business owners" drops the self-employed from the name, though they stay in the group; if that bothers you, say "Self-employed and owners" instead. Policy names are already short and stay.
 
 ## Engineering choices Claude would take without asking
 

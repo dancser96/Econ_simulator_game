@@ -43,6 +43,22 @@ export function findChartWindow(
   return { low, high: low + height };
 }
 
+/**
+ * The window of a series and how far down it each value stands, 0 at the top to 1 at the bottom. A
+ * flat line sits in the middle.
+ */
+export function scaleToWindow(
+  values: number[],
+  unit: string,
+  range: { min: number; max: number } | null,
+): { low: number; high: number; flat: boolean; depths: number[] } {
+  const { low, high } = findChartWindow(values, range);
+  // Without a range, a movement too small to show in the figures is not drawn as one either.
+  const flat = range === null && formatFigure(high, unit) === formatFigure(low, unit);
+  const depths = values.map((value) => (flat ? 0.5 : (high - value) / (high - low)));
+  return { low, high, flat, depths };
+}
+
 /** One line through a figure's values, from the start of the term to now, as SVG. */
 export function LineChart(props: {
   values: number[];
@@ -56,14 +72,12 @@ export function LineChart(props: {
 }): ReactElement {
   const { values, unit, title, range, startLabel, endLabel } = props;
   const latest = values.length - 1;
-  const { low, high } = findChartWindow(values, range);
+  const { low, high, flat, depths } = scaleToWindow(values, unit, range);
   const top = formatFigure(high, unit);
   const bottom = formatFigure(low, unit);
   const first = formatFigure(values[0]!, unit);
   const now = formatFigure(values[latest]!, unit);
-  // Without a range, a movement too small to show in the figures is not drawn as one either.
-  const flat = range === null && top === bottom;
-  const points = placePoints(values, low, high, flat);
+  const points = placePoints(depths);
   const end = points[latest]!;
   return (
     <svg
@@ -95,17 +109,9 @@ export function LineChart(props: {
   );
 }
 
-/** Spreads the values over the window from `low` to `high`; a flat line sits in the middle. */
-function placePoints(
-  values: number[],
-  low: number,
-  high: number,
-  flat: boolean,
-): { x: number; y: number }[] {
+/** Spreads the values from left to right, each at its depth between the two ends of the line. */
+function placePoints(depths: number[]): { x: number; y: number }[] {
   // One value alone stands at the start.
-  const step = (RIGHT - LEFT) / Math.max(values.length - 1, 1);
-  return values.map((value, turn) => ({
-    x: LEFT + turn * step,
-    y: flat ? (TOP + BOTTOM) / 2 : TOP + ((high - value) / (high - low)) * (BOTTOM - TOP),
-  }));
+  const step = (RIGHT - LEFT) / Math.max(depths.length - 1, 1);
+  return depths.map((depth, turn) => ({ x: LEFT + turn * step, y: TOP + depth * (BOTTOM - TOP) }));
 }

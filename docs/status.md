@@ -1,26 +1,33 @@
 # Status
 
-**Status:** phase 1. Stage 3 (playable UI) is built, reviewed and handed over: a full term plays in the browser. Stage 2 (sim core) is closed; stage 3 waits for the designer's review. Updated 2026-12-23.
+**Status:** phase 1. Stage 3 (playable UI) is built, reviewed and handed over: a full term plays in the browser. Stage 2 (sim core) is closed; stage 3 waits for the designer's review, and the design round of stage 5 (balance harness) is closed. Updated 2026-12-24.
 **Related:** [docs index](README.md), [roadmap](roadmap.md) (the state of every stage, open decisions, backlog), [`../CLAUDE.md`](../CLAUDE.md).
 
 ## Now
 
-- **Working on:** closing stage 3 (playable UI), the only open stage.
-  - Stage 3 is built from the approved plan (`../worknotes/stage-3/plan.md`; the screen's rules are in [screen](design/screen.md)). It was checked by independent reviews and a play-through in a real browser, and is handed over with `../worknotes/stage-3/review-guide.md`; it waits for the designer's review. One question is open, E41 on short names for the voter groups (`../worknotes/stage-3/questions.md`). Nothing of stages 2 and 3 is committed yet.
-  - Added on 2026-12-23: inflation wears the debt away and raises the interest rate on it ([budget](design/budget.md)); a temporary trial of designs ([architecture](architecture.md) → The design trial), whose second round, `control` and `board`, is built; short names for the figures, a calmer chart scale and readable cause bars ([screen](design/screen.md)).
-  - The designer finds the main goal of phase 1 (playable, fun) already achieved. What could follow is researched, for several countries and not only Hungary, and proposed in waves in the [content roadmap](content-roadmap.md). Nothing of it is decided or built; its five questions of direction, 150 to 154, are open (`../worknotes/content-roadmap/questions.md`).
+- **Working on:** closing stage 3 (playable UI). The wide start of stage 5 (balance harness) is done.
+  - Stage 3 is built from the approved plan (`../worknotes/stage-3/plan.md`; the screen's rules are in [screen](design/screen.md)). It was checked by independent reviews and a play-through in a real browser, and is handed over with `../worknotes/stage-3/review-guide.md`; it waits for the designer's review. The designer committed and pushed stages 2 and 3 on 2026-12-24 (7054db4). The later changes of that day, the short names of the voter groups, the workflow's new step and these docs, are not committed.
+  - Added on 2026-12-23: inflation wears the debt away and raises the interest rate on it ([budget](design/budget.md)); a trial of designs, `control` and `board`, which are both kept for now ([architecture](architecture.md) → The design trial); short names for the figures, a calmer chart scale and readable cause bars ([screen](design/screen.md)). Added on 2026-12-24: short names for the voter groups (E41).
+  - The designer finds the main goal of phase 1 (playable, fun) already achieved. What follows is researched, for several countries and not only Hungary, in the [content roadmap](content-roadmap.md). Its direction is decided (D-171, D-172): phase 1 is closed first, then come the repair of the budget's pressure, deeper taxes and events. Nothing of it is built, and what each wave holds is still open.
+  - Stage 5: the design round is closed (E45 to E51, D-173 to D-176; [roadmap](roadmap.md) → Decided for stage 5). Nothing is built. The build plan is written and waits for the designer's approval (`../worknotes/stage-5/plan.md`, with questions E52 to E54). Both designs were code-reviewed and the findings fixed; the cause of the failed check on GitHub is found and fixed on the desktop, unverified there until the next push.
+  - E42 to E44 are answered with their defaults (2026-12-24): the classic screen stays as the plain base; the workflow has a new step that keeps the picture of a failed browser test, unverified until the next push; both designs are being code-reviewed, `control`'s fixes are being applied and the review of `board` is still running.
 - **Answered so far:** rounds 1 to 12, with their outcomes in the [design specs](design/README.md) and the [decision log](decisions.md) (D-033 to D-094, D-112 to D-129 and D-145 to D-151; the sizes are in the specs only).
-- **Waiting for the designer:** the choice between the designs `control` and `board` (`../worknotes/stage-3/design-trial.md`); corrections to the figures' short names, which are Claude's wording (`../data/hungary/variables.yaml`); question E41 and questions 150 to 154; the review of stage 3; the first commit and push, which starts the check workflow on GitHub for the first time; and Settings → Pages → Source set to "GitHub Actions", without which the publishing job fails.
-- **Next:** the designer's choice of a design, which then replaces the classic screen, and the review of stage 3 with its guide, which closes the stage.
-- **Blockers:** none.
+- **Waiting for the designer:**
+  - the review of stage 3 (`../worknotes/stage-3/review-guide.md`);
+  - the approval of stage 5's build plan and its questions E52 to E54 (`../worknotes/stage-5/plan.md`);
+  - a commit and push of the changes of 2026-12-24, which also tests the new step of the workflow;
+  - corrections to the short names of the figures and the voter groups, which are Claude's wording (`../data/hungary/variables.yaml`, `../data/hungary/voters.yaml`);
+  - Settings → Pages → Source set to "GitHub Actions", without which the publishing job fails. Whether it is done is unverified.
+- **Next:** the build of stage 5, once its plan is approved. The review of stage 3 closes that stage.
+- **Blockers:** the check on GitHub fails, and that blocks publishing. One browser test, `ui/designs/board/board.browser.test.tsx`, times out there on a click. The cause is not found, and it does not reproduce on the desktop ([architecture](architecture.md) → Tooling).
 
 ## What exists
 
-- The screen (`npm run dev`): a full 16-turn term from "New game" to the election, saved after every turn ([screen](design/screen.md)). For now it runs in three designs, `classic`, `control` and `board`. The public link is not live: the publishing job has never run.
+- The screen (`npm run dev`): a full 16-turn term from "New game" to the election, saved after every turn ([screen](design/screen.md)). It runs in three designs, `classic`, `control` and `board`. The public link is not live: the publishing job was skipped, because the check before it failed.
 - The engine, described in [architecture](architecture.md): `sim/` loads and checks a scenario's data files and plays a game turn by turn; `runner/` runs a game without the UI (`npm run sim`) and writes CSV or JSON.
 - Two scenarios. Toyland is made up for the tests (`data/toyland/`). Hungary (`data/hungary/`) has its variables, policies, voter shares, thresholds and 124 effect rows, from rounds 1 to 12 and question E38; approval moves, the situations act and the interest rule runs.
 - A notebook, `balance/explore_run.ipynb`, that plays a game through the runner and loads it into pandas. The balance harness itself is stage 5.
-- `npm run check`: type check, lint, format check and tests (40 test files, 323 tests after the builds of 2026-12-23; some in the installed Chrome). A workflow runs it on GitHub on every push and publishes `main`; it has not run there yet.
+- `npm run check`: type check, lint, format check and tests (40 test files, 323 tests, all passing on the desktop on 2026-12-24; some in the installed Chrome). A workflow runs it on GitHub on every push and then publishes `main`; its first run, on 2026-12-24, failed on one test.
 - The design of phase 1, in [design/](design/README.md), with the content authored round by round.
 
 ## Log of major changes
@@ -51,3 +58,6 @@
 | 2026-12-23 | Inflation wears the debt away (D-167), after the designer's first play; a trial of four designs to choose from (D-168); questions E36 and E37 answered, E38 to E40 asked |
 | 2026-12-23 | Second round of the design trial after the designer played it: one design dropped, `control` and `board` reworked; short names for eighteen figures, the chart's scale and the cause bars changed in every design; questions E38 to E40 answered, and the interest rate follows inflation (D-169) |
 | 2026-12-23 | The content roadmap: what could follow phase 1, researched across several countries and proposed in seven waves ([content roadmap](content-roadmap.md)); nothing decided, questions 150 to 154 and E41 asked |
+| 2026-12-24 | Stages 2 and 3 committed and pushed (7054db4). The check workflow ran on GitHub for the first time and failed on one browser test of 323, so publishing was skipped |
+| 2026-12-24 | Questions 150 to 154 and E41 answered (D-168 replaced, D-170 to D-172): both designs kept, the order of the content waves, short names for the voter groups (built) |
+| 2026-12-24 | Questions E42 to E51 answered with their defaults: the workflow keeps the picture of a failed browser test (built), a code review of both designs started, and stage 5's design round closed (D-173 to D-176) |

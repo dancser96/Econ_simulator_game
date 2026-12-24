@@ -72,6 +72,28 @@
   --tone-soft: #efe6fb;
 }
 
+/*
+ * The turn strip stays at the top, so whatever is scrolled or focused into view has to stop below
+ * it: up to 92px high on a wide page, up to 215px on a narrow one.
+ */
+html {
+  scroll-padding-top: 14rem;
+}
+
+@media (min-width: 60.01rem) {
+  html {
+    scroll-padding-top: 6rem;
+  }
+}
+
+/*
+ * The strip and the panel that hangs from it are always in view. Without this, focusing something
+ * in them would scroll the page, because they lie inside the padding above.
+ */
+html:has(header:focus-within, aside:focus-within) {
+  scroll-padding-top: 0;
+}
+
 body {
   background: var(--table);
   line-height: 1.45;
@@ -137,6 +159,8 @@ li:has(> a)::after {
   opacity: 0.6;
   content: '›';
   transform: translateY(-50%);
+  /* It lies above the link's click area, and a click on it has to reach the link. */
+  pointer-events: none;
 }
 
 ul li > a[href] {

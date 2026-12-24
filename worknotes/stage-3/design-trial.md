@@ -1,7 +1,15 @@
 # Stage 3: the design trial
 
-**Status:** asked for by the designer on 2026-12-23 ("come up with three different design themes for the game, all of them runnable ... from which I can choose tomorrow morning"). Three trial designs were built next to the present screen. The designer played them on 2026-12-23, dropped `paper` and asked for a second round of `control` and `board` ("Second round" below). That round is built and waits for the designer's choice between the two. Temporary file, deleted with the folder.
+**Status:** asked for by the designer on 2026-12-23 ("come up with three different design themes for the game, all of them runnable ... from which I can choose tomorrow morning"). Three trial designs were built next to the present screen. The designer played them on 2026-12-23, dropped `paper` and asked for a second round of `control` and `board` ("Second round" below). That round is built. On 2026-12-24 the designer kept both and put the choice off (below). Temporary file, deleted with the folder.
 **Related:** [`../../docs/design/screen.md`](../../docs/design/screen.md) (the screen's rules, which every design keeps), [`../../docs/architecture.md`](../../docs/architecture.md) (the screen's code), [`review-guide.md`](review-guide.md), [`../handovers/stage-3.md`](../handovers/stage-3.md).
+
+## The decision of 2026-12-24: both designs stay
+
+The designer's words (question 150, whose option (a) included the choice of a design):
+
+> Default a), but I'd probably want to keep these two designs going forward and see later; there will have to be major changes anyways as more and more stuff gets into the game
+
+So `control` and `board` are both kept, and the steps under "After the choice" wait. The classic screen stays as the plain base too (E42, D-168). Where the text below speaks of the choice or of the design to keep, it was written before this decision.
 
 ## What the trial is, and is not
 
@@ -71,7 +79,7 @@ Known weak spots:
 - On a phone the plan comes after all twelve policies in every design, as in classic.
 - Each design copies a few small pieces of display code that the classic components keep to themselves (the money line of a policy, the slider's labelled stops, the quarter's sentences, the election's table). That is the trial's price; after the choice only one copy stays.
 - `control` and `board` restyle the shared detail panel and plan preview from outside, so a change to those components' markup can break their look.
-- No design has been through the `code-reviewer` yet; the chosen one gets its review when it replaces the classic screen.
+- Both designs were code-reviewed on 2026-12-24 (E44) and the findings fixed. Left as they are, for the designer to judge: in `board`, whether a budget piece shows its name assumes a letter width, and the icons of the themes are tied to Hungary's theme names in code; in `control`, an active situation shows in three places, and the white outline of a picked budget piece is faint against amber and pink.
 
 ### Second round, as built
 

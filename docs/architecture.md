@@ -183,7 +183,7 @@ Three more fields are optional on every kind. Only the screen reads them (D-134)
 
 - The five accounting IDs are fixed and all required: `revenue`, `spending` (without interest), `interest`, `balance`, `debt`. Their `start` is the published figure.
 - Except on ordinary variables, `min` and `max` cut nothing off. They are the scale on which effect rows read the figure, and for an outside driver or a derived figure also the range behind its [chart](#the-chart-and-the-cause-bars). An accounting or derived variable needs them when it is a source.
-- A voter group's approval is an ordinary variable. Its `start` is the neutral value, and for Hungary also one common shift of −4.83, so that the vote starts at a tie (D-148); the engine works out [where approval starts](#where-approval-starts).
+- A voter group's approval is an ordinary variable. Its `start` is the neutral value, and for Hungary also one common shift of −0.11, so that the vote starts at a tie (D-148); the engine works out [where approval starts](#where-approval-starts).
 
 ### `policies.yaml`
 
@@ -410,12 +410,12 @@ What the player sees, and why, is in [screen](design/screen.md) → What moved t
 
 ### The design trial (temporary)
 
-The game runs in three looks until the designer keeps one (D-168). The plan, the rules every design keeps and the full steps for afterwards are in `../worknotes/stage-3/design-trial.md`.
+The game runs in three looks. `control` and `board` are both kept for now, and the choice between them is put off (D-168). The plan, the rules every design keeps and the full steps for after a choice are in `../worknotes/stage-3/design-trial.md`.
 
 - **A design is four page components**: start page, game page, election page and footer. `App` gives each design the same props, and the session, the saving and the loading are shared. A design changes looks and layout, never a rule, a number or a text that explains a rule.
 - **`classic` is the first screen**, the files in `ui/` itself, and the default. `control` and `board` each have a folder in `ui/designs/`, loaded only when asked for, so that one design's styles do not reach another. Each has one short browser test; the classic screen keeps its full tests.
-- **To pick one:** `?design=<name>` in the address, a link in the "Design trial:" line, or `npm run dev:classic`, `dev:control` or `dev:board`, one at a time. An unknown name shows a message with the valid ones.
-- **To remove the trial:** put the chosen design's files in place of the classic ones and port the tests. Then delete `ui/designs/`, `designs.ts`, `DesignTrial.tsx` with its styles, the tests of both, the three `dev:<name>` scripts, the `design` prop of `App` and `choosePage` in `main.tsx`.
+- **To open one:** `?design=<name>` in the address, a link in the "Design trial:" line, or `npm run dev:classic`, `dev:control` or `dev:board`, one at a time. An unknown name shows a message with the valid ones.
+- **To end the trial, if one design is chosen later:** put the chosen design's files in place of the classic ones and port the tests. Then delete `ui/designs/`, `designs.ts`, `DesignTrial.tsx` with its styles, the tests of both, the three `dev:<name>` scripts, the `design` prop of `App` and `choosePage` in `main.tsx`.
 
 ### How state flows
 
@@ -539,7 +539,7 @@ Support 0 gives no votes, 50 gives half and 100 gives all; a higher `k` is steep
 start = common start + sum of weight × (signal(0) − curve(neutral level)), kept within min and max
 ```
 
-The common start is the `start` in `variables.yaml`: the neutral 50, plus the scenario's common shift if it has one. Hungary's shift is −4.83, which makes it 45.17 (D-148); Toyland has none.
+The common start is the `start` in `variables.yaml`: the neutral 50, plus the scenario's common shift if it has one. Hungary's shift is −0.11, which makes it 49.89 (D-148); Toyland has none.
 
 Without `was`, `signal(0)` is the curve at today's level, whatever the row's delays; this is the rule in [voters](design/voters.md). With `was`, **only the part of the change that has arrived by turn 0 is in the start**, and the network delivers the rest; otherwise the missing part would count twice (D-108).
 
@@ -627,11 +627,16 @@ The notebook `balance/explore_run.ipynb` does this for you: it plays a game thro
 
 **Lint keeps `sim/` pure, not the type check** (D-097). The type files of `csv-parse` bring Node's types with them, so `process` and `console.log` pass the type check inside `sim/`. Lint also demands a return type and a doc comment on every function, and applies the React hooks rules to `ui/`.
 
-**The check on GitHub** (`.github/workflows/check.yml`) runs `npm run check` and `npm run lint:py` on every push and pull request. `setup-uv` is pinned to a full version because it publishes no moving `v10` tag, and its cache is off because the repo has no Python lock file to key it on. The workflow has not run yet, so it is unverified. GitHub uses Linux, and nothing has been run on Linux.
+**The check on GitHub** (`.github/workflows/check.yml`) runs `npm run check` and `npm run lint:py` on every push and pull request. `setup-uv` is pinned to a full version because it publishes no moving `v10` tag, and its cache is off because the repo has no Python lock file to key it on. GitHub uses Linux. When a step fails, a step after `npm run check` uploads `.vitest/attachments`, where Vitest saves the picture of a failed browser test, as the artifact `failed-browser-tests` of the run. Unverified until the next push: that the pictures arrive.
+
+- **Its first run, on 2026-12-24 (commit 7054db4), failed.** 39 of 40 test files and 322 of 323 tests passed. That includes every other browser test, so Chrome works on GitHub's machines.
+- **The one failure** is `ui/designs/board/board.browser.test.tsx`. The click on the card's name "Cheese tax" timed out: "element is not stable", then the sticky top strip "intercepts pointer events".
+- **The cause is not found.** It does not reproduce on the desktop, also not with the name scrolled under the strip.
+- The Python lint comes after `npm run check` in the job, so it has not been reached on GitHub.
 
 **`npm run check` does not check Markdown:** `.prettierignore` skips `*.md` and `docs`.
 
-**Publishing** is a second job of that workflow, `deploy`: on a push to `main`, after the checks pass, it runs `npm run build` and publishes `dist/` to GitHub Pages (D-157). `vite.config.ts` sets `base: './'`, so the page also works from a subfolder. Until Settings → Pages → Source is "GitHub Actions", expect the job to fail on every push to `main`. It has never run, so it is unverified.
+**Publishing** is a second job of that workflow, `deploy`: on a push to `main`, after the checks pass, it runs `npm run build` and publishes `dist/` to GitHub Pages (D-157). `vite.config.ts` sets `base: './'`, so the page also works from a subfolder. Until Settings → Pages → Source is "GitHub Actions", expect the job to fail on every push to `main`. On the first push it was skipped, because the check failed. The job is therefore still unverified, and the public link is not live.
 
 ## Recipes
 
@@ -670,7 +675,7 @@ After each one, run `npm run sim -- --scenario <name> --seed 1 --out runs/x.csv`
 
 ## Left out on purpose
 
-Stage 5 brings, in Python, a warning for loops whose combined strength is one or more, a check for variables stuck at the end of their range, and many games in one process if one process per game is too slow. A field that marks a designed index (D-039) comes with the first such variable; until then the loader refuses it as an unknown field. Early endings, events and turnout are in the backlog in the [roadmap](roadmap.md).
+Stage 5 brings, in Python, a warning for loops whose combined strength is one or more, a check for variables stuck at the end of their range, and a batch command in the runner that plays many games in one process (D-173, [roadmap](roadmap.md) → Decided for stage 5). None of it is built. A field that marks a designed index (D-039) comes with the first such variable; until then the loader refuses it as an unknown field. Early endings, events and turnout are in the backlog in the [roadmap](roadmap.md).
 
 ## Known limits
 

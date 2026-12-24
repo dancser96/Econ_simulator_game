@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { findChartWindow, readRange } from './LineChart.tsx';
+import { findChartWindow, readRange, scaleToWindow } from './LineChart.tsx';
 import { openScenario } from './scenarios.ts';
 
 const range = { min: 0, max: 20 };
@@ -28,6 +28,16 @@ test('a series that leaves the range stays inside the window', () => {
   const { low, high } = findChartWindow([-11, -9], share);
   expect(low).toBe(-11);
   expect(high).toBeCloseTo(-8.6);
+});
+
+test('a value stands between the top of its window, 0, and the bottom, 1', () => {
+  expect(scaleToWindow([9, 11], '%', range).depths).toEqual([0.75, 0.25]);
+});
+
+test('without a range, a movement too small to show is a flat line in the middle', () => {
+  const { flat, depths } = scaleToWindow([5, 5.0001], '%', null);
+  expect(flat).toBe(true);
+  expect(depths).toEqual([0.5, 0.5]);
 });
 
 test('a figure has a range where the data gives both ends, except a budget figure', () => {

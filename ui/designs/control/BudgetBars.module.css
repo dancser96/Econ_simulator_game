@@ -92,7 +92,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  min-height: 2.25rem;
+  /* Two lines of text and the padding, so that a long name does not move the page. */
+  min-height: calc(2lh + 0.7rem);
   margin-top: var(--space-2);
   padding: 0.35rem var(--space-3);
   background: var(--color-well);
@@ -117,6 +118,11 @@
   vertical-align: -0.08rem;
 }
 
+/*
+ * Both only on a phone. With a mouse, a click on a piece opens it, and the pointer's way down to a
+ * button would cross the other bar and rename the line.
+ */
+.open,
 .steps {
   display: none;
 }
@@ -129,6 +135,10 @@
   /* Three lines of text, so that the page does not jump from piece to piece. */
   .line {
     min-height: 4.6rem;
+  }
+
+  .open {
+    display: inline;
   }
 
   .steps {

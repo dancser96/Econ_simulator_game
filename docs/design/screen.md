@@ -5,7 +5,7 @@
 
 This spec owns what the player sees and does in phase 1.
 
-For now the game also runs in two trial designs beside this one ([architecture](../architecture.md) → The design trial). What the screen shows, does and explains holds in every design; the layout and the looks described here are the classic design's.
+For now the game also runs in two trial designs beside this one ([architecture](../architecture.md) → The design trial); both are kept for now (D-168). What the screen shows, does and explains holds in every design; the layout and the looks described here are the classic design's.
 
 ## What the screen is
 
@@ -33,7 +33,8 @@ The minimal screen of the scope line in [`../../CLAUDE.md`](../../CLAUDE.md): th
 
 - Nine are in view: GDP, unemployment, net earnings, inflation, poverty, good health, PISA score, crime and growth abroad. The rest sit under "more figures", grouped by theme (D-133).
 - A tax's collected share shows on the tax's own page, not among the key figures ([budget.md](budget.md)). Growth abroad shows as a yearly rate (D-048).
-- A figure has a short name, such as "Crime". How it is measured is in its description, which stands in its panel: "Registered crimes per 100,000 people aged 14 and over."
+- A figure has a short name, such as "Crime". How it is measured is in its description, which stands in its panel: "Registered crimes per 100,000 people aged 14 and over" (D-170).
+- A voter group has a short name too, such as "Business owners". Who is in it is in the description of its approval figure: "Business owners and the self-employed" (D-170).
 
 The screen must work with any country, so four fields in the data files tell it what it may not assume (D-134). Only the screen reads them; [architecture](../architecture.md) owns their format.
 
@@ -137,7 +138,7 @@ Two things keep the list honest (D-139):
 ## Publishing
 
 - The GitHub Pages link is built in this stage, right after the first version that plays 16 turns (D-142).
-- The publishing job is written but has never run ([architecture](../architecture.md) → Tooling). It needs the designer to commit and push the work, and to choose "GitHub Actions" once under the repo's Settings → Pages.
+- The publishing job is written but has not run yet: the check before it failed on the first push, 2026-12-24, so it was skipped ([architecture](../architecture.md) → Tooling). It also needs the designer to choose "GitHub Actions" once under the repo's Settings → Pages.
 - Anyone with the address can open the page, so the credit to the statistical office is on it from the first day (D-142).
 
 ## What the screen must explain
@@ -160,5 +161,4 @@ A network map, charts of every cause over time, news texts, a take-back button, 
 
 ## Still open
 
-- Which design stays. The designer chooses between the two trial designs, `control` and `board`, after playing their second round.
-- The wording of the short names, which is Claude's. The designer corrects any of them in `data/hungary/variables.yaml`.
+- The wording of the short names, which is Claude's. The designer corrects any of them in `data/hungary/variables.yaml` (figures) and `data/hungary/voters.yaml` (voter groups).

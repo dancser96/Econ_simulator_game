@@ -133,8 +133,6 @@
 .panel aside [data-tone] {
   top: 50%;
   height: 0.9rem;
-  /* The smallest cause still shows on which side of the line it is. */
-  min-width: 3px;
   margin-top: -0.45rem;
 }
 

@@ -39,8 +39,6 @@ export function BudgetBars(props: {
   const pieces = [...income, ...costs];
   const [shownId, setShownId] = useState<string | null>(null);
   const shown = pieces.findIndex(({ id }) => id === shownId);
-  /** Whether the click under way is a first tap, which only names the piece. */
-  const isFirstTap = useRef(false);
   /** A piece's name, amount and share of GDP. */
   const describe = ({ name, amount }: Piece): string =>
     `${name}: ${formatFigure(amount, data.variables[data.budget.balance]!.unit)} a year, ` +
@@ -49,26 +47,15 @@ export function BudgetBars(props: {
   const drawBar = (bar: Piece[]): ReactElement => (
     <div className={styles.bar}>
       {bar.map((piece) => (
-        <button
+        <PieceButton
           key={piece.id}
-          type="button"
-          className={`${styles.piece} ${styles[piece.look]}`}
-          style={{ width: `${(piece.amount / sumAmounts(bar)) * 100}%` }}
-          aria-label={describe(piece)}
-          data-shown={piece.id === shownId}
-          onPointerEnter={({ pointerType }) => pointerType === 'mouse' && setShownId(piece.id)}
-          onFocus={() => setShownId(piece.id)}
-          onPointerDown={({ pointerType }) => {
-            isFirstTap.current = pointerType !== 'mouse' && piece.id !== shownId;
-          }}
-          onClick={() => {
-            setShownId(piece.id);
-            if (!isFirstTap.current && piece.opens !== null) onShow(piece.opens);
-            isFirstTap.current = false;
-          }}
-        >
-          <span className={styles.label}>{piece.name}</span>
-        </button>
+          piece={piece}
+          label={describe(piece)}
+          width={`${(piece.amount / sumAmounts(bar)) * 100}%`}
+          isShown={piece.id === shownId}
+          onName={() => setShownId(piece.id)}
+          onShow={onShow}
+        />
       ))}
     </div>
   );
@@ -105,6 +92,42 @@ export function BudgetBars(props: {
   );
 }
 
+/** One piece of a bar: a button that names the piece and opens its panel. */
+function PieceButton(props: {
+  piece: Piece;
+  label: string;
+  width: string;
+  isShown: boolean;
+  onName: () => void;
+  onShow: (detail: Detail) => void;
+}): ReactElement {
+  const { piece, label, width, isShown, onName, onShow } = props;
+  /** Whether the latest touch began on a piece that was not yet named. */
+  const isFirstTap = useRef(false);
+  return (
+    <button
+      type="button"
+      className={`${styles.piece} ${styles[piece.look]}`}
+      style={{ width }}
+      aria-label={label}
+      data-shown={isShown}
+      onPointerEnter={({ pointerType }) => pointerType === 'mouse' && onName()}
+      onFocus={onName}
+      onPointerDown={({ pointerType }) => {
+        isFirstTap.current = pointerType !== 'mouse' && !isShown;
+      }}
+      onClick={({ detail }) => {
+        onName();
+        // A key's click has no count. It opens at once, whatever a touch without a click left.
+        const onlyNames = detail > 0 && isFirstTap.current;
+        if (!onlyNames && piece.opens !== null) onShow(piece.opens);
+      }}
+    >
+      <span className={styles.label}>{piece.name}</span>
+    </button>
+  );
+}
+
 /** What the picked piece is, with a way to its panel where it has one. */
 function PieceLine(props: {
   piece: Piece;
@@ -117,7 +140,11 @@ function PieceLine(props: {
     <p>
       <PieceSwatch look={look} />
       <strong>{text}</strong>{' '}
-      {opens !== null && <OpenButton onClick={() => onShow(opens)}>Open</OpenButton>}
+      {opens !== null && (
+        <span className={styles.open}>
+          <OpenButton onClick={() => onShow(opens)}>Open</OpenButton>
+        </span>
+      )}
     </p>
   );
 }

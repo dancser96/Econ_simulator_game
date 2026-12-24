@@ -129,6 +129,8 @@
   margin-top: var(--space-1);
   border-radius: 3px;
   background: #d5dfda;
+  /* It lies above the card's click area, and a click on it has to reach the name's button. */
+  pointer-events: none;
 }
 
 .bar::after {

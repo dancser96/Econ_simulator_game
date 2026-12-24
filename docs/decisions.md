@@ -1,6 +1,6 @@
 # Decision log
 
-**Status:** current. 163 decisions, the last is D-169; the next ID is D-170.
+**Status:** current. 170 decisions, the last is D-176; the next ID is D-177.
 **Related:** [docs index](README.md), [roadmap](roadmap.md) (open decisions), [design specs](design/README.md), [architecture](architecture.md).
 
 One row per decision: the rule, one sentence of why, and the doc that owns the detail. A size, range, row or list is written once, in its owner spec; a decision row never repeats it. A new decision that replaces an old one replaces its row in place. A missing ID was merged into the later row that refined it, and an ID is never used again. "Q" is the number of the designer's question; "E" is a question from the engine chat: the engine build of stage 2 and stage 3's rounds. The working rules of questions 1–10 are stated in `../CLAUDE.md`, which owns them; only question 5 has a row here.
@@ -26,6 +26,10 @@ One row per decision: the rule, one sentence of why, and the doc that owns the d
 | D-098 | The loader reports the problems in the data together, each with its file, its line or row and the bad value, in two passes: first every mistake in the shape of the files, then every mistake across them, such as an unknown ID. A YAML syntax error other than a repeated key stops its file at the first one. Warnings come back as a list | Fixing data one error per run is slow; the checks across files need data of the right shape | [architecture](architecture.md) → Loading: errors and warnings |
 | D-099 | Every list in the loaded game data keeps the order of its file, and entities refer to each other by position in those lists | Sums are then added in the same order on every run, so results match to the last digit | [architecture](architecture.md) → The two forms of a scenario |
 | D-100 | The game state is plain data that carries the random generator's state and every action taken; a save holds only the scenario, the seed and the actions (D-144) | Replaying is exact because the engine is deterministic, and it keeps the save small and independent of the state's shape | [architecture](architecture.md) → Saving |
+| D-173 | The runner gets a batch command beside the one-game command, which stays as it is; in a batch a change the player cannot afford is skipped and reported (E45, E46) | Starting the program is nearly all of a game's time, and every random plan must be playable | [roadmap](roadmap.md) → Decided for stage 5 |
+| D-174 | The balance harness judges a plan by its share of the vote on each growth path, with the win rate beside it (E47) | Most plans win today, so winning alone tells too little | [roadmap](roadmap.md) → Decided for stage 5 |
+| D-175 | The harness first plays the small classes of plans in full, restricted play by search and a short list of named strategies; its first report is small, and it has a quick and a full run (E48 to E50) | A search over all plans is noisy, so exact small classes and a reported spread keep the results honest | [roadmap](roadmap.md) → Decided for stage 5 |
+| D-176 | The repo records its Python packages in a `pyproject.toml` with a lock file (E51) | A cloud session otherwise starts without pandas | [roadmap](roadmap.md) → Decided for stage 5 |
 
 ## Ways of working
 
@@ -186,4 +190,12 @@ One row per decision: the rule, one sentence of why, and the doc that owns the d
 | D-164 | The top strip names the country on a wide screen only (E33) | On a phone the strip is already tall | [screen](design/screen.md) |
 | D-165 | Keyboard handling of the detail panel waits for an accessibility pass before a wider release (E34) | Nothing in phase 1's testing needs it yet | [roadmap](roadmap.md) → Backlog |
 | D-166 | There is one save slot for all countries (E35) | Toyland is only a test country | [architecture](architecture.md) → Saving |
-| D-168 | For a trial the game runs in several designs, which differ in looks and layout only; the designer keeps one and the rest is deleted. Three are left: the designer dropped `paper` after the first round (the designer's call; temporary) | A look is easier to choose by playing it than from a description | [architecture](architecture.md) → The design trial |
+| D-168 | The designs `control` and `board` are both kept, and the choice between them is put off (Q150). `paper` was dropped after the first round. The classic screen stays until the designer says otherwise | The screen will change a lot anyway as content is added, so a choice now would be made on little | [architecture](architecture.md) → The design trial |
+| D-170 | Figures and voter groups carry short names; what is measured, or who is in the group, stands in the description (the designer's comment of 2026-12-23; E41) | A long name does not fit a card and reads slowly | [screen](design/screen.md) |
+
+## After phase 1
+
+| ID | Decision | Why | Owner |
+|---|---|---|---|
+| D-171 | After phase 1, content comes in waves. Phase 1 is closed first, balance harness included; then come the repair of the budget's pressure, deeper taxes, and events, which are to become a big part of the game. The game stays at one term for now, with an end report (Q150, Q151, Q152, Q154) | Each wave must be measurable against a game that already presses | [content roadmap](content-roadmap.md) |
+| D-172 | The budget is to press through costs that grow by themselves, not through cliffs alone (Q153; the designer's leaning) | They press every turn and are closer to a real budget; a careful player never meets a cliff | [content roadmap](content-roadmap.md) |

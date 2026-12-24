@@ -2,6 +2,8 @@
 import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { App } from '../../App.tsx';
+// The page loads it in main.tsx; without it the spacing variables are undefined.
+import '../../theme.css';
 import { DESIGN } from './index.ts';
 
 test('a term is played on the board, from a new game to the election', async () => {

@@ -1,7 +1,7 @@
 # Stage 3: answers
 
-**Status:** rounds 1 and 2 (questions E8–E22) the review guide's round (E28–E35) and E36 to E40 were answered on 2026-12-23. Their outcomes are D-130 to D-144, D-152, D-159 to D-167 and D-169. E23 to E27 were asked and answered in `plan.md`.
-**Related:** `questions.md` (the open questions, the choices Claude takes, the cautions and the research), `../../docs/design/screen.md` (the spec the answers went into), `../../docs/decisions.md` (the outcomes), `../../docs/roadmap.md` (stages).
+**Status:** rounds 1 and 2 (questions E8–E22) the review guide's round (E28–E35) and E36 to E40 were answered on 2026-12-23, and round 6 (E41) and round 7 (E42 to E44) on 2026-12-24. Their outcomes are D-130 to D-144, D-152, D-159 to D-167, D-169 and D-170. E23 to E27 were asked and answered in `plan.md`.
+**Related:** `questions.md` (the choices Claude takes, the cautions and the research), `../../docs/design/screen.md` (the spec the answers went into), `../../docs/decisions.md` (the outcomes), `../../docs/roadmap.md` (stages).
 
 Temporary file. The folder is deleted when the designer closes stage 3, after the item-by-item sweep. Each question stands word for word as it was asked, followed by its answer and outcome.
 
@@ -400,3 +400,55 @@ Recommendation and default: **a**. If the next games feel too easy, c is the rea
 **Answer:** default (a)
 
 **Outcome:** the debt crisis's thresholds stay; the pressure of the budget is watched in the designer's next games and in the balance runs (stage 5). D-087 stays, with its reason brought up to date; owned by `docs/design/budget.md` (The debt crisis).
+
+## Round 6, asked 2026-12-23: short names for the voter groups (question E41)
+
+Answered on 2026-12-24. The designer's words: "E41. Default".
+
+**E41. Should the voter groups get short names too?** You asked for short names for the figures ("Crime" in place of "Registered crimes per 100,000 people aged 14 and over") and they are built. The eight voter groups were not part of that request, so they are untouched. Five of them are longer than they need to be on a narrow card.
+
+- **(a) Shorten them (default).** Proposed: Pensioners (unchanged), Private employees (now "Employees of private firms"), Public employees (now "Public-service employees"), Business owners (now "Business owners and the self-employed"), Out of work (now "People out of work"), Low income, Middle income, High income (now each with "third"). The old wording moves to the group's description, as it did for the figures. Use this if the cards should read at a glance.
+- **(b) Leave them.** Use this if "the self-employed" and "third" must stay in view, because the short form hides who is in the group.
+
+Recommendation: (a), with one caution. "Business owners" drops the self-employed from the name, though they stay in the group; if that bothers you, say "Self-employed and owners" instead. Policy names are already short and stay.
+
+**Answer:** default (a)
+
+**Outcome:** built on 2026-12-24. The groups are named Pensioners, Private employees, Public employees, Business owners, Out of work, Low income, Middle income and High income in `data/hungary/voters.yaml`. A voter group has no description field in the file format, so the old wording went into the `description` of each group's approval figure in `data/hungary/variables.yaml`. Those figures are now named "Approval of private employees", "Approval of public employees", "Approval of business owners", "Approval of people out of work" (unchanged) and "Approval of the low income group", the same for middle and high. The short wording is Claude's; the designer corrects it in those two files. `npm run check` passed after the edit (40 test files, 323 tests). D-170, owned by `docs/design/screen.md`.
+
+## Round 7, asked 2026-12-24: what keeping two designs leaves open (questions E42–E44)
+
+Answered on 2026-12-24. The designer's words: "E42 to E44 defaults".
+
+**E42. What happens to the classic screen?** You decided to keep `control` and `board` side by side and to choose later [question 150: the screen will change a lot anyway as content is added]. The classic screen is the third one, the plain first version. Most of the screen's browser tests run on it, and both designs reuse its parts (the detail panel, the chart, the cause bars).
+
+- **(a) Keep it as the plain base (default).** Nothing changes. It costs nothing while no screen work is done, which is the case for the balance harness. Use this for now.
+- **(b) Delete it now.** Its four pages go, and the six browser tests that play on them move to one of the two designs. That is a refactor with nothing to show for it on screen. Use this only if a third look in the list bothers you.
+
+Recommendation: (a). The real cost of two designs comes later: from wave A on, every new piece of screen is built twice, three times with classic. I would ask you to choose one before the first wave's screen work is built.
+
+**Answer:** default (a)
+
+**Outcome:** the classic screen stays as the plain base, and nothing is built. Decision D-168 already covers it, so it gets no new row.
+
+**E43. May the workflow keep a picture of a failed browser test?** The first run of the checks on GitHub failed on one test of the design `board`: a click on a policy card's name was blocked by the strip at the top, after the card had kept moving for over a second. It passes on the desktop, and four attempts to reproduce it here failed, so the cause is not found. While the check fails, nothing is published.
+
+- **(a) Add one step to the workflow that uploads the test's screenshot when a test fails (default).** Vitest already takes the picture. The step uses GitHub's own `actions/upload-artifact`, and only `.github/workflows/check.yml` changes. You push, I read the picture, and the fix follows the evidence. Use this to find the cause.
+- **(b) Leave it red for now.** The public link stays off. Use this if the link does not matter until a design is chosen.
+
+Recommendation: (a). I would not change the test or the design on a guess.
+
+**Answer:** default (a)
+
+**Outcome:** built on 2026-12-24. `.github/workflows/check.yml` has a step after `npm run check` that runs only when a step failed and uploads `.vitest/attachments`, where Vitest saves the picture of a failed browser test, with `actions/upload-artifact@v7` as the artifact `failed-browser-tests`. Unverified until the next push: that the pictures arrive. A routine engineering choice, so no decision row; described in `../../docs/architecture.md` → Tooling.
+
+**E44. Should both designs get a code review now?** The review was planned for the one design that is kept, so neither `control` nor `board` has had one; both are checked by screenshots, one played turn and one short browser test each. Both are now on `main` and stay for a while.
+
+- **(a) Review both now (default):** one reviewer per design, findings fixed or justified. Use this since they stay.
+- **(b) Wait until one is chosen.** Use this if the choice is likely before the first wave. The loser's review would be wasted.
+
+Recommendation: (a). The failed test on GitHub is in one of them, and a review may also find its cause.
+
+**Answer:** default (a)
+
+**Outcome:** both designs are being code-reviewed on 2026-12-24. `control`: one blocking finding (a bar drawn for causes written "almost nothing") and five that should be fixed; the fixes are being applied. `board`: the review is still running.

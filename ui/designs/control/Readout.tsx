@@ -9,7 +9,7 @@ import styles from './Readout.module.css';
 export function Readout({ value, unit }: { value: number; unit: string }): ReactElement {
   const [number, ...rest] = formatFigure(value, unit).split(' ');
   return (
-    <span className={styles.readout}>
+    <span>
       <span className={styles.number}>{number}</span>
       {rest.length > 0 && <span className={styles.unit}> {rest.join(' ')}</span>}
     </span>

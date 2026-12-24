@@ -95,6 +95,10 @@ function Piece(props: {
       onPointerDownCapture={({ pointerType }) => {
         onlyNames.current = pointerType === 'touch' && !isNamed;
       }}
+      // A touch that turns into a scroll sends no click, and must not silence a later Enter key.
+      onPointerCancel={() => {
+        onlyNames.current = false;
+      }}
       onClick={() => {
         if (opens !== null && !onlyNames.current) onShow(opens);
         onlyNames.current = false;

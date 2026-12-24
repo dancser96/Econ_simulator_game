@@ -4,34 +4,35 @@ layers:
     name: Livelihood
     groups:
       - { id: pensioners, name: Pensioners, approval: approval_pensioners }
-      - { id: private_employees, name: Employees of private firms, approval: approval_private }
-      - { id: public_employees, name: Public-service employees, approval: approval_public }
+      - { id: private_employees, name: Private employees, approval: approval_private }
+      - { id: public_employees, name: Public employees, approval: approval_public }
       - id: business_owners
-        name: Business owners and the self-employed
+        name: Business owners
         approval: approval_business
-      - { id: out_of_work, name: People out of work, approval: approval_out_of_work }
+      - { id: out_of_work, name: Out of work, approval: approval_out_of_work }
   - id: income
     name: Income
     groups:
-      - { id: low_income, name: Low income third, approval: approval_low_income }
-      - { id: middle_income, name: Middle income third, approval: approval_middle_income }
-      - { id: high_income, name: High income third, approval: approval_high_income }
+      - { id: low_income, name: Low income, approval: approval_low_income }
+      - { id: middle_income, name: Middle income, approval: approval_middle_income }
+      - { id: high_income, name: High income, approval: approval_high_income }
 
-# Percent of adults, 2025. The split of each group by income is an estimate, fitted to official
+# Percent of adults, 2025. Low income is the lower 60% of adults by household income, middle the
+# next 30% and high the top 10%. The split of each group by income is an estimate, fitted to official
 # income and labour figures (docs/design/voters.md, Evidence).
 combinations:
-  - { groups: [pensioners, low_income], share: 12.1 }
-  - { groups: [pensioners, middle_income], share: 9.1 }
-  - { groups: [pensioners, high_income], share: 6.1 }
-  - { groups: [private_employees, low_income], share: 9.3 }
-  - { groups: [private_employees, middle_income], share: 13.7 }
-  - { groups: [private_employees, high_income], share: 13.3 }
-  - { groups: [public_employees, low_income], share: 3.7 }
-  - { groups: [public_employees, middle_income], share: 5.4 }
-  - { groups: [public_employees, high_income], share: 5.3 }
-  - { groups: [business_owners, low_income], share: 1.2 }
-  - { groups: [business_owners, middle_income], share: 1.9 }
-  - { groups: [business_owners, high_income], share: 4.5 }
-  - { groups: [out_of_work, low_income], share: 7.0 }
-  - { groups: [out_of_work, middle_income], share: 3.2 }
-  - { groups: [out_of_work, high_income], share: 4.2 }
+  - { groups: [pensioners, low_income], share: 19.6 }
+  - { groups: [pensioners, middle_income], share: 6.4 }
+  - { groups: [pensioners, high_income], share: 1.3 }
+  - { groups: [private_employees, low_income], share: 20.1 }
+  - { groups: [private_employees, middle_income], share: 12.9 }
+  - { groups: [private_employees, high_income], share: 3.3 }
+  - { groups: [public_employees, low_income], share: 8.0 }
+  - { groups: [public_employees, middle_income], share: 5.1 }
+  - { groups: [public_employees, high_income], share: 1.3 }
+  - { groups: [business_owners, low_income], share: 2.7 }
+  - { groups: [business_owners, middle_income], share: 2.7 }
+  - { groups: [business_owners, high_income], share: 2.2 }
+  - { groups: [out_of_work, low_income], share: 9.6 }
+  - { groups: [out_of_work, middle_income], share: 2.9 }
+  - { groups: [out_of_work, high_income], share: 1.9 }

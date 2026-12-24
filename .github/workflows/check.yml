@@ -30,6 +30,16 @@ jobs:
 
       - run: npm run check
 
+      # Vitest saves a picture of the page when a browser test fails; keep it, since such a failure
+      # may not happen on the desktop. The folder's name starts with a dot, hence the last line.
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: failed-browser-tests
+          path: .vitest/attachments
+          if-no-files-found: ignore
+          include-hidden-files: true
+
       # Full version on purpose: setup-uv publishes no moving `v10` tag, so `@v10` would not resolve.
       # No cache: the repo has no uv.lock or pyproject.toml to key it on, and the only download is
       # one small linter.

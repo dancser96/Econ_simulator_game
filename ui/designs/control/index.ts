@@ -1,4 +1,4 @@
-/** The control room: a dark board of tiles, meters and warning lights. */
+/** The control room: a slate board of tiles, meters and warning lights. */
 import type { Design } from '../../designs.ts';
 import './control.css';
 import { ElectionPage } from './ElectionPage.tsx';

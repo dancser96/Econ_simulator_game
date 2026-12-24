@@ -44,7 +44,7 @@ export function PolicyFader(props: {
       >
         −
       </StepButton>
-      <div className={styles.middle}>
+      <div>
         <span className={styles.track}>
           <Scale current={current} planned={planned} reach={reach} top={top} />
           <input

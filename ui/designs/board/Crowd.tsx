@@ -1,5 +1,6 @@
 /** One hundred small figures, as many of them filled as percent of the vote, in two halves. */
 import type { CSSProperties, ReactElement } from 'react';
+import { hasWon } from '../../../sim/election.ts';
 import styles from './Crowd.module.css';
 
 const HALF = 50;
@@ -7,7 +8,9 @@ const HALF = 50;
 /** The crowd for a vote share of 0–1; `reveal` fills it one by one. The text beside it says the share. */
 export function Crowd(props: { voteShare: number; reveal?: boolean }): ReactElement {
   const { voteShare, reveal = false } = props;
-  const votes = Math.round(voteShare * 100);
+  // Rounding alone would show a win of 50.3% as 50 figures, which do not pass the line.
+  const rounded = Math.round(voteShare * 100);
+  const votes = hasWon(voteShare) ? Math.max(rounded, HALF + 1) : Math.min(rounded, HALF);
   return (
     <div className={reveal ? styles.reveal : styles.crowd} aria-hidden="true">
       <Half first={0} votes={votes} />

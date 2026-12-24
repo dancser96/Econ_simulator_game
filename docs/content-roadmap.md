@@ -1,15 +1,17 @@
 # Content roadmap
 
-**Status:** a proposal from the research of 2026-12-23. Nothing in it is decided or built, and every ordering is there for the designer to change. The evidence behind each candidate stays in the four research files until that candidate is authored into a design spec.
+**Status:** the direction was decided on 2026-12-24 (questions 150 to 154; D-171 and D-172 in the [decision log](decisions.md)). Which items each wave holds, and every number, is still open and is asked when that wave is designed. Nothing of it is built. The evidence behind each candidate stays in the four research files until that candidate is authored into a design spec.
 **Related:** [roadmap](roadmap.md) (phases and the backlog), [design specs](design/README.md), [decision log](decisions.md). Research: [1, public finance](../worknotes/content-roadmap/research-1-public-finance.md), [2, economy and society](../worknotes/content-roadmap/research-2-economy-society.md), [3, shocks and events](../worknotes/content-roadmap/research-3-shocks-events.md), [4, voters and design practice](../worknotes/content-roadmap/research-4-voters-design.md).
 
 ## The verdict
 
-1. **First repair the pressure, then add content.** The budget hardly presses today, and a late gift wins votes at once. New levers on top would hide both problems.
-2. **Then deepen taxes** (wave B): cheap, evidenced in several countries, and it is what makes this game different.
-3. **Then let things happen** (wave C): events and hard choices. This needs new engine logic, and it brings most of the surprise and replay value.
-4. **Spending with a slow payoff, debt and money, politics, and a second country** follow, in that order.
-5. **B or C second is the closest call.** The other two big choices are how hard the budget should press, and whether the game should look beyond one term. All three are under [The three choices that shape the rest](#the-three-choices-that-shape-the-rest).
+1. **Phase 1 is closed first,** balance harness included.
+2. **Then the budget's pressure is repaired** (wave A). The budget hardly presses today, and a late gift wins votes at once. New levers on top would hide both problems. The budget is to press through costs that grow by themselves, not through cliffs alone.
+3. **Then taxes get deeper** (wave B): cheap, evidenced in several countries, and it is what makes this game different.
+4. **Then things happen** (wave C): events and hard choices, which are to become a big part of the game.
+5. **The game stays at one term for now,** with an end report on what is left behind.
+
+The reasons, and the options not taken, are under [What the designer decided](#what-the-designer-decided). Waves D to G (spending with a slow payoff, debt and money, politics, a second country) are a proposed order, not a decided one.
 
 ## Where the game stands
 
@@ -20,7 +22,7 @@ One term in Hungary plays from start to election, with 12 policies, 20 simulated
 - **A cost for last-minute gifts.** In one test game, a 14th month of pension in the last turn added about 12 points of approval among pensioners (same place; measured before the inflation change and not repeated).
 - **Surprise.** Only growth abroad differs between two games.
 
-Phase 1 is not formally closed: the screen waits for the designer's choice and review, and the balance harness (stage 5) is not started.
+Phase 1 is not formally closed: the screen waits for the designer's review, and the balance harness (stage 5) is not built.
 
 ## How the order was chosen
 
@@ -70,7 +72,7 @@ Sources are numbered as in research file 4. Most are experienced designers' advi
 
 ### Before any wave: close phase 1
 
-- The designer picks a screen design and reviews stage 3.
+- The designer reviews stage 3. No design is picked now: `control` and `board` are kept side by side, because the screen will change a lot anyway as content is added (D-168).
 - The balance harness is built. Its first job is to **freeze one policy at a time** (R4-G4) and find the best result without it. A policy that costs nothing to lose is useless; one that costs a lot is too strong.
 - Without these runs, no wave can show that it helped.
 
@@ -80,18 +82,23 @@ Sources are numbered as in research file 4. Most are experienced designers' advi
 
 | Item | Kind | Fits today | Travels | Evidence |
 |---|---|---|---|---|
-| Outside deficit rule (the EU procedure is Hungary's version) | situation | partly: see the trap below | specific | R1-20, R3-19 |
-| Junk rating, an earlier cliff than the debt crisis | situation | yes | numbers | R1-17, R3-13 |
+| Pensions that grow by themselves, the main pressure | mechanic | no: new logic | numbers | R1-32 |
+| Outside deficit rule (the EU procedure is Hungary's version); a candidate | situation | partly: see the trap below | specific | R1-20, R3-19 |
+| Junk rating, an earlier cliff than the debt crisis; a candidate | situation | yes | numbers | R1-17, R3-13 |
 | Wear of office | outside driver and rows | yes | yes | R4-V6 |
 | Late gifts arrive late | build-up time on approval rows | yes, but reverses a decision | numbers | R4-V8 |
 | Voters get used to things | second, opposite rows | yes | numbers | R4-V3 |
 | "Still on its way" list | screen | screen only | yes | R4-G3 |
 | End report: the bill left to the next government | screen | small calculation | yes | R4-V8, R4-G4 |
 
+- **The main pressure is costs that grow by themselves** (D-172, a leaning of the designer). Two facts to weigh when the wave is designed:
+  1. The game already has a simple cost of this kind. Every spending line except interest grows by 1.5% a year on top of inflation, one number per scenario ([budget](design/budget.md) → "Spending keeps pace with a set trend"). The new part is growth rules that differ by line, such as pensions that follow prices and wages and the number of pensioners.
+  2. The research itself is cautious: "Over one term the drift is small but steady" (R1-32). Within one term it may not press hard by itself. The balance runs must show whether cliffs are needed as well.
+- **The two cliffs are candidates.** Whether the junk rating and the deficit rule join is asked when the wave is designed.
 - **The trap in the deficit rule.** A situation that is already on at the start has no effect until it switches off. Hungary starts with a deficit of 4.7% of GDP, above the 3% limit. As a plain situation the rule would therefore press on nothing, and would only reward getting out. That may be good enough: a prize for repair. A real penalty from turn 1 needs new logic.
 - **What it reverses.** Policies now move approval in full at once ([voters](design/voters.md)). Rows that fade also mean working out each group's starting approval again.
-- **What the engine needs:** nothing for most of it; the penalty above if wanted.
-- **What the balance run should show:** doing nothing loses on every path; a gift in turn 16 earns clearly less than the same gift in turn 12; at least one plan that repairs the budget wins.
+- **What the engine needs:** a growth rule per spending line, which is new logic with its own plan and approval; the penalty above if wanted. The rest needs nothing.
+- **What the balance run should show:** doing nothing loses on every path; a gift in turn 16 earns clearly less than the same gift in turn 12; at least one plan that repairs the budget wins; the growing costs press within 16 turns, or cliffs are needed too.
 - **Design slice:** the "still on its way" list and the end report.
 - **Strongest evidence:** governing parties lose about 2¼% of the vote a term, over 282 elections in 19 established democracies. The data end in the 1990s.
 - **Weakest evidence:** how long voters remember; the studies contradict each other. The cost of a junk rating ranges from 0.3 to 1.4 points of interest.
@@ -113,13 +120,15 @@ Sources are numbered as in research file 4. Most are experienced designers' advi
 - **The risk:** six more levers of a known kind, on top of twelve. They need a grouped tax page, and the wave should merge or drop something.
 - **What the engine needs:** nothing. Each new tax is taken out of "other revenue", so the starting totals stay the same.
 - **What the balance run should show:** no single tax is the answer in every game; two plans that raise the same money bring clearly different votes; enforcement is not free money.
-- **Design slice:** a tax page that shows who pays, by income third.
+- **Design slice:** a tax page that shows who pays, by income group.
 - **Strongest evidence:** enforcement. Hungary's online tills raised reported turnover by 23% at small shops and 0.9% at large ones; electronic invoices raised reported sales in Peru too (Peru seen only as an extract).
 - **Weakest evidence:** visibility. The toll study is sound, but nothing was found on Hungarian taxes, and the property-tax study cannot be used.
 
 ### Wave C: things happen
 
 **The new decision:** a problem you did not plan for, where every answer costs something.
+
+The designer wants events to become a big part of the game later, so this wave is a start, not the whole.
 
 | Item | Kind | Fits today | Travels | Evidence |
 |---|---|---|---|---|
@@ -158,7 +167,7 @@ Sources are numbered as in research file 4. Most are experienced designers' advi
 - **The plain problem:** many of these links need longer than 16 turns. In a one-term game a rational player ignores them. Two ways out:
   1. **An end report that values what is left behind.** Cheap, and it extends wave A's report.
   2. **A second term.** Stronger, but it needs ranges, voters and balance for 32 turns. It also brings retirement age and ageing into play.
-- **Suggested:** the first way now, the second as its own step.
+- **Decided for now:** one term, so the first way (D-171). A second term would be a step of its own.
 - **This is the largest wave.** It can be split: investment, training and waiting times first; the rest later.
 - **What the engine needs:** effects that add to yearly growth, for productivity. The full version of integrity needs effects whose strength depends on a third variable.
 - **What the balance run should show:** a plan that invests loses some votes now and leaves a visibly better country; cutting investment is tempting but not free; no loop of effects runs away.
@@ -218,26 +227,24 @@ Sources are numbered as in research file 4. Most are experienced designers' advi
 - **Evidence:** thin. The advice on contrast and the test are the research's own reasoning.
 - More under [Several countries on one engine](#several-countries-on-one-engine).
 
-## The three choices that shape the rest
+## What the designer decided
 
-1. **B or C second?**
-   - *Taxes first:* cheap, no new engine logic, and it deepens the differentiator. But it adds levers of a known kind.
-   - *Events first:* new logic and more to test. But it adds surprise and a reason to play again, and later waves reuse it.
-   - *Leaning:* taxes first, as long as the wave stays small and the tax page shows who pays. If wave A plays well but feels predictable, swap them.
-2. **How hard should the budget press, and with what?**
-   - *Cliffs* (deficit rule, junk rating): easy to read and cheap, but a careful player never meets them.
-   - *Costs that grow by themselves* (pensions, R1-32): press every turn, and are realistic, but need new logic.
-   - *Leaning:* cliffs first. Add growing pensions if the balance run shows the budget still does not bite.
-3. **One term or more?**
-   - *One term with an end report:* cheap, and keeps a game short.
-   - *A second term:* makes slow policies pay, but everything must be balanced for twice the length.
-   - *Leaning:* the end report first. Wave D shows whether it is enough.
+Answered on 2026-12-24 (D-171, D-172).
+
+1. **Taxes before events.** Wave B is cheap, needs no new engine logic and deepens the differentiator. The designer's note: events are to be a big part of the game later.
+   - *Not taken, events first:* more surprise and a reason to play again, but new logic and more to test. The recommendation the designer followed keeps one way back: swap the two if wave A plays well but every game feels the same.
+2. **The budget presses through costs that grow by themselves.** They press every turn and are closer to a real budget. This is a leaning ("probably"), and it needs new logic.
+   - *Not taken, cliffs alone* (deficit rule, junk rating): easy to read and cheap, but a careful player never meets them. They stay candidates in wave A.
+3. **One term for now, with an end report.** It is cheap and keeps a game short.
+   - *Not taken, a second term:* makes slow policies pay, but everything must be balanced for twice the length. Wave D shows whether the report is enough.
 
 ## Where the research argues for another order
 
+The order of waves A to C is decided. These points are for when a wave is designed.
+
 - **Pledges earlier.** File 4 puts them second, right after the repairs. They are a new kind of decision without a new variable, and need only small new logic.
 - **Events before taxes.** File 4 also puts events on existing variables before deeper public finance, because each new policy multiplies the rows to balance.
-- **Wave A presses more on votes than on the budget.** Wear of office and late gifts act on approval, the deficit rule starts without effect, and only the junk rating bites. Pensions that grow by themselves (R1-32) would press on the budget itself.
+- **Most of wave A still presses on votes.** Wear of office and late gifts act on approval, and the deficit rule starts without effect. Pensions that grow by themselves (R1-32), now in the wave, press on the budget itself, and so would the junk rating.
 - **Public investment earlier.** It heads file 2's list, fits today, and "cut now, pay later" is a budget decision. It could join A or B.
 - **The strike wave with wave C.** It uses the same mechanic, is well evidenced, and gives cuts a cost.
 - **Effects that depend on the state of the economy (R1-34) before D and E.** Slumps, money printing and the full version of integrity all need something of this kind. Building it once is cheaper.
@@ -275,7 +282,6 @@ Everything the research looked at that is not in a wave. **Leaning** is the rese
 | Budget reserve | policy | later, with events | R1-29 |
 | Mid-year freeze | policy | later, with the yearly budget | R1-30 |
 | Unpaid bills | variable, situation | early, as a situation | R1-31 |
-| Pensions that grow by themselves | mechanic | early among new mechanics | R1-32 |
 | How strongly the budget moves the economy | interaction | early among new mechanics | R1-34 |
 | Who gets the money matters | interaction | early, rough version | R1-35 |
 | The yearly budget | frame for events | early | R3-C3 |
