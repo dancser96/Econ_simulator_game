@@ -1,0 +1,65 @@
+.page {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: var(--space-4);
+  text-align: center;
+}
+
+.result {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.seed {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.again {
+  min-height: 2.75rem;
+  padding: 0 var(--space-5);
+  font: inherit;
+}
+
+/* Fixed columns, so that the tables below each other line up. */
+.table {
+  width: 100%;
+  margin-bottom: var(--space-4);
+  border-collapse: collapse;
+  table-layout: fixed;
+  overflow-wrap: break-word;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-1);
+  border-bottom: 1px solid var(--color-border);
+  text-align: right;
+  vertical-align: top;
+}
+
+.table th:first-child {
+  width: 34%;
+  text-align: left;
+}
+
+.table thead th {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.table tbody th {
+  font-weight: 400;
+}
+
+.note {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 40rem) {
+  .table {
+    font-size: 0.8rem;
+  }
+}

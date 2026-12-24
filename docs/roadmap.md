@@ -1,7 +1,7 @@
 # Roadmap
 
-**Status:** phase 1. Stages 0 and 1 are closed; stage 2's question rounds 1 to 7 are answered and round 8 is being written. The engine is built in a separate chat, on the designer's go. No open decision has an ID.
-**Related:** [docs index](README.md), [status](status.md), [design specs](design/README.md), [decision log](decisions.md), `../CLAUDE.md` (working rules and the phase 1 scope line).
+**Status:** phase 1. Stages 0, 1 and 2 are closed. Stage 3 (playable UI) is built, reviewed and handed over, with publishing folded into it, and waits for the designer's review; E41 and questions 150 to 154 are open. A trial of three designs, two of them in their second round, waits for the designer's choice. What could follow phase 1 is proposed in the [content roadmap](content-roadmap.md). No open decision has an ID.
+**Related:** [docs index](README.md), [status](status.md), [content roadmap](content-roadmap.md), [design specs](design/README.md), [decision log](decisions.md), `../CLAUDE.md` (working rules and the phase 1 scope line).
 
 This file owns the phases, the stages of the current phase and their state, the open decisions, the backlog and the question numbering. The live plan of the stage being built is in `worknotes/`; it is deleted when the stage closes.
 
@@ -12,7 +12,7 @@ A phase is the longest planning window. It ends in a version worth playing, and 
 | # | Phase | Scope | State |
 |---|---|---|---|
 | 1 | First version | The scope line in `../CLAUDE.md`: one term in Hungary, with the budget felt every turn | In progress |
-| 2 | Not named yet | So far: response shapes per variable. The rest is chosen from the backlog when phase 1 is fun to play | Not started |
+| 2 | Not named yet | So far: response shapes per variable. The rest is chosen from the backlog and from the proposed waves in the [content roadmap](content-roadmap.md) when phase 1 is fun to play | Not started |
 | 3+ | Not defined | Chosen from the backlog | Not started |
 
 ## Stages of phase 1
@@ -23,26 +23,42 @@ Each stage is a major step: it starts wide, has a plan the designer approves, an
 |---|---|---|---|
 | 0 | Design questions | Answers on turn and term length, budget and political capital, how voter groups form and vote, how effects combine and how delays work, win/lose conditions | Done |
 | 1 | Foundations | `CLAUDE.md` updated from the answers, the doc set including `docs/design/`, the repo structure, Node.js and uv installed, the two hooks | Done |
-| 2 | Sim core | Data schema, validator, phase 1 data, sim logic, tests, headless runner, the check workflow on GitHub, an architecture doc | Rounds 1 to 7 answered; round 8 (from question 90: the group shares, what each group cares about, what the situations do) is being written in the content chat. The engine is built in a separate chat that starts from `worknotes/handovers/stage-2-engine.md` on the designer's go. Open questions in `worknotes/stage-2/questions.md`, settled rounds in `worknotes/stage-2/answers.md` |
-| 3 | Playable UI | The minimal UI of the scope line | Not started |
-| 4 | Deployment | GitHub Actions publishing `main` to GitHub Pages | Not started |
+| 2 | Sim core | Data schema, validator, phase 1 data, sim logic, tests, headless runner, the check workflow on GitHub, an architecture doc | Done |
+| 3 | Playable UI | The minimal UI of the scope line, and GitHub Actions publishing `main` to GitHub Pages | Built from the approved plan (`worknotes/stage-3/plan.md`): a full term plays in the browser, with the rules in [screen](design/screen.md). Reviewed by independent reviews and a play-through in a real browser, and handed over with `worknotes/stage-3/review-guide.md`; it waits for the designer's review. E28 to E40 are answered with their defaults and built. Added since: inflation wears the debt away (D-167) and raises the interest rate on it (D-169), short names for the figures, and a temporary trial of designs (D-168): the classic screen, `control` and `board`. The second round of `control` and `board` is built, and the designer picks one. The publishing job has never run |
+| 4 | Deployment | Nothing of its own | Folded into stage 3 (E20, [screen](design/screen.md) → Publishing) |
 | 5 | Balance harness | Python harness that calls the headless runner, with one example analysis | Not started |
 
-**Stage 2 runs on two tracks (D-033).** The content rounds go on: variables, then policies, voter groups, situations and effects. The engine is built in a chat of its own, which starts from `worknotes/handovers/stage-2-engine.md` on the designer's go. It is built and tested against a tiny made-up dataset with obviously fake names, and real data is added as each content round closes.
+**Stage 2 ran on two tracks (D-033).** The content rounds settled variables, policies, voter groups, situations and effects. The engine was built in a chat of its own, against a tiny made-up dataset with obviously fake names, Toyland. Hungary's data files were written as the content rounds closed, and the loader checks them (D-110).
 
-**Carried into the stage 2 plan.** The packages `yaml` 2.9.1, `csv-parse` 7.0.3 and `zod` 4.6.7 (D-045); before `zod` is installed, check that one of its errors can be traced back to a line in the YAML file, and if that is awkward, drop `zod` and tell the designer. A third kind of variable next to ordinary and accounting ones: external, with values from the scenario file (D-035), stored as an index (D-048). The do-nothing test no longer expects still figures (D-035). The seeded generator is used once, at the start of a game, for the draw of the path of growth abroad (D-047). The engine starts with a history of policy levels, so a change from before the game keeps arriving (D-049). The effects file has the column `instant_share` (D-057): a value outside 0–1 is a load error, a share on a row with no lag and no phase-in gets a warning, and two rows for one source and target stay allowed, with a warning only when they are identical. A test checks that every turn of the first year is the same on all four paths of growth abroad (D-059). Spending grows by a set yearly trend, added a little every turn, on every line except interest; effects read the level without the trend (D-063, D-076). Each tax's collected share is a variable moved by ordinary effect rows (D-069), and tax revenue multiplies the rate, that variable and the base. The political-capital cost of a change is one small function whose numbers (the unit, the prices per policy for raising and lowering, the pension prices) come from the data (D-082). Each voter group's approval is an ordinary variable moved by ordinary effect rows (D-080). Voters are two layers, and the vote count runs over fifteen combination shares and eight approval variables (D-083). The three situations are the debt crisis, triggered by the debt, the doctor shortage, triggered by doctors per 10,000, and the export slump, triggered by the outside driver, growth abroad (D-084). A policy may have no cost and no revenue (D-068). Engineering choices, reported and not asked: the seeded random generator, how a phase-in builds up, the save format, the order of events inside a turn, the formula of each curve and of the approval-to-vote mapping. The design specs list each under "Open". The first test removes the "pass when there are no tests" flag from the `test` command in `package.json`. From the stage 1 code review: `sim/` gets its own type-check settings without browser and Node types; the headless runner lives outside `sim/`, and its folder is added to the type check and to the test folders in `vite.config.ts`, which stay an explicit list so that nothing under `Democracy_4/` can be picked up as a test; the return-type and doc-comment rules are extended to functions inside a name-to-function map.
+**The effect rows** were written in three rounds, all answered.
+1. Round 10: the economy's core, with the three taxes and the minimum wage. The rows are in [economy](design/economy.md).
+2. Round 11: the eight spending levers, with their capacities and outcomes, in the same spec.
+3. Round 12: the approval rows ([voters](design/voters.md)), the interest rule and the debt crisis ([budget](design/budget.md)), the export slump and the doctor shortage ([scenario](design/scenario.md)).
 
-**Carried into the stage 3 plan.** Claude's proposal of a "what moved this number" list in the UI. Lint rules for React and tests that run in a browser.
+**Carried into the stage 3 plan.** The layout of the share of GDP next to every spending lever, every tax's revenue and the two totals (D-043; a smaller second figure, [screen](design/screen.md)). Claude's proposal of a "what moved this number" list in the UI, now decided (D-139, [screen](design/screen.md)); the engine already records what every effect row added each turn. Lint rules for React and tests that run in a browser (packages allowed, D-143). The save module: the game state is plain data that survives a round trip through JSON (D-100); what a save holds is decided in [screen](design/screen.md). The loader now also runs in a real browser: the page loads its scenario with it, and the browser tests cover that.
+
+**Carried into the stage 5 plan.** A warning for a loop of effects whose combined strength is one or more, as a few lines of numpy on the effects file. A check for variables stuck at the end of their range, and many games in one process if one process per game is too slow. From the review of the runner: its CSV carries no seed and no path name, turn 0 is a row, the JSON names the scenario by its display name, and `data/` is found relative to the working directory. The test table of the economy's core ([economy](design/economy.md) → What the core rows do together: what the core should give after 16 turns) has not been repeated in the engine; that is a stage 5 item.
+
+**Observations for stage 5 and the playtests,** from the engine's test games and stage 3's play-through; one game each, unconfirmed. All but the "doing nothing" line and the line on the debt crisis below it are from before inflation wore the debt away (D-167) and have not been repeated:
+- Repairing the budget through taxes scored worse than doing nothing; small spending cuts avoided the debt crisis and still lost.
+- Late giveaways pay at once (a possible dominant strategy): a 14th month of pension in turn 16 added about 12 points of approval among pensioners.
+- Once the debt crisis starts, the interest bill rises by about 460 to 580 billion forint a turn. Nobody has won Hungary yet.
+- The top corporate tax rates bring almost nothing: after four years +24 billion forint at 30% against +196 at 15%.
+- Doing nothing, the debt crisis never starts, and the vote at the election is 45.3% (downturn path), 47.5% (slowdown), 49.6% (steady) and 51.6% (upswing), so on the upswing path doing nothing wins. Before D-167 the crisis came on every path; both sets of figures are in [budget](design/budget.md) → Inflation wears the debt away.
+- The debt crisis is now hard to reach even with large extra spending, so the budget presses much less than before D-167. Its thresholds stay for now (E40); watch whether the budget still presses enough. The figures are in [budget](design/budget.md) → The debt crisis.
+- In a quiet quarter the "This quarter" box lists very small moves. Watch in playtests whether that bothers; a smallest share of the range would be one more number to tune (D-161, [screen](design/screen.md)).
 
 ## Open decisions
 
 Decisions the designer has not made yet. An answered one becomes a row in the [decision log](decisions.md) and is deleted here. The next ID is OD-05.
 
-None at the moment. The questions of the current round are in `worknotes/stage-2/questions.md`; each spec in [design/](design/README.md) lists what it still has open.
+None at the moment. Each spec in [design/](design/README.md) lists what it still has open.
 
 ## Backlog
 
 The wishlist for later phases. Nothing here is being built. Each item has a line of scope and its origin, and gets a phase when the designer assigns one. Only the first item is assigned so far.
+
+The researched candidates for new content (policies, variables, links, events) and a proposed order for them are in the [content roadmap](content-roadmap.md). It is a proposal: an item enters this backlog, or a phase, only when the designer picks it.
 
 ### From the designer's answers
 
@@ -52,31 +68,49 @@ The wishlist for later phases. Nothing here is being built. Each item has a line
 - **More flexible effect formulas.** More than a weight and a named curve: further curves, an effect whose strength depends on a third variable, or a small formula language of our own. A third-party formula library needs its own decision. From answers 16 and 23.
 - **Simulated individual voters.** Each voter belongs to several groups; household types for redistribution. From question 18, option b.
 - **Other endings.** Early endings (default, collapse of support) or a score. From answer 19.
+- **Spending out of income by income group.** How much of an extra forint a household spends differs by income: more at the bottom, less at the top. Phase 1 has one ratio for all take-home pay. From the designer's note on round 10's row 13.
 - **Richer political capital.** Not scoped yet. From answer 20.
 - **A random swing on election night.** A small random shift of the vote, its size in the data. Balance runs then need many seeds. From answer 34.
 - **Small random noise on variables each turn.** Some variables wobble a little each turn, its size in the data, so the world feels alive at some cost to reading causes. From answer 34.
-- **Money printing and inflation.** Important to the designer. Nominal money with inflation as a working variable, in place of phase 1's constant prices; it touches every money formula. Raised by the research, endorsed in answer 35.
-- **Growth effects.** A kind of effect that adds to its target's yearly growth and accumulates, so a policy could raise the growth rate for good. A second kind of memory in the engine next to the debt; it can run away. From answer 46.
+- **Money printing and inflation.** Important to the designer. The central bank finances the deficit and prices respond to it, with nominal money in place of phase 1's constant prices; it touches every money formula. One part is built: inflation wears the debt away (D-167). Raised by the research, endorsed in answer 35.
+- **Growth effects.** A kind of effect that adds to its target's yearly growth and accumulates, so a policy could raise the growth rate for good. A second kind of memory in the engine next to the debt; it can run away. Education's effect on long-run growth is the first candidate. From answer 46 and the designer's note on round 11.
 - **Changes already in law.** A dated list in the scenario file of changes that take effect during the game, announced to the player, who may reverse them at the usual political cost. From answer 47.
 - **A slow systemic rating under health and under education.** An underlying, slower-moving rating fed by infrastructure spending that pushes the visible variables; in the designer's words, "a underlying slower-moving 'systemic rating' that gets influenced by how much we are spending on infrastructure". From answers 54 and 55.
+- **Public works lower productivity over time.** A slow push from the public works scheme that wears productivity down the longer it is large. From answer 125.
 - **Spending lines that follow a variable of their own.** For example, pensions follow the share of pensioners, in place of one trend for spending. From answer 66.
 - **Variables that move a tax's collected share.** Enforcement and the hidden economy, next to the effect of the rate itself. From answer 67.
 - **A cost for major policies.** A separate political-capital cost for introducing or changing a major policy. From answer 82.
 - **Voters who get used to things.** Voters get used to an improvement, so that its lift on approval fades. From answer 85.
-- **Modelled turnout.** A group's turnout moves with how strongly it feels. From answer 86.
+- **Losses weigh more than gains.** Approval falls further for a worsening than it rises for an equal improvement; a new mechanic, because an effect row is symmetrical. From answer 136.
+- **Fiscal rules.** The constitutional debt rule and the EU's deficit procedure, with the deeper public-finance layer. From answer 145.
+- **Modelled turnout.** A group's turnout moves with how strongly it feels. Any adjustment of the groups' shares for who votes comes with it. From answers 86 and 97.
 
 ### From the kickoff scope line
 
 - **Events and dilemmas.** One-off happenings and forced choices on top of the variable network. Includes probability variables that set an event off, such as the designer's war example (answer 23).
 - **Deeper public-finance layer.** To be broken into items; the budget entries in this backlog are its first parts.
 - **More content.** More policies, voter groups, situations and variables than the phase 1 limits; other countries as further scenario files.
-- **Art polish.** Not scoped yet.
+- **Art polish.** Not scoped yet, and still not before phase 1 is fun to play. The design trial of stage 3 (D-168) is the designer's exception; it covers looks and layout only, with no pictures, no fonts from the web and no new package.
 - **Desktop release.** An Electron wrapper and Steam integration. The storage module is the only part prepared in phase 1.
+
+### Left out of phase 1's screen
+
+- **Network map.** A picture of the whole network of effects. From stage 3's question E17.
+- **Charts of causes over time.** A chart of every cause of a figure across the term; the notebook has them already. From question E17.
+- **News texts.** Written news stories about the quarter, in place of fixed sentences. From question E15.
+- **Taking a turn back.** An undo across turns; it would make political capital meaningless. From question E18.
+- **Several saves.** Named saves to list, open and delete, for comparing strategies. From question E18.
+- **Dark mode.** A second colour theme. From stage 3's cautions.
+- **Sound.** Not scoped yet. From stage 3's cautions.
+- **Tutorial.** A guided first game. From stage 3's cautions.
+- **Keyboard handling of the detail panel.** Escape closes it and the focus moves into it, as part of an accessibility pass before a wider release. From question E34 (D-165).
+- **Full election analysis.** The fifteen voter combinations and charts of the whole term on the election screen. From question E19.
 
 ### Raised by the research, not yet endorsed by the designer
 
 - **Fiscal goals the player picks at the start.** A few chosen goals plus a debt target, the pattern of The Fiscal Ship.
 - **Tax brackets.** Not scoped yet.
+- **Net earnings worked out from gross pay and the tax rules every turn.** Gross pay becomes the variable the economy moves, and net pay follows exactly; the natural base for brackets. Needs a new kind of formula in the engine. From answer 112.
 - **A credit-rating ladder.** Not scoped yet.
 - **A legislature that must pass the budget.** Not scoped yet.
 - **Policy choices with no order.** Named choices that each carry their own effects, next to ordered steps or levels. From Claude's recommendation on policy steps (D-056), confirmed in answer 60.
@@ -84,4 +118,4 @@ The wishlist for later phases. Nothing here is being built. Each item has a line
 
 ## Question numbering
 
-Questions are numbered across all rounds. Questions 1–10 set the ways of working, 11–26 were stage 0 and 27–30 stage 1; their outcomes are in the [decision log](decisions.md). Questions 31–43 are stage 2's first round, 44–59 its second, 60–64 its third and 65–70 its fourth (answered 2026-12-23, with the first part of the policies round). Questions 71–79 are its fifth round, answered 2026-12-23, with the second part of the policies round. Questions 80–86 are its sixth round, answered 2026-12-23, with the first part of the voter groups round. Questions 87–89 are its seventh round, answered 2026-12-23: the capital formula, how the voter groups fit together and the three situations. Its eighth round starts at question 90 and is being written. The engine chat numbers its own questions E1, E2 and so on, so that two chats never hand out the same number. Settled rounds are in `worknotes/stage-2/answers.md`, open ones in `worknotes/stage-2/questions.md`.
+Questions are numbered across all rounds. Questions 1–10 set the ways of working, 11–26 were stage 0 and 27–30 stage 1; their outcomes are in the [decision log](decisions.md). Questions 31–43 are stage 2's first round, 44–59 its second, 60–64 its third and 65–70 its fourth (answered 2026-12-23, with the first part of the policies round). Questions 71–79 are its fifth round, answered 2026-12-23, with the second part of the policies round. Questions 80–86 are its sixth round, answered 2026-12-23, with the first part of the voter groups round. Questions 87–89 are its seventh round, answered 2026-12-23: the capital formula, how the voter groups fit together and the three situations. Questions 90–97 are its eighth round, answered 2026-12-23: what each voter group cares about, where approval starts, what the three situations do, and the group shares. Questions 98–101 are its ninth round, answered 2026-12-23: the rule for starting approval, how far and how fast each tax's collected share falls, and the order of the remaining effect rows. Questions 102–116 are its tenth round, answered 2026-12-23: the economy's core. Questions 117–130 are its eleventh round: the eight spending levers. All were answered 2026-12-23. Questions 131–145 are its twelfth round: the approval rows, the vote curve, the interest rule and the three situations. Questions 146–148 are its second part: the redrafted rows, public employees and delays on approval rows. All were answered 2026-12-23. Question 149, on merging near-duplicate rows of the decision log, was answered the same day. Questions 150 to 154, asked 2026-12-23, are the content roadmap's questions of direction and are open (`worknotes/content-roadmap/questions.md`). The next free number is 155. The engine chat numbers its own questions E1, E2 and so on, so that two chats never hand out the same number; E1 to E7 are answered (D-095, D-101 to D-103, D-108, D-110, D-111). E8 to E21 are stage 3's first round, answered 2026-12-23 (D-130 to D-143, `worknotes/stage-3/answers.md`). E22 is its second round, answered 2026-12-23 (D-152, `worknotes/stage-3/answers.md`). E23 to E26 are the build plan's questions, answered 2026-12-23 (D-153 to D-156, `worknotes/stage-3/plan.md`). E27, on the spending levers' base year, was answered the same day (D-158). E28 to E35 were asked in the stage 3 review guide and answered 2026-12-23 (D-159 to D-166, `worknotes/stage-3/answers.md`). E36 and E37, on the new descriptions and the shape of the credit, were answered the same day with their defaults (`worknotes/stage-3/answers.md`). E38 to E40, on inflation and the debt, were answered the same day with their defaults (D-169, D-167 and D-087, `worknotes/stage-3/answers.md`). E41, on short names for the voter groups, was asked the same day and is open (`worknotes/stage-3/questions.md`). The next free engine question is E42. Stage 2's answers live in the specs under [design/](design/README.md) and in the [decision log](decisions.md).

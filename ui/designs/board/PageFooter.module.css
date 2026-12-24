@@ -1,0 +1,13 @@
+.edge {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.edge footer {
+  padding: var(--space-3) 0;
+}
+
+.edge p {
+  max-width: 48rem;
+}

@@ -1,0 +1,3 @@
+- { id: debt_panic, name: Debt panic, reads: debt_share, on_above: 85, off_below: 80, description: Lenders fear they will not be paid back. }
+- { id: bridge_shortage, name: Bridge shortage, reads: bridges, on_below: 40, off_above: 42, description: Too few bridges are safe to cross. }
+- { id: long_drizzle, name: Long drizzle, reads: weather_growth, on_below: 0, off_above: 1, description: The weather has turned against the fields. }

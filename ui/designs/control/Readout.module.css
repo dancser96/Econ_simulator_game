@@ -1,0 +1,37 @@
+.number,
+.delta {
+  font-family: var(--font-figures);
+  font-variant-numeric: tabular-nums;
+}
+
+.number {
+  letter-spacing: -0.03em;
+}
+
+.unit {
+  color: var(--color-text-muted);
+  font-size: max(0.55em, 0.72rem);
+  font-weight: 400;
+}
+
+/* Moves to the next line as a whole before it breaks. */
+.delta {
+  display: inline-block;
+  letter-spacing: -0.03em;
+}
+
+.still {
+  color: var(--color-text-muted);
+}
+
+.good {
+  color: var(--color-good);
+}
+
+.bad {
+  color: var(--color-bad);
+}
+
+.plain {
+  color: var(--color-neutral);
+}

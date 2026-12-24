@@ -1,0 +1,89 @@
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-radius: var(--radius-l);
+  background: #ffffff;
+  box-shadow: var(--shadow-rest);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-4);
+}
+
+.heading {
+  margin: 0 auto 0 0;
+  font-size: var(--text-l);
+}
+
+/* The row above the bars names their last pieces. */
+.top .total strong {
+  font-size: var(--text-s);
+}
+
+/* A row's text lines up with the bars; its highlight reaches a little further out. */
+.total {
+  width: fit-content;
+  margin: 2px calc(-1 * var(--space-2));
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-s);
+  font-size: var(--text-s);
+}
+
+.total button,
+.total strong {
+  font-weight: 600;
+}
+
+.top .total {
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+.total strong {
+  margin-left: var(--space-1);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.total small {
+  margin-left: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.interest,
+.deficit,
+.surplus {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-right: 6px;
+  border-radius: 4px;
+  vertical-align: -0.125rem;
+}
+
+.interest {
+  background: var(--pine);
+}
+
+.deficit {
+  background: repeating-linear-gradient(-45deg, #fff5f3 0 3px, #fbd5cf 3px 6px);
+  box-shadow: inset 0 0 0 1.5px var(--color-bad);
+}
+
+.surplus {
+  background: repeating-linear-gradient(-45deg, #f3fbf6 0 3px, #c9ebd7 3px 6px);
+  box-shadow: inset 0 0 0 1.5px var(--color-good);
+}
+
+@media (max-width: 40rem) {
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-3);
+  }
+}

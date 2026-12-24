@@ -1,0 +1,11 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+.bar a[aria-current='page'] {
+  font-weight: bold;
+}

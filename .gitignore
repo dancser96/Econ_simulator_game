@@ -5,6 +5,10 @@
 node_modules/
 dist/
 .vite/
+# Failure screenshots of the browser tests
+.vitest/
+# Files the Playwright MCP server writes while Claude clicks through the page
+.playwright-mcp/
 *.tsbuildinfo
 
 # Headless sim outputs (regenerate with the runner; don't version thousands of runs)

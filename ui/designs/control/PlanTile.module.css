@@ -1,0 +1,165 @@
+.tile,
+.empty {
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-panel);
+  border: 1px solid var(--color-amber);
+}
+
+.empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  background: none;
+  border: 1px dashed var(--color-other);
+}
+
+.empty p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.tile h2,
+.empty h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.tile h2 {
+  color: var(--color-amber);
+}
+
+.changes {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.changes th,
+.changes td {
+  padding: 0;
+  font-weight: 400;
+  text-align: right;
+  vertical-align: baseline;
+}
+
+.changes thead th {
+  padding-left: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+}
+
+.changes thead td {
+  text-align: left;
+}
+
+.changes tbody th,
+.changes tbody td[colspan] {
+  padding-left: var(--space-2);
+  text-align: left;
+}
+
+/* The colour of the policy's kind runs down the change; the total has none. */
+.changes tbody {
+  border-top: 1px solid var(--color-border);
+}
+
+.changes tbody[data-kind] > tr > :first-child {
+  border-left: 4px solid var(--color-kind);
+}
+
+.changes tbody > tr:first-child > * {
+  padding-top: var(--space-1);
+}
+
+.changes tbody > tr:last-child > * {
+  padding-bottom: var(--space-1);
+}
+
+.changes h3,
+.changes .total th {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.cost {
+  color: var(--color-amber);
+  font-family: var(--font-figures);
+  font-weight: 700;
+}
+
+.changes .money {
+  padding-left: var(--space-5);
+  white-space: nowrap;
+}
+
+.total .money {
+  font-weight: 700;
+}
+
+.pushes summary {
+  width: fit-content;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.pushes summary:hover {
+  color: var(--color-text);
+}
+
+/* The shared list, in as many columns as fit. */
+.pushes ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--space-1) var(--space-4);
+  margin: 0 0 var(--space-1);
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.note {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+/* No room for three columns: the name stands above its two prices. */
+@media (max-width: 40rem) {
+  .changes tr {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .changes tr > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .changes thead th:nth-child(2),
+  .changes .cost {
+    padding-left: calc(var(--space-2) + 4px);
+    text-align: left;
+  }
+
+  .changes tbody[data-kind] > tr:first-child {
+    border-left: 4px solid var(--color-kind);
+  }
+
+  .changes tbody[data-kind] > tr:first-child > :first-child {
+    border-left: 0;
+  }
+
+  .changes tbody[data-kind] .cost {
+    padding-left: var(--space-2);
+  }
+}
+
+@media (max-width: 48rem) {
+  .pushes summary {
+    padding: 0.6rem 0;
+  }
+}

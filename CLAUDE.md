@@ -10,8 +10,8 @@ Every session, local, remote or cloud, starts from this file. Keep it current.
 
 ## Current state
 
-- **Where we are:** phase 1, stage 2 (sim core): it runs in two chats. The content chat has question rounds 1 to 7 answered (the policies, the political-capital formula, the voter groups and the three situations are picked) and is writing round 8, from question 90; `/resume stage-2` continues it. The engine chat builds the sim core on the designer's go; `/resume stage-2-engine` starts it, and its questions are numbered E1, E2 and so on. Stage 1 (foundations) is closed. What is being worked on, what is next and the log of major changes: `docs/status.md`.
-- **Docs:** start at `docs/README.md`, the index. Phases, stages, open decisions, backlog and question numbering are in `docs/roadmap.md`. What the game does is in `docs/design/`. The reasons are in `docs/decisions.md`.
+- **Where we are:** phase 1, stage 3 (playable UI), the only open stage. It is built from its approved plan (`worknotes/stage-3/plan.md`; questions E8 to E35 are answered, and the screen's rules are in `docs/design/screen.md`): a full term plays in the browser from "New game" to the election, and the game saves itself. It waits for the designer's review (`worknotes/stage-3/review-guide.md`), and one question is open, E41 on short names for the voter groups (`worknotes/stage-3/questions.md`; E8 to E40 are answered, `worknotes/stage-3/answers.md`); its state is in `worknotes/handovers/stage-3.md`, and `/resume stage-3` continues it. Added on 2026-12-23 and waiting for the designer: inflation now wears the debt away and the interest rate follows inflation (`docs/design/budget.md`); Hungary's figures have short names; and a design trial offers two looks beside the first one (`npm run dev:classic`, `dev:control`, `dev:board`; `worknotes/stage-3/design-trial.md`), of which the designer picks one and the others are then deleted. The content that could follow phase 1 is researched and proposed in waves in `docs/content-roadmap.md`; nothing of it is decided or built, and its questions of direction, 150 to 154, are open (`worknotes/content-roadmap/questions.md`, beside the four research files). Stage 2 (sim core) was closed on 2026-12-23, after the sweep of its worknotes, which are deleted: the engine (loader, sim, headless runner, tests) runs on the made-up scenario Toyland and on Hungary, whose data files (`data/hungary/`) are written from all twelve content rounds, and the answers live in `docs/design/` and the decision log. The next free question numbers are 155 in the content series and E42 in the engine series. Nothing of stages 2 and 3 is committed yet. Stage 1 (foundations) is closed. What is being worked on, what is next and the log of major changes: `docs/status.md`.
+- **Docs:** start at `docs/README.md`, the index. Phases, stages, open decisions, backlog and question numbering are in `docs/roadmap.md`. What the game does is in `docs/design/`. How the code works is in `docs/architecture.md`. The reasons are in `docs/decisions.md`.
 - **Repo:** `dancser96/Econ_simulator_game`, public, so GitHub Pages is available on the free plan. Everything pushed is world-readable.
 - **Don't load `worknotes/` for context.** `/resume <topic>` loads a handover.
 
@@ -131,13 +131,15 @@ Applies to TypeScript and Python alike. "Doc comment" means a `/** ... */` comme
 - End every task by listing the changed files, so the designer knows what to commit.
 - **GitHub is the source of truth.** Sessions on a phone or in the cloud start from what is on GitHub.
 - Publish nothing to an external page or service unless the designer asks for it in that message.
-- **Deploy:** GitHub Actions publishes `main` to GitHub Pages on every push (stage 4).
+- **Deploy:** GitHub Actions publishes `main` to GitHub Pages on every push, once the checks pass (the `deploy` job in `.github/workflows/check.yml`). Unverified: it has not run yet. It fails until the repo's Settings → Pages → Source is set to "GitHub Actions". The page is a test link, not the "first public release" of the save-format rule, so saves may still break; that reading is Claude's and the designer has not confirmed it.
 - Keep the desktop awake while background agents or long runs are going.
 - **This file is the cross-device memory.** Claude's per-machine memory and `~/.claude` settings do not exist in cloud sessions.
 - How to connect from a phone or another laptop: `docs/remote-access.md`.
 - **Dev setup on the desktop** (installed 2026-12-19): Node.js 26.15.1 with npm 11.21.3, uv 0.14.0, and Python 3.14.11 managed by uv. Package versions are pinned exactly in `package.json`; TypeScript stays on 6.0.x until `typescript-eslint` accepts 7.
 - **Running Python:** on the desktop the names `python` and `python3` are Microsoft Store placeholders. Use `uv run <file>`, or `sh .claude/run_python.sh <file under .claude/>`, which also works in cloud sessions.
-- **After cloning:** `npm ci`. Then `npm run dev` serves the game, `npm run check` runs every check, and `npm run build` builds it.
+- **After cloning:** `npm ci`. Then `npm run dev` serves the game, `npm run check` runs every check, `npm run build` builds it, and `npm run sim -- --scenario toyland --seed 1 --out runs/x.csv` plays a game without the UI.
+- **Browser tests need Chrome.** `npm run check` runs the screen's tests in the installed Chrome, headless. On a machine without Chrome, such as a cloud session, `npm run test:node` runs every other test.
+- **Tests from Git Bash:** `cd /C/Games/...` with a capital `C`. From a lowercase drive letter every Vitest file fails with "Cannot read properties of undefined (reading 'config')". PowerShell and the VS Code terminal are not affected.
 
 ## Tech rules (fixed)
 
@@ -150,17 +152,17 @@ If one of these causes a serious problem, raise it before changing anything.
 - **Separation:** `sim/` is pure, deterministic simulation logic with no UI imports. `ui/` only displays things and sends player actions to the sim.
 - **Determinism:** one seeded random number generator, passed in. Same data, seed and actions give the same run. No `Math.random()` and no `Date.now()` inside `sim/`.
 - **Data-driven:** every rule, number and interaction lives in `data/`. Nothing of that kind is hard-coded.
-- **Data format:** human-editable, diff-friendly, loadable by both TypeScript and pandas. Entities (policies, variables, voter groups, situations) in YAML. Effects as a CSV edge list: `source, target, weight, curve, lag, phase_in, instant_share, notes`.
+- **Data format:** human-editable, diff-friendly, loadable by both TypeScript and pandas. Entities (policies, variables, voter groups, situations) in YAML. Effects as a CSV edge list: `source, target, weight, curve, threshold, lag, phase_in, instant_share, notes`. The formats are described in `docs/architecture.md`.
 - **Effects:** `curve` names one of a short list of shapes; phase 1 has no formula language. `lag` is how long nothing happens, and `phase_in` is how long the effect then takes to build up. `instant_share` is the part of the effect that arrives at once, ahead of both. Several effects on one variable add up, and the value is cut off at the ends of its range. Other ways to turn that sum into the value (log-odds, multiplying) come in phase 2.
 - **Turn length:** four turns a year in phase 1, with six a year planned. Turns per year is a data setting, and nothing in `sim/` assumes four.
 - **Calendar units:** data files give `lag` and `phase_in` in months, and costs and revenues per year. The sim converts with turns per year. A duration that is not a whole number of turns gets a warning on load.
 - **Validation on load:** a typo or unknown ID fails loudly with a message naming the file, the row and the bad value.
-- **Headless runner:** a command that runs the sim without the UI and writes JSON/CSV, e.g. `npm run sim -- --scenario x --turns 40 --seed 1 --out runs/x.json`.
+- **Headless runner:** a command that runs the sim without the UI and writes JSON/CSV, e.g. `npm run sim -- --scenario x --turns 16 --seed 1 --out runs/x.json`. It lives in `runner/`, because `sim/` reads no files.
 - **`balance/`:** Python (pandas, notebooks) that calls the headless runner and never reimplements sim logic. Purpose: thousands of simulated playthroughs to find dominant strategies and variables that explode or flatline.
 
 ## Scope line: phase 1
 
-Phase 1 is the first version. 12 policies (three taxes, eight spending levers, the minimum wage), 8 voter groups in two layers (five by livelihood, three by income third), 3 situations (debt crisis, doctor shortage, export slump), 19 simulated variables (16 plus the collected share of each tax) plus the eight approval variables, the six budget variables and one outside driver (growth abroad), and one full term ending in an election: four years of quarterly turns, 16 in all.
+Phase 1 is the first version. 12 policies (three taxes, eight spending levers, the minimum wage), 8 voter groups in two layers (five by livelihood, three by income third), 3 situations (debt crisis, doctor shortage, export slump), 20 simulated variables (16, the collected share of each tax and the interest rate on the debt) plus the eight approval variables, the six budget variables and two outside drivers (growth abroad and the usual pace of growth), and one full term ending in an election: four years of quarterly turns, 16 in all.
 
 Minimal UI: policy list with adjustable intensity, key stats, voter-group happiness, budget and political capital, a next-turn button, the election result.
 
@@ -184,17 +186,19 @@ The desktop PC has a git-ignored folder `Democracy_4/` holding the designer's pu
 
 ## Layout
 
-The first three exist. The others are created with their first file; the names are fixed so every session uses the same ones.
+The names are fixed so every session uses the same ones.
 
 ```
-ui/        React UI (a placeholder page so far)
-docs/      index, status, roadmap with the backlog, glossary, decision log, how-to guides
-           docs/design/ holds the game-design specs
+ui/        React UI: the game's one page, its saving and its tests (modules: docs/architecture.md)
+docs/      index, status, roadmap with the backlog, glossary, decision log, architecture,
+           how-to guides; docs/design/ holds the game-design specs
 worknotes/ temporary plans, question rounds and handovers (rules: worknotes/README.md)
-sim/       pure simulation logic (TypeScript, no UI imports)
-data/      YAML entities + CSV effects
-balance/   Python analysis that calls the headless runner
+sim/       pure simulation logic (TypeScript, no UI imports, reads no files)
+data/      one folder per scenario: YAML entities + CSV effects (data/toyland/ is test data)
+runner/    the headless runner: reads a scenario folder, plays a game, writes CSV or JSON
+balance/   Python analysis that calls the headless runner (so far one notebook, explore_run.ipynb)
 runs/      headless runner output (git-ignored)
+.github/   the workflow that runs every check on each push
 ```
 
 ## Tooling
@@ -207,10 +211,11 @@ Researched 2026-12-18. Little third-party tooling is worth installing; small ski
   - `.claude/hooks/keep_awake.py` keeps Windows awake for about an hour after the latest tool call. A closed laptop lid still sleeps the machine.
   - Neither hook has automated tests: both fail safe (a broken gate lets compaction through, a broken keep-awake changes nothing). Unverified: that Windows really stays awake (reading the request back needs administrator rights), that this editor obeys a held-back auto-compaction, and both hooks in a cloud session.
 - **`/efficiency`** runs `.claude/scripts/session_usage.py`: where the tokens went, by model, thread and subagent, at list prices copied from the designer's other project and not re-checked. The script is that project's file and is longer than the 300-line guide.
-- **Lint rules** in `eslint.config.js` make two tech rules errors: inside `sim/`, an import from `ui/` or React, and any use of `Math.random`, `Date.now`, `Date()`, `new Date()` or an import written as a function call. They catch mistakes, not deliberate evasion: `globalThis.Math.random()` passes.
+- **Lint rules** in `eslint.config.js` make two tech rules errors: inside `sim/`, an import from `ui/` or React, and any use of `Math.random`, `Date.now`, `Date()`, `new Date()` or an import written as a function call. Outside its tests, `sim/` may not use Node or browser APIs either; lint is the only guard there, not the type check (D-097, `docs/architecture.md` → Tooling). They catch mistakes, not deliberate evasion: `globalThis.Math.random()` passes.
 - **Now:** Explanatory output style, set in `.claude/settings.json`.
-- **Stage 2:** Anthropic's `typescript-lsp` plugin, so type errors show right after each edit. Local only; the type check and tests in CI stay the real gate.
-- **Stage 3:** Microsoft's Playwright MCP server, pinned to a fixed version, at project scope. Lets Claude click through the game before asking for a playtest.
+- **Stage 2:** Anthropic's `typescript-lsp` plugin, so type errors show right after each edit. Local only; the type check and tests in CI stay the real gate. The designer installs it (D-111): `npm install -g typescript-language-server typescript`, then `/plugin install typescript-lsp@claude-plugins-official`, then a new session.
+- **Check workflow:** `.github/workflows/check.yml` runs `npm ci`, `npm run check` and `npm run lint:py` on every push, and its `deploy` job then publishes `main`. Unverified: it has not run on GitHub yet, and neither has Chrome on GitHub's machines.
+- **Playwright MCP server:** Microsoft's, pinned to 0.0.88 in `.mcp.json`, at project scope. Lets Claude click through the game before asking for a playtest. Claude Code loads it when a session starts and asks for approval once. Unverified: the session that built stage 3 did not have it and drove Chrome with the `playwright` package from scratch scripts instead. If the server does not start on Windows, `cmd /c npx` as the command may be needed (also unverified). Its README suggests Microsoft's Playwright command-line tool for coding agents, because it puts less text into the model's context; the server stays the default.
 - **As needs appear:** a balance-run skill, an add-an-entity checklist, a hook that runs the data validator after edits under `data/`.
 - **Decided against:** large agent and skill collections, the GitHub MCP server, Chrome DevTools MCP, and plugins that duplicate built-ins.
 

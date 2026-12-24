@@ -1,0 +1,33 @@
+source,target,weight,curve,threshold,lag,phase_in,instant_share,notes
+cheese_tax,cheese_tax_share,-0.2,accelerating,,,12,,Tax rate to its collected share; the rise from before the game is still arriving
+cheese_tax,cheese_sales,-40,linear,,6,6,,A lag and a phase-in on one row; also still arriving at the start
+cheese_tax,approval_bakers,-20,linear,,,,,Policy to voters at once; feeds starting approval
+cheese_tax,approval_goatherds,-16,linear,,,6,0.5,Policy to voters with an instant share
+bridge_repairs,bridges,40,diminishing,,6,12,,Policy to variable; diminishing curve
+bridge_repairs,harvest,12,linear,,,,,First of two rows for one pair: the quick part
+bridge_repairs,harvest,30,linear,,12,12,,Second of two rows for one pair: the slow part
+bridge_repairs,approval_hill_folk,16,linear,,,,,A numeric spending lever to voters
+festival_days,grumpiness,-16,diminishing,,,6,0.5,A policy with named choices as a source; instant share
+festival_days,approval_lake_folk,14,linear,,,,,Named choices to voters
+nap_time,cold_ovens,6,accelerating,,,6,,A free policy to a variable; accelerating curve
+nap_time,approval_bakers,-8,threshold,40,,,,Threshold curve on a policy: nothing until 40 minutes
+nap_time,approval_goatherds,10,linear,,,,,A free policy to voters
+weather_abroad,harvest,250,linear,,,,,Outside driver to variable
+harvest,cheese_sales,400,linear,,,,,A variable to a tax base and so to a budget line
+harvest,cold_ovens,-20,linear,,6,6,,The delayed half of a legal loop with the next row
+cold_ovens,harvest,-60,linear,,,,,A loop with a delay; legal because the row above has a lag
+cold_ovens,grumpiness,30,linear,,,6,,Variable to variable with a phase-in
+bridges,harvest,60,diminishing,,6,,,A lag without a phase-in
+bridges,grumpiness,-20,linear,,,,,Several rows adding up on one target
+grumpiness,approval_bakers,-30,linear,,,,,Variable to voters
+grumpiness,approval_goatherds,-24,linear,,,,,Variable to voters for the second group
+grumpiness,approval_hill_folk,-30,linear,,,,,Variable to voters for the third group
+grumpiness,approval_lake_folk,-36,accelerating,,,,,Variable to voters on a curve that is not straight
+cold_ovens,approval_bakers,-24,threshold,12,,6,,Threshold curve on a variable with a phase-in
+debt_share,loan_rate,3,linear,,,12,,Budget to variable from a derived figure with a scale
+debt_panic,loan_rate,1.5,linear,,,6,0.5,A situation to the interest rate
+long_drizzle,harvest,-40,linear,,,6,,Situation to variable
+bridge_shortage,grumpiness,8,linear,,,,,A situation that acts at once
+loan_rate,harvest,-60,linear,,12,12,,A loop through the budget
+balance_share,approval_lake_folk,6,threshold,-5,,,,Threshold curve on a derived figure with a range below zero
+weather_growth,approval_goatherds,6,linear,,,,,Yearly growth of the outside driver as a source

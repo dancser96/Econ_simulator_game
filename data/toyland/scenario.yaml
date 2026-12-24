@@ -1,0 +1,30 @@
+# Toyland: a made-up country that exercises every part of the engine. No figure means anything.
+name: Toyland
+credit:
+  - text: Every figure here is made up.
+  - text: Toyland is a test country.
+start: "2026-01"
+share_of: harvest
+turns_per_year: 4
+term_years: 4
+capital: { start: 4, per_turn: 4, cap: 12, unit_share: 0.1 }
+vote_steepness: 1
+budget:
+  interest_rate: loan_rate
+  spending_trend: 1.5
+  other_revenue_follows: harvest
+# Growth of the weather index, % a year. The first year is the same on every path.
+paths:
+  - id: calm
+    chance: 0.4
+    growth: { weather_abroad: [1.0, 1.0, 1.2, 1.2] }
+  - id: sunny
+    chance: 0.2
+    growth: { weather_abroad: [1.0, 2.0, 2.6, 2.2] }
+  # Touches exactly zero in the third year and must never go below it.
+  - id: drizzle
+    chance: 0.25
+    growth: { weather_abroad: [1.0, 0.4, 0.0, 1.2] }
+  - id: hailstorm
+    chance: 0.15
+    growth: { weather_abroad: [1.0, -2.4, 1.4, 2.0] }

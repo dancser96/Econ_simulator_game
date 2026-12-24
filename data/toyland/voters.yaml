@@ -1,0 +1,17 @@
+layers:
+  - id: trade
+    name: Trade
+    groups:
+      - { id: bakers, name: Bakers, approval: approval_bakers }
+      - { id: goatherds, name: Goatherds, approval: approval_goatherds }
+  - id: home
+    name: Home
+    groups:
+      - { id: hill_folk, name: Hill folk, approval: approval_hill_folk }
+      - { id: lake_folk, name: Lake folk, approval: approval_lake_folk }
+# Percent of adults.
+combinations:
+  - { groups: [bakers, hill_folk], share: 30 }
+  - { groups: [bakers, lake_folk], share: 25 }
+  - { groups: [goatherds, hill_folk], share: 20 }
+  - { groups: [goatherds, lake_folk], share: 25 }

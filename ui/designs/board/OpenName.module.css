@@ -1,0 +1,53 @@
+.open {
+  display: inline;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.open::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: '';
+}
+
+/* The ring goes round the whole target, not round the words. */
+.open:focus-visible {
+  outline: 0;
+}
+
+.open:focus-visible::after {
+  border-radius: var(--radius-m);
+  outline: 3px solid var(--focus, var(--color-accent));
+  outline-offset: 1px;
+}
+
+.end {
+  white-space: nowrap;
+}
+
+.chevron {
+  width: 0.4em;
+  height: 0.66em;
+  margin-left: 0.4em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+  opacity: 0.55;
+  transition:
+    opacity var(--quick),
+    transform var(--quick);
+}
+
+[data-opens]:hover .chevron {
+  opacity: 1;
+  transform: translateX(2px);
+}

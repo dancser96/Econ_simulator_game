@@ -1,7 +1,7 @@
 # Turn and term
 
-**Status:** directions decided, including fixed steps for policy intensity and the formula for what a change costs in political capital. The amounts and prices of capital are starting values. The order of events inside a turn is open.
-**Related:** [design index](README.md), [effects.md](effects.md) (delays use the calendar units below), [voters.md](voters.md) (the election that ends the term), [decision log](../decisions.md).
+**Status:** directions decided, including fixed steps for policy intensity and the formula for what a change costs in political capital. The amounts and prices of capital are starting values. The order of events inside a turn is decided.
+**Related:** [design index](README.md), [effects.md](effects.md) (delays use the calendar units below), [voters.md](voters.md) (the election that ends the term), [decision log](../decisions.md), [architecture](../architecture.md) (how the engine does it).
 
 ## Decided
 
@@ -15,7 +15,11 @@
 - Durations (`lag`, `phase_in`) are written in months.
 - Costs and revenues are written per year.
 - The sim converts both with the turns-per-year setting.
-- A duration that is not a whole number of turns gets a warning on load. A multiple of six months fits both four and six turns a year.
+- A duration that is not a whole number of turns is rounded to the nearest turn, at least one if above zero, with a warning on load ([architecture](../architecture.md) → Months to turns). A multiple of six months fits both four and six turns a year.
+
+**Order of a turn**
+- Changes, outside drivers, effects (approval included), money, derived figures, situations, vote, new political capital ([architecture](../architecture.md) → The order of a turn).
+- An effect row that reads a budget figure, a derived figure or a situation reads its value from the previous turn.
 
 **Political capital**
 
@@ -28,7 +32,7 @@ Political capital limits how much the player can change in one turn.
 *The formula*
 1. Measure the move, x, in tenths of the policy's whole range. Two points of VAT are one tenth of its range (15–35%). The count restarts every turn and runs separately for each policy.
 2. The cost is the policy's price × x(x+1)/2. One, two, three and four tenths cost the price 1, 3, 6 and 10 times. A move smaller than a tenth costs less than the price.
-3. The unpopular direction (raising a tax, cutting spending) costs one and a half times as much. The minimum wage costs the same both ways.
+3. The unpopular direction (raising a tax, cutting spending) costs one and a half times as much; by the designer's rule it stays below double. The minimum wage costs the same both ways.
 4. The result is rounded up to a whole point, and no change costs less than 1.
 
 *The prices*
@@ -53,7 +57,7 @@ Political capital limits how much the player can change in one turn.
 | VAT, 6 points | 12 | 18, out of reach |
 | Personal income tax, 3 points | 3 | 5 |
 | Personal income tax, 6 points | 9 | 14, out of reach |
-| Corporate tax, 5 points | 3 | 5 |
+| Corporate tax, 5 points | 3; not possible from today's 9%, the lowest level is 5% | 5 |
 | Health, 1 step (100) | 1 | 1 |
 | Health, 3 steps (300) | 2 | 3 |
 | Health, 6 steps (600) | 5 | 7 |
@@ -76,8 +80,6 @@ In the [backlog](../roadmap.md): a separate cost for introducing or changing a m
 
 | Question | Decided in |
 |---|---|
-| The order of events inside a turn (player changes, money, effects, situations, approval) | Stage 2 plan |
-| How a duration that is not a whole number of turns is rounded, beyond the warning | Stage 2 plan |
 | Whether the starting values of political capital hold up: points per turn, cap, unit and the two prices of each policy | Tuned with the balance harness |
 
 ## Evidence

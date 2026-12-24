@@ -1,0 +1,11 @@
+.good {
+  color: var(--color-good);
+}
+
+.bad {
+  color: var(--color-bad);
+}
+
+.neutral {
+  color: var(--color-neutral);
+}

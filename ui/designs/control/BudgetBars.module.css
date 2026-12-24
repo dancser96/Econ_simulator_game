@@ -1,0 +1,157 @@
+.bar {
+  display: flex;
+  height: 2.5rem;
+}
+
+/* The looks of a piece, of its swatch in the line and of the legend. */
+.tax {
+  background: var(--color-tax);
+}
+
+.spending {
+  background: var(--color-spending);
+}
+
+.other {
+  background: var(--color-other);
+}
+
+.interest {
+  background: var(--color-amber);
+}
+
+.deficit {
+  background: repeating-linear-gradient(-45deg, var(--color-bad) 0 2px, transparent 2px 6px);
+}
+
+.surplus {
+  background: repeating-linear-gradient(-45deg, var(--color-good) 0 2px, transparent 2px 6px);
+}
+
+/*
+ * The name is written only where it fits. It stands beside an empty strut that is as high as the
+ * bar; where the piece is narrower than the longest word, the name wraps below the strut, out of
+ * sight.
+ */
+.piece {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  /* Still visible, and wide enough for the mouse, where the amount is tiny. */
+  min-width: 6px;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-right: 1px solid var(--color-panel);
+  border-radius: 0;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: width 200ms ease-out;
+}
+
+.piece::before {
+  width: 0;
+  height: 100%;
+  content: '';
+}
+
+.piece:focus-visible,
+.piece[data-shown='true'] {
+  z-index: 1;
+  outline: 2px solid var(--color-text);
+  outline-offset: 0;
+}
+
+.label {
+  display: flex;
+  flex: 1 1 min-content;
+  align-items: center;
+  min-width: min-content;
+  height: 100%;
+  padding: 0 0.35rem;
+  overflow: hidden;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.05;
+  text-align: left;
+}
+
+/* A name on stripes would not be readable: it gets a plate of its own. */
+.deficit .label,
+.surplus .label {
+  flex-grow: 0;
+  height: 1.1rem;
+  margin: auto;
+  color: var(--color-text);
+  background: var(--color-panel);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 2.25rem;
+  margin-top: var(--space-2);
+  padding: 0.35rem var(--space-3);
+  background: var(--color-well);
+  font-size: 0.9rem;
+}
+
+.line p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.line strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.45rem;
+  vertical-align: -0.08rem;
+}
+
+.steps {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .bar {
+    height: 2.75rem;
+  }
+
+  /* Three lines of text, so that the page does not jump from piece to piece. */
+  .line {
+    min-height: 4.6rem;
+  }
+
+  .steps {
+    display: flex;
+    flex: none;
+    gap: var(--space-1);
+  }
+
+  .steps button {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-other);
+    border-radius: 3px;
+    color: var(--color-text);
+    background: var(--color-raised);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece {
+    transition: none;
+  }
+}

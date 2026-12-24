@@ -1,0 +1,47 @@
+# Hungary, from January 2026. Rules and reasons: docs/design/. Weights: effects.csv.
+name: Hungary
+# KSH asks for this credit, with a working link when it is shown online (docs/design/scenario.md).
+credit:
+  - text: 'Source: HCSO / ksh.hu'
+    url: https://www.ksh.hu
+  - text: 'Further sources: Eurostat and the OECD.'
+start: '2026-01'
+# The screen shows money as a share of this variable too.
+share_of: gdp
+turns_per_year: 4
+term_years: 4
+capital: { start: 4, per_turn: 4, cap: 12, unit_share: 0.1 }
+# A gentle curve: near 50, one point of support is worth 1.4 points of vote.
+vote_steepness: 1
+budget:
+  interest_rate: interest_rate
+  spending_trend: 1.5
+  other_revenue_follows: gdp
+  # The debt is owed in forint of the day, so rising prices wear it away; delete the line to switch it off.
+  debt_eroded_by: inflation
+
+# Growth in % a year, 2026 to 2029. The first year is the same on every path.
+# growth_abroad: the steady path is the European Commission's Autumn 2026 forecast for the EU
+# (17 November 2026), with 2029 repeating 2028 as our own assumption. The other three are designed.
+# usual_pace: 1.5% every year on every path, the same as the spending trend.
+paths:
+  - id: steady
+    chance: 0.4
+    growth:
+      growth_abroad: [1.4, 1.4, 1.5, 1.5]
+      usual_pace: [1.5, 1.5, 1.5, 1.5]
+  - id: upswing
+    chance: 0.2
+    growth:
+      growth_abroad: [1.4, 2.2, 2.8, 2.4]
+      usual_pace: [1.5, 1.5, 1.5, 1.5]
+  - id: slowdown
+    chance: 0.25
+    growth:
+      growth_abroad: [1.4, 0.4, 0.0, 1.2]
+      usual_pace: [1.5, 1.5, 1.5, 1.5]
+  - id: downturn
+    chance: 0.15
+    growth:
+      growth_abroad: [1.4, -2.5, 1.5, 2.0]
+      usual_pace: [1.5, 1.5, 1.5, 1.5]

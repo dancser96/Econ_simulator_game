@@ -1,0 +1,71 @@
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-panel);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.label,
+.value,
+.small,
+.income {
+  display: block;
+}
+
+.label,
+.small,
+.income {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.country {
+  font-size: 1.125rem;
+}
+
+.next {
+  margin-left: auto;
+  min-height: 2.75rem;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: 6px;
+  color: var(--color-background);
+  background: var(--color-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* On a phone the strip stays low: three figures to a row, in small type. */
+@media (max-width: 40rem) {
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-1) var(--space-2);
+    padding: var(--space-2);
+    line-height: 1.2;
+  }
+
+  /* No room for the country's name. */
+  .country {
+    display: none;
+  }
+
+  .value {
+    font-size: 0.8rem;
+  }
+
+  .label,
+  .small,
+  .income {
+    font-size: 0.7rem;
+  }
+
+  .next {
+    margin: 0;
+    padding: 0 var(--space-2);
+  }
+}

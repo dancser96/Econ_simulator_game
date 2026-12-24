@@ -1,0 +1,37 @@
+# Every voter belongs to one group of each layer.
+layers:
+  - id: livelihood
+    name: Livelihood
+    groups:
+      - { id: pensioners, name: Pensioners, approval: approval_pensioners }
+      - { id: private_employees, name: Employees of private firms, approval: approval_private }
+      - { id: public_employees, name: Public-service employees, approval: approval_public }
+      - id: business_owners
+        name: Business owners and the self-employed
+        approval: approval_business
+      - { id: out_of_work, name: People out of work, approval: approval_out_of_work }
+  - id: income
+    name: Income
+    groups:
+      - { id: low_income, name: Low income third, approval: approval_low_income }
+      - { id: middle_income, name: Middle income third, approval: approval_middle_income }
+      - { id: high_income, name: High income third, approval: approval_high_income }
+
+# Percent of adults, 2025. The split of each group by income is an estimate, fitted to official
+# income and labour figures (docs/design/voters.md, Evidence).
+combinations:
+  - { groups: [pensioners, low_income], share: 12.1 }
+  - { groups: [pensioners, middle_income], share: 9.1 }
+  - { groups: [pensioners, high_income], share: 6.1 }
+  - { groups: [private_employees, low_income], share: 9.3 }
+  - { groups: [private_employees, middle_income], share: 13.7 }
+  - { groups: [private_employees, high_income], share: 13.3 }
+  - { groups: [public_employees, low_income], share: 3.7 }
+  - { groups: [public_employees, middle_income], share: 5.4 }
+  - { groups: [public_employees, high_income], share: 5.3 }
+  - { groups: [business_owners, low_income], share: 1.2 }
+  - { groups: [business_owners, middle_income], share: 1.9 }
+  - { groups: [business_owners, high_income], share: 4.5 }
+  - { groups: [out_of_work, low_income], share: 7.0 }
+  - { groups: [out_of_work, middle_income], share: 3.2 }
+  - { groups: [out_of_work, high_income], share: 4.2 }

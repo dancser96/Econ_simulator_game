@@ -1,0 +1,125 @@
+source,target,weight,curve,threshold,lag,phase_in,instant_share,notes
+growth_abroad,gdp,41900,linear,,,6,0.3,Row 1: 1% more growth abroad lifts GDP by 0.6% directly
+consumption,gdp,23700,linear,,,,,Row 2: 0.68 of each forint households spend; the rest is imports
+corporate_tax,gdp,-3300,linear,,12,24,,Row 3: one more point costs 0.15% of GDP
+gdp,net_earnings,156,linear,,6,12,,Row 4: 1% more GDP lifts pay by 0.4%
+unemployment,net_earnings,-65,diminishing,,6,12,,Row 5: one more point lowers pay by 1.6% near today's rate
+income_tax,net_earnings,-175.5,linear,,,,,Row 6: one more point takes 5.85 thousand forint a month
+minimum_wage,net_earnings,28,linear,,,6,,Row 7: one more point lifts average pay by 0.23%
+gdp,wage_bill,11350,linear,,6,12,,Row 8: twin of row 4
+unemployment,wage_bill,-4450,linear,,,,,Row 9: fewer people in work
+unemployment,wage_bill,-4730,diminishing,,6,12,,Row 10: twin of row 5 (lower pay)
+minimum_wage,wage_bill,2050,linear,,,6,,Row 11: twin of row 7
+gdp,consumption,17400,linear,,6,6,,Row 12: 1% more GDP lifts consumption by 0.5% on top of pay
+net_earnings,consumption,19200,linear,,,12,,Row 13: 0.89 of each extra forint of take-home pay is spent
+vat,consumption,-2600,linear,,,12,,Row 14: one more point lowers consumption by 0.3%
+gdp,profits,20000,linear,,,6,,Row 15: 1% more GDP lifts profits by 1.5%
+minimum_wage,profits,-550,linear,,,6,,Row 16: one more point costs owners 22 bn
+gdp,unemployment,-20,linear,,,12,,Row 17: 1% more GDP lowers unemployment by 0.25 points
+minimum_wage,unemployment,1.5,accelerating,,6,12,,Row 18: little today and more further up
+vat,inflation,11,linear,,,,,Row 19: one more point adds 0.55 points at once
+vat,inflation,-11,linear,,12,,,Row 20: takes row 19 away again after a year
+minimum_wage,inflation,3,linear,,,12,,Row 21: one more point adds up to 0.12 points
+minimum_wage,inflation,-3,linear,,12,12,,Row 22: takes row 21 away again over the next year
+minimum_wage,consumption,-760,linear,,,12,,Row 23: consumers pay most of a higher minimum wage through prices
+usual_pace,unemployment,20,linear,,,12,,Row 24: balances row 17 in quiet years
+usual_pace,net_earnings,233.7,linear,,6,12,,Row 25: with row 4 pay keeps up with the economy
+usual_pace,wage_bill,17000,linear,,6,12,,Row 26: as row 25 for the wage bill
+usual_pace,profits,-6660,linear,,,6,,Row 27: with row 15 profits grow as fast as the economy
+usual_pace,gdp,13000,linear,,,,,Row 28: the home-grown part of growth
+health,doctors,11,linear,,6,24,,S1: 100 bn more means 0.46 more doctors per 10 000
+doctors,good_health,9,linear,,6,12,,S2: one more doctor per 10 000 lifts the share by 0.3 points
+doctors,life_expectancy,2.6,linear,,12,24,,S3: one more doctor per 10 000 adds 0.09 years
+education,teachers_pay,48,linear,,,12,,S4: 100 bn more lifts relative pay by 2 points
+teachers_pay,pisa,15,linear,,12,24,,S5: three points of relative pay are worth one PISA point
+public_order,police,120,linear,,6,18,,S6: 100 bn more means 13 more officers per 100 000
+police,crime,-360,linear,,,12,,S7: ten more officers per 100 000 mean 18 fewer crimes
+unemployment,crime,550,linear,,,12,,S8: one more point adds 46 crimes per 100 000
+pensions,poverty,-1.5,diminishing,,,12,,S9: losing the 13th month adds 1.1 points and a 14th takes 0.4 off
+pensions,gini,-0.35,linear,,,12,,S10: one month lowers the Gini by 0.17
+pensions,consumption,855,linear,,,6,,S11: 0.9 of each forint is spent
+family_benefits,poverty,-4,linear,,,12,,S12: 100 bn lowers it by 0.22 points
+family_benefits,gini,-1.2,linear,,,12,,S13: 100 bn lowers the Gini by 0.07
+family_benefits,consumption,800,linear,,,6,,S14: 55% of the lever is cash and 0.8 of that is spent
+housing_support,housing_costs,-2,linear,,6,12,,S15: 100 bn lowers the rate by 0.5 points
+net_earnings,housing_costs,-6,linear,,,12,,S16: 1% more take-home pay lowers the rate by 0.07 points
+health,gdp,1300,linear,,,12,,S17: each forint adds 0.55 forint directly
+education,gdp,1070,linear,,,12,,S18: each forint adds 0.45 forint directly
+public_order,gdp,500,linear,,,12,,S19: as S17
+family_benefits,gdp,450,linear,,,12,,S20: the 45% of the lever that is services
+business_support,gdp,400,linear,,6,12,,S21: each forint adds 0.5 forint directly
+business_support,profits,320,linear,,,6,,S22: 0.4 of each forint stays with companies as profit
+public_works,unemployment,-1.8,linear,,,6,,S23: 100 bn lowers the rate by 0.6 points
+unemployment,poverty,5,linear,,,12,,S24: one more point adds 0.4 points
+net_earnings,poverty,-5,linear,,,12,,S25: 1% more take-home pay lowers it by 0.06 points
+income_tax,gini,-1.5,linear,,,12,,S26: one more point lowers the Gini by 0.05
+public_works,net_earnings,-14,linear,,6,12,,S27: cancels the pay rise that row 5 would bring
+public_works,wage_bill,-1020,linear,,6,12,,S27b: twin of S27
+minimum_wage,poverty,-1,accelerating,,,12,,S28: little at first; 43% to 60% lowers it by 0.9 points
+public_works,consumption,150,linear,,,6,,S30: 100 bn puts 50 bn more into household spending
+public_works,wage_bill,-430,linear,,,6,,S31: row 9 counts a public worker at an average wage
+vat,vat_collected,-0.094,accelerating,,,12,,Collected share of VAT: a higher rate is evaded more
+income_tax,income_tax_collected,-0.175,accelerating,,,12,,Collected share of the income tax
+corporate_tax,corporate_tax_collected,-0.178,linear,,,24,,Collected share of the corporate tax: the straight part
+corporate_tax,corporate_tax_collected,-0.063,accelerating,,,24,,Collected share of the corporate tax: the steepening part
+debt_share,interest_rate,6.4,linear,,,24,,Interest rule: one more point of GDP adds 0.08 points
+balance_share,interest_rate,-2.4,linear,,,24,,Interest rule: a balance better by one point of GDP takes 0.20 points off
+inflation,interest_rate,8.1,linear,,,24,,Interest rule: one more point of inflation adds 0.3 points (E38)
+debt_crisis,interest_rate,2,linear,,,12,,Debt crisis: the rate steps up by 2 points on top of the interest rule
+doctor_shortage,good_health,-1,linear,,,12,,Doctor shortage: 1.0 point off on top of S2
+export_slump,unemployment,1,linear,,,6,,Export slump: 1.0 point on top of row 17
+export_slump,profits,-500,linear,,,6,,Export slump: 500 bn on top of row 15
+pensions,approval_pensioners,24,linear,,,,,A1: +12 for each extra month
+doctors,approval_pensioners,20,linear,,,,,A2: +0.7 per doctor per 10 000
+good_health,approval_pensioners,20,linear,,,,,A3: +0.9 per point
+inflation,approval_pensioners,-54,linear,,,,,A4: -2 per point
+crime,approval_pensioners,-50,linear,,,,,A5: -0.9 per 100 crimes
+net_earnings,approval_private,70,linear,,,,,A6: +0.8 per 1% of pay
+unemployment,approval_private,-48,linear,,,,,A7: -4 per point
+income_tax,approval_private,-36,linear,,,,,A8: -1.2 per point of the rate
+inflation,approval_private,-25,linear,,,,,A9: -0.9 per point
+health,approval_public,30,linear,,,,,A10: +1.25 per 100 bn
+education,approval_public,30,linear,,,,,A11: +1.25 per 100 bn
+public_order,approval_public,15,linear,,,,,A12: +1.7 per 100 bn
+teachers_pay,approval_public,15,linear,,,,,A13: +0.3 per point
+income_tax,approval_public,-36,linear,,,,,A40: -1.2 per point of the rate; the size of A8
+inflation,approval_public,-25,linear,,,,,A41: -0.9 per point; the size of A9
+profits,approval_business,40,linear,,,,,A14: +0.5 per 1% of profits
+business_support,approval_business,20,linear,,,,,A15: +2.5 per 100 bn
+corporate_tax,approval_business,-40,linear,,,,,A16: -1.6 per point of the rate
+minimum_wage,approval_business,-15,linear,,,,,A17: -0.6 per point
+family_benefits,approval_out_of_work,35,linear,,,,,A18: +1.9 per 100 bn
+public_works,approval_out_of_work,10,linear,,,,,A19: +0.8 per 25 bn
+housing_support,approval_out_of_work,10,linear,,,,,A20: +0.6 per 25 bn
+unemployment,approval_out_of_work,-48,linear,,,,,A21: -4 per point
+family_benefits,approval_low_income,25,linear,,,,,A22: +1.4 per 100 bn
+minimum_wage,approval_low_income,25,linear,,,,,A23: +1 per point
+vat,approval_low_income,-40,linear,,,,,A24: -2 per point of the rate
+poverty,approval_low_income,-35,linear,,,,,A25: -1.5 per point
+housing_costs,approval_low_income,-20,linear,,,,,A26: -0.9 per point
+gini,approval_low_income,-15,linear,,,,,A27: -1.1 per Gini point
+inflation,approval_low_income,-40,linear,,,,,A38: -1.5 per point
+net_earnings,approval_middle_income,50,linear,,,,,A28: +0.6 per 1% of pay
+pisa,approval_middle_income,20,linear,,,,,A29: +0.3 per point
+good_health,approval_middle_income,25,linear,,,,,A30: +1.1 per point
+income_tax,approval_middle_income,-30,linear,,,,,A31: -1 per point of the rate
+housing_costs,approval_middle_income,-15,linear,,,,,A32: -0.7 per point
+crime,approval_middle_income,-40,linear,,,,,A33: -0.7 per 100 crimes
+inflation,approval_middle_income,-20,linear,,,,,A39: -0.75 per point
+balance_share,approval_high_income,36,linear,,,,,A34: +3 per point of GDP
+income_tax,approval_high_income,-30,linear,,,,,A35: -1 per point of the rate
+corporate_tax,approval_high_income,-20,linear,,,,,A36: -0.8 per point of the rate
+crime,approval_high_income,-40,linear,,,,,A37: -0.7 per 100 crimes
+usual_pace,approval_private,-63.4,linear,,6,12,,A42: with A6 ordinary pay growth does not lift approval
+usual_pace,approval_middle_income,-45.3,linear,,6,12,,A43: with A28 as A42
+usual_pace,approval_business,-40.1,linear,,,6,,A44: with A14 ordinary profit growth does not lift approval
+debt_crisis,approval_pensioners,-8,linear,,,,,Debt crisis: every group falls at once
+debt_crisis,approval_private,-8,linear,,,,,Debt crisis
+debt_crisis,approval_public,-8,linear,,,,,Debt crisis
+debt_crisis,approval_business,-8,linear,,,,,Debt crisis
+debt_crisis,approval_out_of_work,-8,linear,,,,,Debt crisis
+debt_crisis,approval_low_income,-8,linear,,,,,Debt crisis
+debt_crisis,approval_middle_income,-8,linear,,,,,Debt crisis
+debt_crisis,approval_high_income,-8,linear,,,,,Debt crisis
+doctor_shortage,approval_pensioners,-4,linear,,,,,Doctor shortage
+doctor_shortage,approval_public,-4,linear,,,,,Doctor shortage

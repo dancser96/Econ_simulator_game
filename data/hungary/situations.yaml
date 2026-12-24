@@ -1,0 +1,19 @@
+# What each one does while it is on: the rows in effects.csv with its ID as the source.
+- id: debt_crisis
+  name: Debt crisis
+  description: Lenders lose trust in the state's finances when the debt grows too large. While it lasts, the interest rate on the debt climbs, and support is lower in every voter group.
+  reads: debt_share
+  on_above: 85
+  off_below: 80
+- id: doctor_shortage
+  name: Doctor shortage
+  description: Too few doctors are working for the care people need. While it lasts, health worsens, and support is lower among pensioners and public employees.
+  reads: doctors
+  on_below: 42
+  off_above: 43
+- id: export_slump
+  name: Export slump
+  description: The economy abroad shrinks, and foreign buyers order less. While it lasts, unemployment rises and firms' profits fall, on top of what slower growth abroad already does.
+  reads: growth_abroad_rate
+  on_below: 0
+  off_above: 1

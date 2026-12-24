@@ -1,0 +1,33 @@
+.name {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: rgb(169 220 243 / 45%);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.name:hover {
+  text-decoration-color: currentcolor;
+}
+
+/* The tile around it has `position: relative`, and its border shows what a click opens. */
+.whole {
+  text-decoration: none;
+}
+
+.whole:hover {
+  text-decoration: underline;
+}
+
+.whole::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}

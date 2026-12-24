@@ -1,0 +1,75 @@
+.page {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: min(calc(100dvh - 12rem), 46rem);
+  overflow: hidden;
+}
+
+/* The board at rest fills the page behind the desk. */
+.meters {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 6px;
+  opacity: 0.3;
+}
+
+.meters > * {
+  height: 100%;
+}
+
+.desk {
+  position: relative;
+  width: min(36rem, 100% - 2 * var(--space-4));
+  margin: 0 auto var(--space-5);
+  padding: var(--space-5);
+  background: var(--color-background);
+  border: 1px solid var(--color-other);
+}
+
+.desk h1 {
+  margin: 0;
+  font-size: clamp(3rem, 10vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.desk p {
+  margin: var(--space-3) 0 var(--space-5);
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.buttons button {
+  min-height: 3.25rem;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-key);
+  border-radius: 3px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.first {
+  color: var(--color-ink);
+  background: var(--color-key);
+}
+
+.second {
+  color: var(--color-key);
+  background: none;
+}
+
+@media (min-width: 48rem) {
+  .desk {
+    margin-left: 8vw;
+  }
+}

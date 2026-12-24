@@ -1,0 +1,48 @@
+- id: cheese_tax
+  name: Cheese tax
+  kind: tax
+  unit: "%"
+  min: 10
+  max: 30
+  step: 1
+  start: 20
+  neutral: 17
+  base: cheese_sales
+  collected_share: cheese_tax_share
+  price_raise: 3
+  price_lower: 2
+  was: { level: 18, until: "2025-07" }
+- id: bridge_repairs
+  name: Bridge repairs
+  kind: spending
+  unit: coins
+  min: 20
+  max: 100
+  step: 5
+  start: 60
+  neutral: 50
+  price_raise: 2
+  price_lower: 3
+- id: festival_days
+  name: Festival days
+  kind: spending
+  unit: days
+  choices:
+    - { id: none, name: No festival, cost: 10 }
+    - { id: one_day, name: One day, cost: 30 }
+    - { id: whole_week, name: A whole week, cost: 60 }
+  start: one_day
+  neutral: one_day
+  price_raise: 5
+  price_lower: 8
+- id: nap_time
+  name: Shortest legal nap
+  kind: free
+  unit: minutes
+  min: 0
+  max: 60
+  step: 5
+  start: 20
+  neutral: 30
+  price_raise: 2
+  price_lower: 4

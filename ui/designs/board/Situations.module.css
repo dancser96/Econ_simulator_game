@@ -1,0 +1,121 @@
+.banner {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
+  border-radius: var(--radius-l);
+  background: linear-gradient(90deg, #fde4e0, #fff4f2);
+  box-shadow: var(--shadow-rest);
+}
+
+.bell {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-m);
+  color: #ffffff;
+  background: var(--color-bad);
+  font-size: 1.5rem;
+}
+
+.about {
+  flex: 1;
+}
+
+.about p {
+  margin: 0;
+  font-size: var(--text-s);
+}
+
+.name {
+  margin: 0;
+  font-size: var(--text-m);
+}
+
+.on {
+  margin-left: var(--space-2);
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-s);
+  color: #ffffff;
+  background: var(--color-bad);
+  font-size: var(--text-xs);
+  letter-spacing: 0;
+}
+
+.reading {
+  margin: 0;
+  font-size: var(--text-s);
+}
+
+.reading strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.threshold {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.banner .reading {
+  flex: none;
+  max-width: 14rem;
+}
+
+.heading {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-m);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Set into the table, not lying on it: nothing here asks for attention. */
+.quiet {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 var(--space-3);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-m);
+  background: #e8eeeb;
+}
+
+.quiet .name {
+  font-size: 0.9375rem;
+}
+
+.quiet .reading {
+  grid-column: 2;
+}
+
+.shape {
+  grid-row: 1 / 3;
+  color: #8a9b94;
+  font-size: 1.5rem;
+  line-height: 0;
+}
+
+@media (max-width: 40rem) {
+  .banner {
+    flex-wrap: wrap;
+  }
+
+  .about {
+    flex-basis: 12rem;
+  }
+
+  .banner .reading {
+    max-width: none;
+    margin-left: 3.5rem;
+  }
+}

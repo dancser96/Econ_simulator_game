@@ -1,0 +1,73 @@
+/*
+ * The control room's base: a slate board with tiles one step lighter. It redefines the variables of
+ * `theme.css`, so the shared components (the panel's text, the chart, the cause bars) follow it.
+ * Contrast on a tile / on the ground: text 8.6 / 10.9, muted 5.8 / 7.4, good 6.0 / 7.6,
+ * bad 5.4 / 6.8, amber 6.2 / 7.8, accent 6.6 / 8.4, the kinds of policy at least 4.8 / 6.1.
+ * Colour has one job each: green, amber and red are state (amber also marks what is only
+ * planned), ice blue is what can be opened, ivory is the one key that ends the turn, and orchid,
+ * blue and violet are the three kinds of policy.
+ */
+:root {
+  color-scheme: dark;
+
+  --color-text: #edf2f4;
+  --color-text-muted: #bccad2;
+  --color-background: #2a3641;
+  --color-panel: #364653;
+  --color-border: #50646f;
+  --color-good: #7ddfa4;
+  --color-bad: #ffab9d;
+  --color-neutral: #c3d0d6;
+  --color-accent: #a9dcf3;
+
+  --color-amber: #f8c75c;
+  --color-key: #f1e9d2;
+  /* Text on a bright colour. */
+  --color-ink: #17212a;
+  /* Sunk into a tile: a meter's unlit cells, a bar's track. */
+  --color-well: #212c35;
+  /* Standing out from a tile: a button. */
+  --color-raised: #465a69;
+  --color-alarm: #6a2f2d;
+  --color-other: #7f95a3;
+  --color-tax: #eea6e6;
+  --color-spending: #7dbbff;
+  --color-free: #c5b3ff;
+
+  --font-family: Bahnschrift, 'Avenir Next', Roboto, 'Segoe UI', system-ui, sans-serif;
+  --font-figures:
+    'Cascadia Mono', 'SF Mono', Menlo, 'Roboto Mono', 'DejaVu Sans Mono', Consolas, monospace;
+
+  /* Grey stripes: out of reach. Used by the sliders and by the sentence that explains them. */
+  --out-of-reach: repeating-linear-gradient(-45deg, #8b9fab 0 2px, #4d606d 2px 6px);
+}
+
+/* The colour of a kind of policy, for everything inside the element that names the kind. */
+[data-kind='tax'] {
+  --color-kind: var(--color-tax);
+}
+
+[data-kind='spending'] {
+  --color-kind: var(--color-spending);
+}
+
+[data-kind='free'] {
+  --color-kind: var(--color-free);
+}
+
+body {
+  line-height: 1.35;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-key);
+  outline-offset: 2px;
+}

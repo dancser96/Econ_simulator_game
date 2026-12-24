@@ -1,0 +1,168 @@
+.bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--color-panel);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.term,
+.capital,
+.money {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  padding: var(--space-2);
+  border-right: 1px solid var(--color-border);
+}
+
+.money {
+  border-top: 1px solid var(--color-border);
+}
+
+.money:nth-of-type(5) {
+  border-right: 0;
+}
+
+.country {
+  display: none;
+}
+
+.turn,
+.label,
+.small {
+  font-size: 0.75rem;
+}
+
+.period,
+.small {
+  color: var(--color-text-muted);
+}
+
+.period {
+  display: block;
+}
+
+.value {
+  font-size: 1rem;
+  line-height: 1.1;
+}
+
+/* No room for the unit beside the number. */
+.money .value > span > :last-child {
+  display: block;
+}
+
+.stock {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.capital .value {
+  font-family: var(--font-figures);
+}
+
+.plan {
+  color: var(--color-amber);
+  font-family: var(--font-figures);
+  font-size: 0.8rem;
+}
+
+/* The one ivory key on the board. */
+.next {
+  grid-column: 3;
+  grid-row: 1;
+  margin: var(--space-2);
+  border: 0;
+  border-radius: 3px;
+  color: var(--color-ink);
+  background: var(--color-key);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.next:hover {
+  background: #fff;
+}
+
+.next:active {
+  background: #cfc6ab;
+}
+
+@media (min-width: 48rem) {
+  .bar {
+    grid-template-columns:
+      minmax(9rem, 1.1fr) minmax(9.5rem, 1fr) repeat(3, minmax(9rem, 1fr))
+      11rem;
+  }
+
+  .term,
+  .capital,
+  .money {
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .money {
+    border-top: 0;
+  }
+
+  .money:nth-of-type(5) {
+    border-right: 1px solid var(--color-border);
+  }
+
+  .country {
+    display: block;
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .turn,
+  .label,
+  .small {
+    font-size: 0.8rem;
+  }
+
+  .turn {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--space-2);
+  }
+
+  .value {
+    font-size: 1.3rem;
+  }
+
+  .money .value > span > :last-child {
+    display: inline;
+  }
+
+  .next {
+    grid-column: auto;
+    grid-row: auto;
+    margin: var(--space-3);
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 72rem) {
+  .bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .money {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .money:nth-of-type(3) {
+    border-top: 0;
+  }
+
+  .next {
+    grid-column: 3;
+  }
+}

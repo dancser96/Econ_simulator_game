@@ -1,0 +1,54 @@
+.meter {
+  position: relative;
+  display: block;
+  height: 0.6rem;
+}
+
+.tall {
+  height: 1.75rem;
+}
+
+/* One mask tile per cell: solid but for the gap at its right edge. */
+.cells {
+  display: flex;
+  height: 100%;
+  background: var(--color-well);
+  mask-image: linear-gradient(to right, #000 calc(100% - 2px), transparent calc(100% - 2px));
+}
+
+.lit {
+  height: 100%;
+  transition: width 200ms ease-out;
+}
+
+.good {
+  background: var(--color-good);
+}
+
+.bad {
+  background: var(--color-bad);
+}
+
+.plain {
+  background: var(--color-accent);
+}
+
+.planned {
+  background: var(--color-amber);
+}
+
+.mark {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -2px;
+  background: var(--color-text);
+  outline: 1px solid var(--color-panel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lit {
+    transition: none;
+  }
+}

@@ -1,0 +1,97 @@
+.hint {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.sample {
+  display: inline-block;
+  width: 1.5rem;
+  height: 0.7rem;
+  margin-right: var(--space-2);
+  background: var(--out-of-reach);
+}
+
+.kind {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-background);
+  border-top: 3px solid var(--color-kind);
+}
+
+.kind h3 {
+  margin: 0;
+  color: var(--color-kind);
+  font-size: 1.05rem;
+}
+
+.kind p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  padding: var(--space-2) var(--space-3);
+  border-left: 5px solid var(--color-kind);
+}
+
+.row + .row {
+  border-top: 1px solid var(--color-border);
+}
+
+.planned {
+  background: #4a4a3e;
+  box-shadow: inset 0 0 0 1px var(--color-amber);
+}
+
+.money,
+.price {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+}
+
+.amount {
+  color: var(--color-text);
+}
+
+.share {
+  white-space: nowrap;
+}
+
+.price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-amber);
+  font-size: 0.85rem;
+}
+
+.price button {
+  min-height: 2rem;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-amber);
+  border-radius: 3px;
+  color: var(--color-amber);
+  background: none;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+@media (max-width: 48rem) {
+  .price button {
+    min-height: 2.75rem;
+  }
+}

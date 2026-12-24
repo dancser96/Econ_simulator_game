@@ -1,0 +1,53 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) 0;
+}
+
+.amount {
+  text-align: right;
+}
+
+.track {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 0.5rem;
+  background: var(--color-panel);
+}
+
+.bar {
+  position: absolute;
+  height: 100%;
+  background: var(--color-neutral);
+}
+
+.bar[data-tone='good'] {
+  background: var(--color-good);
+}
+
+.bar[data-tone='bad'] {
+  background: var(--color-bad);
+}
+
+/* The line in the middle is zero; it stands a little above and below the track. */
+.zero {
+  position: absolute;
+  top: -0.2rem;
+  bottom: -0.2rem;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: var(--color-text);
+}
+
+.legend {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}

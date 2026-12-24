@@ -1,0 +1,52 @@
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/* Everything below the strip: the percentages are of the wrapper, which is as high as the strip. */
+.panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 26rem;
+  height: calc(100dvh - 100%);
+  overflow-y: auto;
+  background: var(--color-background);
+  box-shadow: 0 0 var(--space-4) rgb(0 0 0 / 20%);
+}
+
+.panel > aside {
+  min-height: 100%;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+/*
+ * Wide layout: the plan's preview and the key figures stay in view beside the lower policies, and
+ * scroll on their own. 6rem clears the strip.
+ */
+@media (min-width: 60.01rem) {
+  .middle {
+    position: sticky;
+    top: 6rem;
+    max-height: calc(100dvh - 7rem);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 60rem) {
+  .panel {
+    width: 100%;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

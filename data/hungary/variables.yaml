@@ -1,0 +1,449 @@
+# Hungary, 2025. Source: HCSO / ksh.hu (KSH, CC BY 4.0) and Eurostat, unless an entry says otherwise.
+# Budget and economy figures are in billion forint, pay in thousand forint a month, at 2025 prices.
+# min and max are the ends of the range. Widening a range weakens every effect row that leaves it.
+# Only the screen reads theme (the heading; without one the figure is in no list), key (always in
+# view) and better (which way is good news). Headings appear in the order they first come up here.
+
+# The economy
+- id: gdp
+  name: GDP
+  kind: ordinary
+  unit: billion forint
+  min: 61100
+  max: 131000
+  start: 87308
+  theme: Economy
+  key: true
+  better: up
+  source: KSH gdp0004, 2025, provisional
+  read: '2026-12-19'
+- id: profits
+  name: Profits
+  kind: ordinary
+  unit: billion forint
+  min: 11700
+  max: 25000
+  start: 16654
+  theme: Economy
+  better: up
+  description: Gross operating surplus of non-financial companies, before tax.
+  source: Eurostat nasa_10_nf_tr, B2A3G, S11, 2025, provisional
+  read: '2026-12-19'
+
+# Work and pay
+- id: unemployment
+  name: Unemployment
+  kind: ordinary
+  unit: '%'
+  min: 1
+  max: 13
+  start: 4.4
+  theme: Work and pay
+  key: true
+  better: down
+  source: KSH mun0001, 2025
+  read: '2026-12-19'
+- id: net_earnings
+  name: Net earnings
+  kind: ordinary
+  unit: thousand forint a month
+  min: 300
+  max: 730
+  start: 486.801
+  theme: Work and pay
+  key: true
+  better: up
+  description: Average net earnings.
+  source: KSH mun0191, 2025
+  read: '2026-12-19'
+- id: wage_bill
+  name: Wage bill
+  kind: ordinary
+  unit: billion forint
+  min: 24800
+  max: 53100
+  start: 35419
+  theme: Work and pay
+  better: up
+  source: KSH gdp0033, wages, 2025
+  read: '2026-12-19'
+
+# Spending power
+- id: consumption
+  name: Consumption
+  kind: ordinary
+  unit: billion forint
+  min: 30500
+  max: 65300
+  start: 43511
+  theme: Economy
+  better: up
+  description: What households spend in a year. Households only, without non-profit organisations.
+  source: KSH gdp0008, 2025
+  read: '2026-12-19'
+- id: inflation
+  name: Inflation
+  kind: ordinary
+  unit: '%'
+  min: -5
+  max: 22
+  start: 4.4
+  theme: Economy
+  key: true
+  better: down
+  description: How fast prices rise in a year. Money in the game is in 2025 prices, so inflation changes no amount except the debt, which rising prices wear away.
+  source: KSH ara0002, yearly average, 2025
+  read: '2026-12-19'
+
+# Living standards. KSH labels these by the year the income was earned.
+- id: poverty
+  name: Poverty
+  kind: ordinary
+  unit: '%'
+  min: 8
+  max: 31
+  start: 18.3
+  theme: Living standards
+  key: true
+  better: down
+  description: Poverty or social exclusion rate.
+  source: KSH ele0033, 2025
+  read: '2026-12-19'
+- id: gini
+  name: Inequality
+  kind: ordinary
+  unit: index
+  min: 22
+  max: 36
+  start: 29.4
+  theme: Living standards
+  better: down
+  description: Income inequality (Gini index).
+  source: KSH ele0009, 2025
+  read: '2026-12-19'
+- id: housing_costs
+  name: Housing burden
+  kind: ordinary
+  unit: '%'
+  min: 0
+  max: 22
+  start: 5.3
+  theme: Living standards
+  better: down
+  description: Housing costs too high for the household.
+  source: Eurostat ilc_lvho07a, 2025
+  read: '2026-12-19'
+
+# Health
+- id: doctors
+  name: Doctors
+  kind: ordinary
+  unit: per 10,000 people
+  min: 29
+  max: 58
+  start: 44.4
+  theme: Health
+  better: up
+  description: Working doctors per 10,000 people.
+  source: KSH ege0001, 2025
+  read: '2026-12-19'
+- id: good_health
+  name: Good health
+  kind: ordinary
+  unit: '%'
+  min: 52
+  max: 75
+  start: 64.4
+  theme: Health
+  key: true
+  better: up
+  description: Share rating their health good or very good.
+  source: KSH ege0034, 2025
+  read: '2026-12-19'
+- id: life_expectancy
+  name: Life expectancy
+  kind: ordinary
+  unit: years
+  min: 71.5
+  max: 81.5
+  start: 77.1
+  theme: Health
+  better: up
+  source: KSH nep0009, 2025
+  read: '2026-12-19'
+
+# Education
+- id: teachers_pay
+  name: Teachers' pay
+  kind: ordinary
+  unit: '%'
+  min: 54
+  max: 99
+  start: 78.8
+  theme: Education
+  better: up
+  description: Teachers' pay as a share of other graduates' pay.
+  source: KSH okt0046, 2025
+  read: '2026-12-19'
+- id: pisa
+  name: PISA score
+  kind: ordinary
+  unit: points
+  min: 435
+  max: 500
+  start: 463.7
+  theme: Education
+  key: true
+  better: up
+  description: The mean of the science, reading and maths scores.
+  source: OECD (2026), PISA 2025 Results (Volume I), https://doi.org/10.1787/73451bc5-en
+  read: '2026-12-19'
+
+# Public order
+- id: crime
+  name: Crime
+  kind: ordinary
+  unit: per 100,000 people
+  min: 900
+  max: 6400
+  start: 2267
+  theme: Public order
+  key: true
+  better: down
+  description: Registered crimes per 100,000 people aged 14 and over.
+  source: KSH iga0003, 2025
+  read: '2026-12-19'
+- id: police
+  name: Police
+  kind: ordinary
+  unit: per 100,000 people
+  min: 240
+  max: 440
+  start: 378
+  theme: Public order
+  description: Police officers per 100,000 people.
+  source: KSH sustainable-development indicator 2.19, 2025
+  read: '2026-12-19'
+
+# The part of each headline tax rate that is really collected. The start is the 2025 revenue
+# divided by the rate times the tax base, so that the revenue comes out as published:
+# 8,329 / (0.27 x 43,511), 4,882 / (0.15 x 35,419) and 1,139 / (0.09 x 16,654).
+- id: vat_collected
+  name: VAT collected
+  kind: ordinary
+  unit: share
+  min: 0.55
+  max: 0.8
+  start: 0.709
+  better: up
+  description: The part of what the VAT rate alone would bring that is really collected.
+  source: Own arithmetic from KSH gdp0026 and gdp0008, 2025
+  read: '2026-12-23'
+- id: income_tax_collected
+  name: Income tax collected
+  kind: ordinary
+  unit: share
+  min: 0.65
+  max: 0.98
+  start: 0.9189
+  better: up
+  description: The part of what the personal income tax rate alone would bring that is really collected.
+  source: Own arithmetic from KSH gdp0026 and gdp0033, 2025
+  read: '2026-12-23'
+- id: corporate_tax_collected
+  name: Corporate tax collected
+  kind: ordinary
+  unit: share
+  min: 0.45
+  max: 0.85
+  start: 0.7599
+  better: up
+  description: The part of what the corporate tax rate alone would bring that is really collected.
+  source: Own arithmetic from KSH gdp0026 and Eurostat nasa_10_nf_tr, 2025
+  read: '2026-12-23'
+
+# The start is the 2025 interest bill over the debt: 3,306.6 / 64,923.
+# The range is wider than history (2.94 to 6.70), to leave room for the debt crisis.
+- id: interest_rate
+  name: Interest rate
+  kind: ordinary
+  unit: '%'
+  min: 2
+  max: 10
+  start: 5.0931
+  theme: Public finances
+  better: down
+  description: The interest rate on the debt.
+  source: Own arithmetic from Eurostat gov_10a_main (D41PAY) and gov_10dd_edpt1, 2025
+  read: '2026-12-23'
+
+# Approval of the eight voter groups. On load the engine adds what today's policies give to `start`.
+# 50 is neutral; every start is 50 - 4.83, one common shift, so that the vote starts at a tie.
+# Work the shift out again when a row from a policy to approval changes, or such a policy's range,
+# start or neutral level, or a voter share.
+- id: approval_pensioners
+  name: Approval of pensioners
+  kind: ordinary
+  unit: '%'
+  min: 0
+  max: 100
+  start: 45.17
+  better: up
+- id: approval_private
+  name: Approval of employees of private firms
+  kind: ordinary
+  unit: '%'
+  min: 0
+  max: 100
+  start: 45.17
+  better: up
+- id: approval_public
+  name: Approval of public-service employees
+  kind: ordinary
+  unit: '%'
+  min: 0
+  max: 100
+  start: 45.17
+  better: up
+- id: approval_business
+  name: Approval of business owners and the self-employed
+  kind: ordinary
+  unit: '%'
+  min: 0
+  max: 100
+  start: 45.17
+  better: up
+- id: approval_out_of_work
+  name: Approval of people out of work
+  kind: ordinary
+  unit: '%'
+  min: 0
+  max: 100
+  start: 45.17
+  better: up
+- id: approval_low_income
+  name: Approval of the low income third
+  kind: ordinary
+  unit: '%'
+  min: 0
+  max: 100
+  start: 45.17
+  better: up
+- id: approval_middle_income
+  name: Approval of the middle income third
+  kind: ordinary
+  unit: '%'
+  min: 0
+  max: 100
+  start: 45.17
+  better: up
+- id: approval_high_income
+  name: Approval of the high income third
+  kind: ordinary
+  unit: '%'
+  min: 0
+  max: 100
+  start: 45.17
+  better: up
+
+# Outside drivers: indexes, 2025 = 100. Their growth is in scenario.yaml.
+- id: growth_abroad
+  name: Economy abroad
+  kind: external
+  unit: index
+  min: 70
+  max: 150
+  start: 100
+  growth_before_start: 1.4
+  description: The size of the EU's economy, 2025 = 100. Hungary sells much of what it makes there, so growth abroad lifts growth at home.
+  source: Eurostat nama_10_gdp, EU-27 real growth in 2025
+  read: '2026-12-19'
+- id: usual_pace
+  name: The usual pace of growth
+  kind: external
+  unit: index
+  min: 70
+  max: 150
+  start: 100
+  growth_before_start: 1.5
+  description: >-
+    The growth of an ordinary year, the same every year. As a cause it marks what only keeps pace:
+    pay that rises as fast as usual wins no support, and growth at the usual pace creates no new
+    jobs. Only growth above or below it shows as a gain or a loss.
+
+# The budget, on the national-accounts (accrual) basis. Spending is without interest:
+# 41,592.4 in total less 3,306.6.
+- id: revenue
+  name: Revenue
+  kind: accounting
+  unit: billion forint
+  start: 37447.4
+  theme: Public finances
+  source: KSH gdp0017, 2025, provisional
+  read: '2026-12-19'
+- id: spending
+  name: Spending without interest
+  kind: accounting
+  unit: billion forint
+  start: 38285.8
+  theme: Public finances
+  source: KSH gdp0017, total expenditure less interest, 2025, provisional
+  read: '2026-12-19'
+- id: interest
+  name: Interest bill
+  kind: accounting
+  unit: billion forint
+  start: 3306.6
+  better: down
+  source: Eurostat gov_10a_main (D41PAY), the same in KSH gdp0017, 2025
+  read: '2026-12-19'
+- id: balance
+  name: Budget balance
+  kind: accounting
+  unit: billion forint
+  start: -4145
+  better: up
+  source: KSH gdp0017, 2025, provisional
+  read: '2026-12-19'
+- id: debt
+  name: Debt
+  kind: accounting
+  unit: billion forint
+  start: 64923
+  better: down
+  source: Eurostat gov_10dd_edpt1, end of 2025
+  read: '2026-12-19'
+
+# Worked out from the figures above. Situations and effect rows read them; min and max are only the
+# scale for the rows and the charts. A row stops reacting once the value is beyond an end of that
+# scale.
+- id: debt_share
+  name: Debt as a share of GDP
+  kind: derived
+  unit: '%'
+  formula: share
+  of: debt
+  over: gdp
+  min: 40
+  max: 120
+  theme: Public finances
+  better: down
+- id: balance_share
+  name: Budget balance as a share of GDP
+  kind: derived
+  unit: '%'
+  formula: share
+  of: balance
+  over: gdp
+  min: -10
+  max: 2
+  better: up
+- id: growth_abroad_rate
+  name: Growth abroad
+  kind: derived
+  unit: '%'
+  formula: yearly_growth
+  of: growth_abroad
+  theme: Economy
+  key: true
+  better: up

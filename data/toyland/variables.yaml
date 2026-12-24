@@ -1,0 +1,104 @@
+# Money is in coins a year; the debt is in coins.
+- id: harvest
+  name: Harvest
+  kind: ordinary
+  unit: coins
+  min: 700
+  max: 1500
+  start: 1000
+  theme: Fields
+  key: true
+  better: up
+  description: Everything the country grows in a year.
+  source: Counted by the goats
+- { id: cheese_sales, name: Cheese sales, kind: ordinary, unit: coins, min: 350, max: 750, start: 500 }
+- id: cheese_tax_share
+  name: Cheese tax actually paid
+  kind: ordinary
+  unit: share
+  min: 0.5
+  max: 1
+  start: 0.8
+- id: loan_rate
+  name: Loan rate
+  kind: ordinary
+  unit: "%"
+  min: 0
+  max: 6
+  start: 4
+  theme: Purse
+  better: down
+- id: grumpiness
+  name: Grumpiness
+  kind: ordinary
+  unit: "%"
+  min: 0
+  max: 100
+  start: 40
+  theme: Mood
+  key: true
+  better: down
+- id: bridges
+  name: Sound bridges
+  kind: ordinary
+  unit: "%"
+  min: 37
+  max: 100
+  start: 60
+  theme: Fields
+  better: up
+- { id: cold_ovens, name: Cold ovens, kind: ordinary, unit: "%", min: 0, max: 40, start: 10 }
+
+# Approval: the start is the neutral value.
+- { id: approval_bakers, name: Bakers, kind: ordinary, unit: "%", min: 0, max: 100, start: 50 }
+- { id: approval_goatherds, name: Goatherds, kind: ordinary, unit: "%", min: 0, max: 100, start: 50 }
+- { id: approval_hill_folk, name: Hill folk, kind: ordinary, unit: "%", min: 0, max: 100, start: 50 }
+- { id: approval_lake_folk, name: Lake folk, kind: ordinary, unit: "%", min: 0, max: 100, start: 50 }
+
+- id: weather_abroad
+  name: Weather abroad
+  kind: external
+  unit: index
+  min: 90
+  max: 115
+  start: 100
+  growth_before_start: 1.0
+
+# interest = 4% of 700; balance = 400 - 390 - 28.
+- { id: revenue, name: Revenue, kind: accounting, unit: coins, theme: Purse, start: 400 }
+- { id: spending, name: Spending, kind: accounting, unit: coins, theme: Purse, start: 390 }
+- { id: interest, name: Interest, kind: accounting, unit: coins, start: 28 }
+- { id: balance, name: Balance, kind: accounting, unit: coins, better: up, start: -18 }
+- { id: debt, name: Debt, kind: accounting, unit: coins, start: 700 }
+
+# min and max only scale the figure for effect rows and charts.
+- id: debt_share
+  name: Debt per harvest
+  kind: derived
+  unit: "%"
+  formula: share
+  of: debt
+  over: harvest
+  min: 20
+  max: 120
+  theme: Purse
+  better: down
+- id: balance_share
+  name: Balance per harvest
+  kind: derived
+  unit: "%"
+  formula: share
+  of: balance
+  over: harvest
+  min: -15
+  max: 5
+- id: weather_growth
+  name: Weather change over a year
+  kind: derived
+  unit: "%"
+  formula: yearly_growth
+  of: weather_abroad
+  min: -5
+  max: 5
+  theme: Fields
+  key: true

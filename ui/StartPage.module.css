@@ -1,0 +1,16 @@
+.page {
+  padding: var(--space-4);
+  text-align: center;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.buttons button {
+  min-height: 2.75rem;
+  padding: 0 var(--space-5);
+  font: inherit;
+}

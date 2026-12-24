@@ -1,0 +1,182 @@
+/* Everything below the strip: the percentages are of the wrapper, which is as high as the strip. */
+.drawer {
+  --cut: var(--tone);
+
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: var(--space-3);
+  width: 27rem;
+  max-height: calc(100dvh - 100% - var(--space-5));
+  overflow-y: auto;
+  border-radius: var(--radius-l);
+  background: var(--color-background);
+  box-shadow: var(--shadow-high);
+  scrollbar-width: thin;
+}
+
+.emblem {
+  position: absolute;
+  top: 0.9rem;
+  left: var(--space-4);
+  z-index: 1;
+  color: var(--tone-text);
+  font-size: 1.75rem;
+  line-height: 0;
+}
+
+/* The shared panel's own frame gives way to the card's: a coloured band with the name on it. */
+.drawer > aside {
+  padding: 0 var(--space-4) var(--space-4);
+  border: 0;
+  font-size: 0.9375rem;
+}
+
+.drawer header {
+  align-items: center;
+  min-height: 3.5rem;
+  margin: 0 calc(-1 * var(--space-4)) var(--space-3);
+  padding: var(--space-1) var(--space-2) var(--space-1) 3.5rem;
+  color: var(--tone-text);
+  background: var(--tone);
+}
+
+.drawer header h2 {
+  font-size: var(--text-l);
+}
+
+.drawer header button {
+  min-height: 2.5rem;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-m);
+  color: var(--color-text);
+  background: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.drawer header + p {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.drawer svg[role='img'] {
+  margin: var(--space-3) 0;
+  padding: var(--space-2);
+  border-radius: var(--radius-m);
+  background: var(--color-panel);
+}
+
+.drawer svg[role='img'] polyline {
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+/* A name in a sentence that opens another panel is a chip. */
+.drawer p a,
+.drawer p button {
+  padding: 1px 6px;
+  border-radius: 6px;
+  color: var(--color-text);
+  background: var(--tone-soft);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--quick);
+}
+
+.drawer p a:hover,
+.drawer p button:hover {
+  background: color-mix(in srgb, var(--tone) 28%, #ffffff);
+}
+
+.drawer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A cause or a budget line that opens is a row, clickable from end to end. */
+.drawer ul:has(a) {
+  display: grid;
+  gap: 3px;
+  font-size: var(--text-s);
+}
+
+.drawer li:has(> button) {
+  position: relative;
+  margin: 0 calc(-1 * var(--space-2));
+  padding: var(--space-2);
+  border-bottom: 0;
+  border-radius: var(--radius-s);
+  transition: background-color var(--quick);
+}
+
+.drawer li:has(> button):hover {
+  background: var(--color-panel);
+}
+
+.drawer li > button {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.drawer li > button::before {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-s);
+  content: '';
+}
+
+.drawer li > button::after,
+.drawer p a::after,
+.drawer p button::after {
+  display: inline-block;
+  margin-left: 0.35em;
+  opacity: 0.6;
+  content: '›';
+}
+
+.drawer li > button:focus-visible {
+  outline: 0;
+}
+
+.drawer li > button:focus-visible::before {
+  outline: 3px solid var(--color-accent);
+}
+
+/* The bars of the causes: a quiet track, a clear zero line, and full colours for good and bad. */
+.drawer span:has(> [data-zero]) {
+  height: 0.875rem;
+  border-radius: var(--radius-s);
+  background: #e6ecea;
+}
+
+.drawer [data-tone] {
+  border-radius: 4px;
+  background: #7b8b85;
+}
+
+.drawer [data-tone='good'] {
+  background: #1d9a5a;
+}
+
+.drawer [data-tone='bad'] {
+  background: #db4a3f;
+}
+
+.drawer [data-legend] {
+  font-size: var(--text-s);
+}
+
+@media (max-width: 40rem) {
+  .drawer {
+    right: var(--space-2);
+    left: var(--space-2);
+    width: auto;
+  }
+}

@@ -1,0 +1,77 @@
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.table {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+}
+
+/* The news joins the budget after the first turn; until then the budget has the whole row. */
+.money {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.money > :first-child {
+  flex: 2.2 1 42rem;
+  min-width: 0;
+}
+
+.money > :nth-child(2) {
+  flex: 1 1 21rem;
+  min-width: 0;
+}
+
+.play {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  gap: var(--space-4);
+  align-items: start;
+  margin-bottom: var(--space-3);
+}
+
+.side {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/*
+ * Wide layout: the plan and the key figures stay in view beside the lower cards, and scroll on
+ * their own. 6rem clears the strip. The padding leaves the cards' shadows uncut.
+ */
+@media (min-width: 60.01rem) {
+  .side {
+    position: sticky;
+    top: 6rem;
+    max-height: calc(100dvh - 6.5rem);
+    margin: -6px -8px;
+    padding: 6px 8px var(--space-3);
+    overflow-y: auto;
+    scrollbar-color: #b9c6c0 transparent;
+    scrollbar-width: thin;
+  }
+}
+
+@media (max-width: 60rem) {
+  .play {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .table {
+    padding: var(--space-3);
+  }
+
+  .money > :first-child,
+  .money > :nth-child(2) {
+    flex-basis: 100%;
+  }
+}

@@ -1,0 +1,30 @@
+[
+  [
+    { "policy": "bridge_repairs", "to": 55 },
+    { "policy": "cheese_tax", "to": 19 }
+  ],
+  [{ "policy": "bridge_repairs", "to": 50 }],
+  [{ "policy": "bridge_repairs", "to": 45 }],
+  [
+    { "policy": "bridge_repairs", "to": 40 },
+    { "policy": "festival_days", "to": "whole_week" }
+  ],
+  [{ "policy": "bridge_repairs", "to": 35 }],
+  [{ "policy": "bridge_repairs", "to": 30 }],
+  [
+    { "policy": "bridge_repairs", "to": 25 },
+    { "policy": "nap_time", "to": 25 }
+  ],
+  [{ "policy": "bridge_repairs", "to": 20 }],
+  [{ "policy": "bridge_repairs", "to": 30 }],
+  [
+    { "policy": "bridge_repairs", "to": 45 },
+    { "policy": "cheese_tax", "to": 18 }
+  ],
+  [{ "policy": "bridge_repairs", "to": 55 }],
+  [{ "policy": "bridge_repairs", "to": 70 }],
+  [{ "policy": "bridge_repairs", "to": 80 }],
+  [{ "policy": "bridge_repairs", "to": 90 }],
+  [{ "policy": "cheese_tax", "to": 21 }],
+  [{ "policy": "nap_time", "to": 35 }]
+]

@@ -1,0 +1,78 @@
+.vote {
+  padding: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.result {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 var(--space-2);
+  font-size: 0.85rem;
+}
+
+.result strong {
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+.winning {
+  color: var(--color-good);
+}
+
+.losing {
+  color: var(--color-bad);
+}
+
+.rule {
+  margin: var(--space-2) 0;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.layer {
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-text-muted);
+  background: var(--color-background);
+  border-block: 1px solid var(--color-border);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.list {
+  margin: 0;
+  padding: var(--space-1) 0;
+  list-style: none;
+}
+
+.group {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.35rem var(--space-2);
+  padding: 0.4rem var(--space-3);
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+
+.group > :last-child {
+  grid-column: 1 / -1;
+}
+
+.reading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.reading small {
+  order: -1;
+}

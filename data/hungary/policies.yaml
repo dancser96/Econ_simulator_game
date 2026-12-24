@@ -1,0 +1,184 @@
+# Money is in billion forint a year. neutral is the level voters count as neither high nor low:
+# the middle of the range for every policy except VAT, where it is 20%.
+# Prices are political capital for one tenth of the range; for pensions, for one choice.
+
+# Taxes
+- id: vat
+  name: VAT
+  kind: tax
+  unit: '%'
+  min: 15
+  max: 35
+  step: 1
+  start: 27
+  neutral: 20
+  base: consumption
+  collected_share: vat_collected
+  price_raise: 3
+  price_lower: 2
+  source: European Commission, VAT rates applied in the member states
+  read: '2026-12-23'
+- id: income_tax
+  name: Personal income tax
+  kind: tax
+  unit: '%'
+  min: 10
+  max: 40
+  step: 1
+  start: 15
+  neutral: 25
+  base: wage_bill
+  collected_share: income_tax_collected
+  price_raise: 4.5
+  price_lower: 3
+  source: Hungarian finance ministry, review of the tax system in the 2010s
+  read: '2026-12-23'
+- id: corporate_tax
+  name: Corporate tax
+  kind: tax
+  unit: '%'
+  min: 5
+  max: 30
+  step: 1
+  start: 9
+  neutral: 17.5
+  base: profits
+  collected_share: corporate_tax_collected
+  price_raise: 1.5
+  price_lower: 1
+  source: Hungarian finance ministry, review of the tax system in the 2010s
+  read: '2026-12-23'
+
+# Spending levers.
+# Every start below except public works is the 2024 figure, while the budget totals are 2025's;
+# "other spending" takes up the difference. Decided as an exception to D-041, so that the ranges
+# and pension costs stay as written (D-158).
+- id: health
+  name: Health
+  kind: spending
+  unit: billion forint
+  min: 2645
+  max: 5045
+  step: 100
+  start: 3845
+  neutral: 3845
+  price_raise: 1
+  price_lower: 1.5
+  description: All public spending on health.
+  source: Eurostat gov_10a_exp, GF07, 2024
+  read: '2026-12-23'
+- id: education
+  name: Education
+  kind: spending
+  unit: billion forint
+  min: 2810
+  max: 5210
+  step: 100
+  start: 4010
+  neutral: 4010
+  price_raise: 1
+  price_lower: 1.5
+  description: All public spending on education.
+  source: Eurostat gov_10a_exp, GF09, 2024
+  read: '2026-12-23'
+- id: public_order
+  name: Public order
+  kind: spending
+  unit: billion forint
+  min: 984
+  max: 1884
+  step: 50
+  start: 1434
+  neutral: 1434
+  price_raise: 1
+  price_lower: 1.5
+  description: All public spending on public order and safety.
+  source: Eurostat gov_10a_exp, GF03, 2024
+  read: '2026-12-23'
+- id: pensions
+  name: Pensions
+  kind: spending
+  unit: billion forint
+  # Today's cost is read as thirteen months, so a month costs a thirteenth of it, about 475.
+  choices:
+    - { id: twelve_months, name: Twelve months, cost: 5703 }
+    - { id: thirteenth_month, name: A 13th month, cost: 6178 }
+    - { id: fourteenth_month, name: A 13th and a 14th month, cost: 6653 }
+  start: thirteenth_month
+  neutral: thirteenth_month
+  price_raise: 5
+  price_lower: 8
+  description: Old-age and survivors' pensions.
+  source: Eurostat gov_10a_exp, GF1002 and GF1003, 2024
+  read: '2026-12-23'
+- id: family_benefits
+  name: Family and social benefits
+  kind: spending
+  unit: billion forint
+  min: 1084
+  max: 2884
+  step: 100
+  start: 1984
+  neutral: 1984
+  price_raise: 1
+  price_lower: 1.5
+  description: Support for families with children and help against social exclusion.
+  source: Eurostat gov_10a_exp, GF1004 and GF1007, 2024
+  read: '2026-12-23'
+- id: housing_support
+  name: Housing support
+  kind: spending
+  unit: billion forint
+  min: 96
+  max: 496
+  step: 25
+  start: 196
+  neutral: 296
+  price_raise: 1
+  price_lower: 1.5
+  description: Housing development and housing benefits.
+  source: Eurostat gov_10a_exp, GF0601 and GF1006, 2024
+  read: '2026-12-23'
+- id: business_support
+  name: Business support
+  kind: spending
+  unit: billion forint
+  min: 370
+  max: 1170
+  step: 50
+  start: 770
+  neutral: 770
+  price_raise: 1
+  price_lower: 1.5
+  description: Subsidies outside fuel and energy, and investment grants. Our own sum, a rough figure.
+  source: Eurostat gov_10a_exp, GF04, 2024
+  read: '2026-12-23'
+- id: public_works
+  name: Public works scheme
+  kind: spending
+  unit: billion forint
+  min: 34
+  max: 334
+  step: 25
+  start: 134
+  neutral: 184
+  price_raise: 1
+  price_lower: 1.5
+  description: Public jobs at a low wage, for about 65,000 people today.
+  source: Final accounts of the 2025 budget, cash basis, https://www.parlament.hu/irom43/01019/01019.pdf
+  read: '2026-12-23'
+
+# No cost and no revenue
+- id: minimum_wage
+  name: Minimum wage
+  kind: free
+  unit: '% of the average wage'
+  min: 35
+  max: 60
+  step: 1
+  start: 43
+  neutral: 47.5
+  price_raise: 1
+  price_lower: 1
+  source: Eurostat earn_mw_avgr2, 42.8% in 2025, rounded to the step
+  read: '2026-12-23'
